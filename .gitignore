@@ -57,7 +57,6 @@ p0/app/src-tauri/gen/
 p0/app/src-tauri/Cargo.lock
 p0/artifacts/tmp/
 p0/artifacts/run/
-p0/artifacts/*.png
 p0/artifacts/*.zip
 p0/artifacts/*.log
 p0/demo-app/target/
