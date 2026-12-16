@@ -1,0 +1,21 @@
+[package]
+name = "arthas-studio"
+version = "0.1.0"
+description = "Arthas Studio - modern desktop workbench for Arthas"
+authors = ["Arthas Studio"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "arthas_studio_lib"
+# Desktop-only P0 build: rlib avoids GNU ld cdylib export-ordinal overflow on windows-gnu.
+# Restore ["staticlib", "cdylib", "rlib"] when adding mobile targets with the MSVC toolchain.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

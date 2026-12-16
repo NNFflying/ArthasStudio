@@ -1,0 +1,200 @@
+{
+  "command": "classloader",
+  "probes": [
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "classloader -l",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "classloader -l",
+          "jobId": 83,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "classLoaders": [
+                {
+                  "hash": "null",
+                  "loadedCount": 4172,
+                  "name": "BootstrapClassLoader"
+                },
+                {
+                  "hash": "2e9c804e",
+                  "loadedCount": 42,
+                  "name": "com.alibaba.arthas.deps.com.alibaba.fastjson2.util.DynamicClassLoader@2e9c804e",
+                  "parent": "com.taobao.arthas.agent.ArthasClassloader@44796835"
+                },
+                {
+                  "hash": "44796835",
+                  "loadedCount": 2910,
+                  "name": "com.taobao.arthas.agent.ArthasClassloader@44796835",
+                  "parent": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                },
+                {
+                  "hash": "6bc7c054",
+                  "loadedCount": 558,
+                  "name": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "parent": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                },
+                {
+                  "hash": "7093885d",
+                  "loadedCount": 112,
+                  "name": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                },
+                {
+                  "hash": "6af88f7d",
+                  "loadedCount": 1,
+                  "name": "sun.reflect.misc.MethodUtil@6af88f7d",
+                  "parent": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054"
+                }
+              ],
+              "jobId": 83,
+              "tree": false,
+              "type": "classloader"
+            },
+            {
+              "jobId": 83,
+              "rowCount": 6,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 83,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "6e30db1e-d4dd-4c1c-bdba-e68736c0cc1e",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 130
+      },
+      "error": null
+    },
+    {
+      "label": "tree",
+      "request": {
+        "action": "exec",
+        "command": "classloader -t",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "classloader -t",
+          "jobId": 84,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "classLoaders": [
+                {
+                  "hash": "null",
+                  "loadedCount": 4172,
+                  "name": "BootstrapClassLoader"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "hash": "2e9c804e",
+                          "loadedCount": 44,
+                          "name": "com.alibaba.arthas.deps.com.alibaba.fastjson2.util.DynamicClassLoader@2e9c804e",
+                          "parent": "com.taobao.arthas.agent.ArthasClassloader@44796835"
+                        }
+                      ],
+                      "hash": "44796835",
+                      "loadedCount": 2936,
+                      "name": "com.taobao.arthas.agent.ArthasClassloader@44796835",
+                      "parent": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                    },
+                    {
+                      "children": [
+                        {
+                          "hash": "6af88f7d",
+                          "loadedCount": 1,
+                          "name": "sun.reflect.misc.MethodUtil@6af88f7d",
+                          "parent": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054"
+                        }
+                      ],
+                      "hash": "6bc7c054",
+                      "loadedCount": 558,
+                      "name": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                      "parent": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                    }
+                  ],
+                  "hash": "7093885d",
+                  "loadedCount": 112,
+                  "name": "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                }
+              ],
+              "jobId": 84,
+              "tree": true,
+              "type": "classloader"
+            },
+            {
+              "jobId": 84,
+              "rowCount": 6,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 84,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "65175537-9594-4823-bf21-2eec064650c3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 107
+      },
+      "error": null
+    },
+    {
+      "label": "urls",
+      "request": {
+        "action": "exec",
+        "command": "classloader -c 6bc7c054",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "classloader -c 6bc7c054",
+          "jobId": 85,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 85,
+              "type": "classloader",
+              "urls": [
+                "file:/E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/demo-app/target/demo-app.jar",
+                "file:/C:/Users/JohnnyLnex/.arthas/lib/4.3.6/arthas/arthas-agent.jar"
+              ]
+            },
+            {
+              "jobId": 85,
+              "rowCount": 4,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 85,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "26b47e83-6771-4805-a0f5-f2b1a5c83d7f",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 108
+      },
+      "error": null
+    }
+  ]
+}

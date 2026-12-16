@@ -1,0 +1,181 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help tt"
+  },
+  "response": {
+    "body": {
+      "command": "help tt",
+      "jobId": 20,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "method-pattern",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "condition-express",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nEXAMPLES:\n  tt -t *StringUtils isEmpty\n  tt -t *StringUtils isEmpty params[0].length==1\n  tt -l\n  tt -i 1000\n  tt -i 1000 -w params[0]\n  tt -i 1000 -p \n  tt -i 1000 -p --replay-times 3 --replay-interval 3000\n  tt -s '{params[0] > 1}' -w '{params}' \n  tt --delete-all\n\nWIKI:\n  https://arthas.aliyun.com/doc/tt",
+            "name": "tt",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": false,
+                "description": "Delete time fragment specified by index",
+                "longName": "delete",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "Delete all the time fragments",
+                "longName": "delete-all"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude class name pattern, use either '.' or '/' as separator",
+                "longName": "exclude-class-pattern"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default)",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Display the detailed information from specified time fragment",
+                "longName": "index",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+                "longName": "lazy",
+                "shortName": "L"
+              },
+              {
+                "acceptValue": true,
+                "description": "Threshold of execution times, default value 100",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": false,
+                "description": "List all the time fragments",
+                "longName": "list",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": true,
+                "description": "The special listenerId",
+                "longName": "listenerId"
+              },
+              {
+                "acceptValue": true,
+                "description": "The maximum of matched class.",
+                "longName": "maxMatch",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": false,
+                "description": "Replay the time fragment specified by index",
+                "longName": "play",
+                "shortName": "p"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "replay interval  for  play tt with option r greater than 1",
+                "longName": "replay-interval"
+              },
+              {
+                "acceptValue": true,
+                "description": "execution times when play tt",
+                "longName": "replay-times"
+              },
+              {
+                "acceptValue": true,
+                "description": "Search-expression, to search the time fragments by ognl express.\nThe structure of 'advice' like conditional expression",
+                "longName": "search-express",
+                "shortName": "s"
+              },
+              {
+                "acceptValue": true,
+                "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+                "longName": "sizeLimit",
+                "shortName": "M"
+              },
+              {
+                "acceptValue": false,
+                "description": "Record the method invocation within time fragments",
+                "longName": "time-tunnel",
+                "shortName": "t"
+              },
+              {
+                "acceptValue": true,
+                "description": "Timeout value in seconds for the command to exit automatically.",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enables print verbose information, default value false.",
+                "longName": "verbose",
+                "shortName": "v"
+              },
+              {
+                "acceptValue": true,
+                "description": "watch the time fragment by ognl express.\nExamples:\n  params\n  params[0]\n  'params[0]+params[1]'\n  '{params[0], target, returnObj}'\n  returnObj\n  throwExp\n  target\n  clazz\n  method\n",
+                "longName": "watch-express",
+                "shortName": "w"
+              }
+            ],
+            "summary": "Time Tunnel",
+            "usage": "  tt [-c <value>] [-d] [--delete-all] [--exclude-class-pattern <value>] [-x <value>] [-h] [-i <value>] [-L] [-n <value>] [-l] [--listenerId <value>] [-m <value>] [-p] [-E] [--replay-interval <value>] [--replay-times <value>] [-s <value>] [-M <value>] [-t] [--timeout <value>] [-v] [-w <value>] [class-pattern] [method-pattern] [condition-express] "
+          },
+          "jobId": 20,
+          "type": "help"
+        },
+        {
+          "jobId": 20,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "b20494e9-0b65-4ff3-b65a-c3f386b24a38",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

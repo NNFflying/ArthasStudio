@@ -1,0 +1,84 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help getstatic"
+  },
+  "response": {
+    "body": {
+      "command": "help getstatic",
+      "jobId": 13,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "field-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "express",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  getstatic demo.MathGame random\n  getstatic -c 39eb305e org.apache.log4j.LogManager DEFAULT_CONFIGURATION_FILE\n\nWIKI:\n  https://arthas.aliyun.com/doc/getstatic",
+            "name": "getstatic",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default)",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Show the static field of a class",
+            "usage": "  getstatic [-c <value>] [--classLoaderClass <value>] [-x <value>] [-h] [-E] class-pattern field-pattern [express] "
+          },
+          "jobId": 13,
+          "type": "help"
+        },
+        {
+          "jobId": 13,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "983abb32-aed0-44c9-baf3-e41383bd677c",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 116
+  },
+  "error": null
+}

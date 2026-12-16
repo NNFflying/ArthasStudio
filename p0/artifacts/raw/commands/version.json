@@ -1,0 +1,71 @@
+{
+  "command": "version",
+  "probes": [
+    {
+      "label": "read",
+      "request": {
+        "action": "exec",
+        "command": "version",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "version",
+          "jobId": 53,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 53,
+              "type": "version",
+              "version": "4.3.6"
+            },
+            {
+              "jobId": 53,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "b6144ffb-733d-4250-ab34-0a6a05785e5a",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 109
+      },
+      "error": null
+    },
+    {
+      "label": "after-redefine",
+      "request": {
+        "action": "exec",
+        "command": "version",
+        "execTimeout": 8000
+      },
+      "response": {
+        "body": {
+          "command": "version",
+          "jobId": 126,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 126,
+              "type": "version",
+              "version": "4.3.6"
+            },
+            {
+              "jobId": 126,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "d1665ed9-fb72-469a-9099-e0fbdf2dad6c",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 107
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help keymap"
+  },
+  "response": {
+    "body": {
+      "command": "help keymap",
+      "jobId": 8,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nWIKI:\n  https://arthas.aliyun.com/doc/keymap",
+            "name": "keymap",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display all the available keymap for the specified connection.",
+            "usage": "  keymap [-h] "
+          },
+          "jobId": 8,
+          "type": "help"
+        },
+        {
+          "jobId": 8,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "a8791a34-f461-4d05-a14f-bd6eb75a5776",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 116
+  },
+  "error": null
+}

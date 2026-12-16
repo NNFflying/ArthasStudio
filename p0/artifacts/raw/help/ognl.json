@@ -1,0 +1,68 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help ognl"
+  },
+  "response": {
+    "body": {
+      "command": "help ognl",
+      "jobId": 24,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "express",
+                "multiValued": false,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  ognl '@java.lang.System@out.println(\"hello \\u4e2d\\u6587\")' \n  ognl -x 2 '@Singleton@getInstance()' \n  ognl '@Demo@staticFiled' \n  ognl '#value1=@System@getProperty(\"java.home\"), #value2=@System@getProperty(\"java.runtime.name\"), {#value1, #value2}'\n  ognl -c 5d113a51 '@com.taobao.arthas.core.GlobalOptions@isDump' \n\nWIKI:\n  https://arthas.aliyun.com/doc/ognl\n  https://commons.apache.org/dormant/commons-ognl/language-guide.html",
+            "name": "ognl",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader, default classLoader is SystemClassLoader.",
+                "longName": "classLoader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default).",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Execute ognl expression.",
+            "usage": "  ognl [-c <value>] [--classLoaderClass <value>] [-x <value>] [-h] express "
+          },
+          "jobId": 24,
+          "type": "help"
+        },
+        {
+          "jobId": 24,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "02690ef8-70e1-4e87-b092-cf5f416e254e",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 108
+  },
+  "error": null
+}

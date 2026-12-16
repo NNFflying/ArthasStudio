@@ -1,0 +1,57 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help history"
+  },
+  "response": {
+    "body": {
+      "command": "help history",
+      "jobId": 40,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "n",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  history\n  history -c\n  history 5\n",
+            "name": "history",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "clear history",
+                "longName": "clear",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display command history",
+            "usage": "  history [-c] [-h] [n] "
+          },
+          "jobId": 40,
+          "type": "help"
+        },
+        {
+          "jobId": 40,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "71235c9f-1d0f-43d5-9522-84384fbf000b",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 116
+  },
+  "error": null
+}

@@ -1,0 +1,38 @@
+{
+  "command": "tee",
+  "probes": [
+    {
+      "label": "pipe-tee",
+      "request": {
+        "action": "exec",
+        "command": "echo hello-tee | tee E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/tee-output.txt",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "echo hello-tee | tee E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/tee-output.txt",
+          "jobId": 79,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "content": "hello-tee",
+              "jobId": 79,
+              "type": "echo"
+            },
+            {
+              "jobId": 79,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "cb985837-d41c-495d-8cbc-d03c62505db5",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 120
+      },
+      "error": null
+    }
+  ]
+}

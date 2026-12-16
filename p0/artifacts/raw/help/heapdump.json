@@ -1,0 +1,57 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help heapdump"
+  },
+  "response": {
+    "body": {
+      "command": "help heapdump",
+      "jobId": 30,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "file",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nExamples:\n  heapdump\n  heapdump --live\n  heapdump --live /tmp/dump.hprof\n\nWIKI:\n  https://arthas.aliyun.com/doc/heapdump",
+            "name": "heapdump",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Dump only live objects; if not specified, all objects in the heap are dumped.",
+                "longName": "live",
+                "shortName": "l"
+              }
+            ],
+            "summary": "Heap dump",
+            "usage": "  heapdump [-h] [-l] [file] "
+          },
+          "jobId": 30,
+          "type": "help"
+        },
+        {
+          "jobId": 30,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "9518504e-7eb2-41e7-9ef4-a7898d210b1f",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 114
+  },
+  "error": null
+}

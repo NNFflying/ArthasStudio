@@ -1,0 +1,45 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help jvm"
+  },
+  "response": {
+    "body": {
+      "command": "help jvm",
+      "jobId": 21,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nWIKI:\n  https://arthas.aliyun.com/doc/jvm",
+            "name": "jvm",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display the target JVM information",
+            "usage": "  jvm [-h] "
+          },
+          "jobId": 21,
+          "type": "help"
+        },
+        {
+          "jobId": 21,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "bc734691-3d10-4318-90a4-5cd925c39817",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 112
+  },
+  "error": null
+}

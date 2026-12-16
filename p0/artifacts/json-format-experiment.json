@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "optionSetOutcome": "ok",
+  "command": "watch com.acme.demo.OrderService createOrder '#{ \"params\": params, \"returnObj\": returnObj }' -f -x 2 -n 1",
+  "watchEventCount": 1,
+  "valueType": "string",
+  "valueKeys": null,
+  "sample": "{\"accessPoint\":\"AtExit\",\"className\":\"com.acme.demo.OrderService\",\"cost\":27.2468,\"jobId\":108,\"methodName\":\"createOrder\",\"ts\":\"2026-12-16 11:52:37.795659100\",\"type\":\"watch\",\"value\":\"{\\\"params\\\":[{}],\\\"returnObj\\\":{}}\"}",
+  "error": null
+}

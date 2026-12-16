@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-16T03:52:19.399Z",
+  "baseUrl": "http://127.0.0.1:8563",
+  "actions": [
+    "exec",
+    "init_session",
+    "join_session",
+    "async_exec",
+    "pull_results",
+    "interrupt_job",
+    "close_session"
+  ],
+  "allOk": true,
+  "checks": [
+    {
+      "action": "exec",
+      "ok": true,
+      "state": "SUCCEEDED",
+      "httpStatus": 200,
+      "elapsedMs": 117,
+      "resultTypes": [
+        "version",
+        "status"
+      ]
+    },
+    {
+      "action": "init_session",
+      "ok": true,
+      "state": "SUCCEEDED",
+      "httpStatus": 200,
+      "elapsedMs": 15,
+      "hasSessionId": true,
+      "hasConsumerId": true
+    },
+    {
+      "action": "join_session",
+      "ok": true,
+      "state": "SUCCEEDED",
+      "httpStatus": 200,
+      "elapsedMs": 11,
+      "sameSession": true,
+      "consumerChanged": true
+    },
+    {
+      "action": "async_exec",
+      "ok": true,
+      "state": "SCHEDULED",
+      "httpStatus": 200,
+      "elapsedMs": 20,
+      "jobId": 4,
+      "jobStatus": "READY"
+    },
+    {
+      "action": "pull_results",
+      "ok": true,
+      "pulls": [
+        {
+          "index": 0,
+          "state": "SUCCEEDED",
+          "types": [
+            "input_status",
+            "message",
+            "welcome",
+            "command",
+            "dashboard"
+          ],
+          "hasDashboard": true
+        }
+      ],
+      "gotDashboard": true,
+      "viaJoinedConsumer": true
+    },
+    {
+      "action": "interrupt_job",
+      "ok": true,
+      "state": "SUCCEEDED",
+      "httpStatus": 200,
+      "elapsedMs": 8,
+      "jobId": 4,
+      "bodyJobStatus": "TERMINATED"
+    },
+    {
+      "action": "close_session",
+      "ok": true,
+      "state": "SUCCEEDED",
+      "httpStatus": 200,
+      "elapsedMs": 8
+    }
+  ],
+  "raw": {
+    "exec": {
+      "request": {
+        "action": "exec",
+        "command": "version",
+        "execTimeout": "5000"
+      },
+      "response": {
+        "body": {
+          "command": "version",
+          "jobId": 3,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 3,
+              "type": "version",
+              "version": "4.3.6"
+            },
+            {
+              "jobId": 3,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "32c5be28-35a1-43be-a102-8eb0a763d14a",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 117
+      }
+    },
+    "init_session": {
+      "request": {
+        "action": "init_session"
+      },
+      "response": {
+        "state": "SUCCEEDED",
+        "hasSessionId": true,
+        "hasConsumerId": true
+      }
+    },
+    "join_session": {
+      "request": {
+        "action": "join_session",
+        "sessionIdTail": "341666"
+      },
+      "response": {
+        "state": "SUCCEEDED",
+        "sameSession": true,
+        "consumerChanged": true
+      }
+    },
+    "async_exec": {
+      "request": {
+        "action": "async_exec",
+        "sessionIdTail": "341666",
+        "command": "dashboard -i 400 -n 50"
+      },
+      "response": {
+        "state": "SCHEDULED",
+        "jobId": 4,
+        "jobStatus": "READY"
+      }
+    },
+    "pull_results": {
+      "request": {
+        "action": "pull_results",
+        "sessionIdTail": "341666",
+        "joinedConsumer": true
+      },
+      "pulls": [
+        {
+          "index": 0,
+          "state": "SUCCEEDED",
+          "types": [
+            "input_status",
+            "message",
+            "welcome",
+            "command",
+            "dashboard"
+          ],
+          "hasDashboard": true
+        }
+      ]
+    },
+    "interrupt_job": {
+      "request": {
+        "action": "interrupt_job",
+        "sessionIdTail": "341666"
+      },
+      "response": {
+        "state": "SUCCEEDED",
+        "jobId": 4,
+        "bodyJobStatus": "TERMINATED"
+      }
+    },
+    "close_session": {
+      "request": {
+        "action": "close_session",
+        "sessionIdTail": "341666"
+      },
+      "response": {
+        "state": "SUCCEEDED"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help base64"
+  },
+  "response": {
+    "body": {
+      "command": "help base64",
+      "jobId": 42,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "file",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  base64 /tmp/test.txt\n  base64 --input /tmp/test.txt --output /tmp/result.txt\n  base64 -d /tmp/result.txt\n\nWIKI:\n  https://arthas.aliyun.com/doc/base64",
+            "name": "base64",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "decodes input",
+                "longName": "decode",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "input file",
+                "longName": "input",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": true,
+                "description": "output file",
+                "longName": "output",
+                "shortName": "o"
+              },
+              {
+                "acceptValue": true,
+                "description": "Upper size limit in bytes for the result (128 * 1024 by default, the maximum value is 8 * 1024 * 1024)",
+                "longName": "sizeLimit",
+                "shortName": "M"
+              }
+            ],
+            "summary": "Encode and decode using Base64 representation",
+            "usage": "  base64 [-d] [-h] [-i <value>] [-o <value>] [-M <value>] [file] "
+          },
+          "jobId": 42,
+          "type": "help"
+        },
+        {
+          "jobId": 42,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "ba5bded4-04f2-4912-abc1-1e31fc4ed630",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 117
+  },
+  "error": null
+}

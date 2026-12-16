@@ -1,0 +1,40 @@
+{
+  "command": "grep",
+  "probes": [
+    {
+      "label": "pipe-sysprop",
+      "request": {
+        "action": "exec",
+        "command": "sysprop java.version | grep java",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "sysprop java.version | grep java",
+          "jobId": 76,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 76,
+              "props": {
+                "java.version": "21.0.12.1"
+              },
+              "type": "sysprop"
+            },
+            {
+              "jobId": 76,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "ee5bf149-03b0-441b-b8f2-0eaec0451cce",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 108
+      },
+      "error": null
+    }
+  ]
+}

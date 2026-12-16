@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthas Studio · 产品规划蓝图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ed;
+    --card: #fffdf9;
+    --ink: #18222f;
+    --muted: #6c7584;
+    --line: #e7dfd1;
+    --line-soft: #efe8dc;
+    --accent: #2f6f5e;
+    --accent-soft: #e8f1ec;
+    --copper: #b86a3b;
+    --amber: #b77718;
+    --rose: #c2475a;
+    --sky: #34759b;
+    --sans: 'Outfit', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+    --serif: 'DM Serif Display', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(720px 360px at 90% -6%, rgba(47, 111, 94, 0.075), transparent 70%),
+      radial-gradient(560px 320px at -6% 10%, rgba(184, 106, 59, 0.05), transparent 70%);
+  }
+  ::selection { background: rgba(47, 111, 94, 0.18); }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  code, .mono { font-family: var(--mono); }
+  svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 32px 0 6px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .eyebrow .mark { width: 27px; height: 27px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+  .eyebrow .mark .ic { width: 15px; height: 15px; }
+  .eyebrow .slash { color: #b6ad9d; }
+  .eyebrow .ver { margin-left: auto; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.03em; text-transform: none; color: #8c8578; }
+  .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.55vw, 48px); line-height: 1.22; letter-spacing: -0.005em; margin: 20px 0 13px; max-width: 940px; }
+  .hero h1 .accent { color: var(--accent); }
+  .lede { font-size: 15.5px; line-height: 1.72; color: #3f4a5a; max-width: 830px; margin: 0 0 20px; }
+  .hero-facts { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .hero-facts > div { flex: 1 1 170px; padding: 11px 16px 11px 0; display: flex; flex-direction: column; gap: 1px; border-right: 1px solid var(--line-soft); min-width: 150px; }
+  .hero-facts > div + div { padding-left: 18px; }
+  .hero-facts > div:last-child { border-right: 0; }
+  .hero-facts strong { font-family: var(--mono); font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+  .hero-facts span { font-size: 12px; color: var(--muted); }
+  .hero-toc { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12px; }
+  .hero-toc a { color: #59657a; border-bottom: 1px solid transparent; padding-bottom: 1px; display: inline-flex; align-items: center; gap: 6px; transition: color .15s, border-color .15s; }
+  .hero-toc a span { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+  .hero-toc a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+  /* ---------- Sections ---------- */
+  .section { padding-top: 46px; scroll-margin-top: 14px; }
+  .section-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+  .section-index { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(47, 111, 94, 0.14); border-radius: 8px; padding: 5px 8px; line-height: 1; margin-top: 4px; flex: 0 0 auto; }
+  .kicker { margin: 0 0 5px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 2.8vw, 29px); line-height: 1.32; letter-spacing: -0.005em; margin: 0; }
+  .section-lead { margin: 8px 0 0; color: #5c6878; font-size: 14px; max-width: 780px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 8px rgba(24, 34, 47, 0.04); }
+
+  /* ---------- Architecture ---------- */
+  .arch-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .arch-card { padding: 14px; display: flex; align-items: center; }
+  .arch-svg { width: 100%; height: auto; display: block; }
+  .arch-svg text { font-family: var(--sans); }
+  .arch-svg .kicker-s { font-size: 10px; letter-spacing: 0.13em; fill: #8a8478; font-weight: 700; }
+  .arch-svg .chip-t { font-size: 12.5px; font-weight: 600; fill: #1c2430; }
+  .arch-svg .box-t { font-size: 11.5px; font-weight: 600; fill: #1c2430; }
+  .arch-svg .box-s { font-size: 10px; fill: #697586; }
+  .arch-svg .arrow-t { font-size: 9.5px; fill: #8a8478; font-family: var(--mono); }
+  .arch-notes { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 18px; box-shadow: 0 2px 8px rgba(24, 34, 47, 0.04); display: flex; flex-direction: column; justify-content: center; }
+  .note { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+  .note:last-child { border-bottom: 0; }
+  .note-n { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent); padding-top: 3px; }
+  .note h3 { margin: 0 0 3px; font-size: 14px; font-weight: 600; }
+  .note p { margin: 0; font-size: 12.5px; line-height: 1.66; color: #5b6676; }
+
+  /* ---------- Preview shell ---------- */
+  .preview-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+  .screen-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: #efeae0; border: 1px solid #e3dccd; border-radius: 12px; }
+  .screen-tab { appearance: none; border: 0; background: transparent; color: #5f6b7c; font-family: var(--sans); font-size: 12.5px; font-weight: 500; padding: 7px 12px 7px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; white-space: nowrap; }
+  .screen-tab .ic { font-size: 14px; opacity: .82; }
+  .screen-tab .tag { font-family: var(--mono); font-size: 9.5px; opacity: .62; }
+  .screen-tab:hover { color: var(--ink); background: rgba(255, 253, 249, 0.55); }
+  .screen-tab[aria-selected="true"] { background: var(--card); color: var(--accent); font-weight: 600; box-shadow: 0 1px 3px rgba(24, 34, 47, 0.10); }
+  .screen-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .preview-hint { font-size: 11.5px; color: #8c8578; display: flex; align-items: center; gap: 6px; padding-bottom: 4px; }
+  .preview-hint .ic { font-size: 13px; }
+
+  /* ---------- App mockup ---------- */
+  .app-window {
+    --app-ink: #0f172a;
+    --app-muted: #7a889d;
+    --app-line: #e5eaf1;
+    --app-bg: #f4f6fa;
+    --app-teal: #0d9488;
+    --app-teal-dark: #0f766e;
+    --app-teal-soft: #e7f6f2;
+    --app-amber: #d99a2b;
+    --app-rose: #d1495b;
+    --app-sky: #3478b8;
+    background: #0f172a;
+    border: 1px solid #d7cfc0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 28px 60px -30px rgba(24, 34, 47, 0.42), 0 2px 6px rgba(24, 34, 47, 0.08);
+    font-family: var(--sans);
+    color: var(--app-ink);
+    line-height: 1.45;
+    text-align: left;
+  }
+  .app-window button { font-family: inherit; cursor: pointer; }
+  .app-titlebar { height: 34px; background: #0b1324; display: flex; align-items: center; gap: 9px; padding: 0 13px; color: #8a9ab2; font-size: 11px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+  .traffic { display: flex; gap: 6px; margin-right: 4px; }
+  .traffic i { width: 8px; height: 8px; border-radius: 50%; display: block; opacity: .82; }
+  .traffic i:nth-child(1) { background: #e06c75; }
+  .traffic i:nth-child(2) { background: #d9a441; }
+  .traffic i:nth-child(3) { background: #4fb286; }
+  .app-titlebar .doc-title { color: #cbd5e1; font-weight: 500; letter-spacing: .01em; }
+  .app-titlebar .doc-path { color: #64748b; font-family: var(--mono); font-size: 9.5px; margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app-body { display: grid; grid-template-columns: 204px minmax(0, 1fr); background: var(--app-bg); min-height: 0; }
+  .mock-side { background: #0f172a; color: #cbd5e1; padding: 12px 9px 11px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 8px; padding: 1px 6px 8px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 8px; background: rgba(45, 212, 191, 0.14); color: #5eead4; display: grid; place-items: center; flex: 0 0 auto; }
+  .brand-mark .ic { width: 14px; height: 14px; }
+  .brand-name { font-size: 12.5px; font-weight: 600; color: #f1f5f9; letter-spacing: .01em; line-height: 1.2; }
+  .brand-sub { display: block; font-size: 9px; font-weight: 400; color: #6f819a; margin-top: 2px; letter-spacing: .08em; }
+  .target-card { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 10px; padding: 8px 9px; }
+  .target-card .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .target-name { font-size: 11.5px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex: 0 0 auto; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14); }
+  .target-meta { font-family: var(--mono); font-size: 8.8px; color: #8194ad; margin-top: 4px; line-height: 1.55; word-break: break-word; }
+  .nav-group { margin-top: 1px; }
+  .nav-label { font-size: 8.8px; letter-spacing: .13em; color: #5c6d85; padding: 5px 8px 3px; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 8px; padding: 5.5px 8px; border-radius: 7px; font-size: 11px; color: #94a3b8; position: relative; white-space: nowrap; }
+  .nav-item .ic { font-size: 13px; opacity: .82; }
+  .nav-item.active { color: #e6fffa; background: rgba(45, 212, 191, 0.11); }
+  .nav-item.active::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: #2dd4bf; }
+  .nav-item .count { margin-left: auto; font-family: var(--mono); font-size: 8.5px; background: rgba(45, 212, 191, 0.15); color: #7de8d6; border-radius: 999px; padding: 1px 5px; line-height: 1.45; }
+  .side-foot { margin-top: auto; border-top: 1px solid rgba(148, 163, 184, 0.12); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .side-task { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #9fb0c7; padding: 0 5px 2px; }
+  .mini-pulse { width: 5px; height: 5px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14); flex: 0 0 auto; }
+  .side-foot .nav-item { font-size: 10.5px; padding: 5px 8px; }
+
+  .mock-main { min-width: 0; display: flex; flex-direction: column; }
+  .mock-topbar { height: 44px; background: #fff; border-bottom: 1px solid var(--app-line); display: flex; align-items: center; gap: 9px; padding: 0 14px; flex: 0 0 auto; }
+  .crumb { font-size: 11.5px; font-weight: 600; color: var(--app-ink); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .crumb small { font-family: var(--mono); font-weight: 500; font-size: 9px; color: #64748b; background: #eef2f7; padding: 1px 6px; border-radius: 5px; }
+  .cmd-trigger { margin-left: auto; display: flex; align-items: center; gap: 7px; height: 27px; padding: 0 8px 0 9px; background: #f5f7fb; border: 1px solid #e3e8f0; border-radius: 8px; color: #7c8ba1; font-size: 10px; min-width: 194px; max-width: 250px; }
+  .cmd-trigger .ic { font-size: 12px; opacity: .75; }
+  .cmd-trigger kbd { margin-left: auto; font-family: var(--mono); font-size: 8px; background: #fff; border: 1px solid #dde4ee; border-radius: 4px; padding: 1px 4px; color: #65758c; white-space: nowrap; }
+  .top-icon { width: 27px; height: 27px; border-radius: 8px; border: 1px solid #e3e8f0; display: grid; place-items: center; color: #64748b; background: #fff; flex: 0 0 auto; }
+  .top-icon .ic { font-size: 13px; }
+  .mock-tabs { display: flex; align-items: center; gap: 2px; padding: 5px 12px 0; background: #edf0f5; border-bottom: 1px solid #dfe5ee; font-size: 10px; color: #7c8ba1; overflow: hidden; }
+  .mock-tab { padding: 6px 10px 6px 11px; border-radius: 7px 7px 0 0; border: 1px solid transparent; border-bottom: 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .mock-tab.is-active { background: var(--app-bg); color: var(--app-ink); border-color: #dfe5ee; font-weight: 500; }
+  .mock-tab .x { color: #a5b2c3; font-family: var(--mono); font-size: 9px; }
+  .mock-tab-add { margin-left: 2px; color: #94a3b8; font-family: var(--mono); font-size: 12px; padding: 4px 6px; }
+  .mock-content { padding: 13px 15px 15px; flex: 1; min-width: 0; }
+  .screen { display: none; flex-direction: column; gap: 10px; }
+  .screen.is-active { display: flex; }
+  .pg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .pg-title h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--app-ink); line-height: 1.35; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pg-title h3 .en { font-family: var(--mono); font-size: 9.5px; font-weight: 500; color: #6d7f95; background: #e9eef5; border-radius: 5px; padding: 2px 6px; letter-spacing: 0; }
+  .pg-title p { margin: 3px 0 0; font-size: 10px; color: var(--app-muted); font-family: var(--mono); line-height: 1.5; }
+  .pg-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .live-pill { display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 9px; border-radius: 7px; background: var(--app-teal-soft); color: var(--app-teal-dark); font-size: 10px; font-weight: 600; white-space: nowrap; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block; flex: 0 0 auto; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
+  .ghost-btn, .primary-btn, .soft-btn { height: 27px; display: inline-flex; align-items: center; gap: 5px; border-radius: 7px; padding: 0 10px; font-size: 10px; font-weight: 500; white-space: nowrap; border: 1px solid #dfe5ee; background: #fff; color: #4f6077; }
+  .ghost-btn .ic, .primary-btn .ic, .soft-btn .ic { font-size: 11px; }
+  .primary-btn { background: var(--app-teal); border-color: var(--app-teal); color: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(13, 148, 136, 0.24); }
+  .soft-btn.danger { background: #fff5f6; border-color: #f3cfd5; color: #b23a4c; }
+  .soft-btn.amber { background: #fff8ec; border-color: #f0dcba; color: #94610f; }
+  .mcard { background: #fff; border: 1px solid var(--app-line); border-radius: 11px; padding: 11px 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); min-width: 0; }
+  .mcard-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .mcard-title { font-size: 11.5px; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .mcard-sub { font-family: var(--mono); font-size: 9px; color: #8493a8; font-weight: 400; }
+  .link-mock { font-size: 9.5px; color: var(--app-teal-dark); font-weight: 500; white-space: nowrap; }
+
+  /* Dashboard */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .kpi { background: #fff; border: 1px solid var(--app-line); border-radius: 11px; padding: 9px 11px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9.5px; color: #74849a; }
+  .kpi-top .ic { font-size: 12px; color: #9aa8ba; }
+  .kpi-val { font-family: var(--mono); font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--app-ink); line-height: 1.35; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .kpi-val small { font-family: var(--sans); font-size: 9px; font-weight: 400; color: #8493a8; letter-spacing: 0; }
+  .kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9px; color: #7b8aa0; min-height: 18px; }
+  .kpi-foot .up { color: #b77718; font-family: var(--mono); font-size: 8.5px; white-space: nowrap; }
+  .kpi-foot .okc { color: var(--app-teal-dark); font-family: var(--mono); font-size: 8.5px; white-space: nowrap; }
+  .spark { width: 54px; height: 16px; flex: 0 0 auto; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dash-grid { display: grid; grid-template-columns: minmax(0, 1.78fr) minmax(0, 1fr); gap: 9px; align-items: stretch; }
+  .dash-side { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .legend { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 8.8px; color: #75859a; }
+  .lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .lg i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+  .chart-svg { width: 100%; height: auto; display: block; margin-top: 2px; }
+  .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .quick { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border: 1px solid #e9edf3; border-radius: 8px; min-width: 0; }
+  .q-ic { width: 23px; height: 23px; border-radius: 7px; display: grid; place-items: center; flex: 0 0 auto; }
+  .q-ic .ic { font-size: 12px; }
+  .q-ic.teal { background: #e5f5f1; color: #0d9488; }
+  .q-ic.sky { background: #e8f1fb; color: #3478b8; }
+  .q-ic.amber { background: #fbf1df; color: #b77718; }
+  .q-ic.violet { background: #efeafb; color: #6d55c0; }
+  .q-ic.rose { background: #fbeaec; color: #c2475a; }
+  .q-ic.slate { background: #eef1f6; color: #56677f; }
+  .quick b { display: block; font-size: 9.8px; font-weight: 600; color: #253247; white-space: nowrap; line-height: 1.3; }
+  .quick small { display: block; font-family: var(--mono); font-size: 8px; color: #8d9bb0; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quick > div { min-width: 0; }
+  .task-line { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eef1f5; }
+  .task-line:last-of-type { border-bottom: 0; padding-bottom: 1px; }
+  .task-line .pulse-dot { width: 5px; height: 5px; border-radius: 50%; background: #f59e0b; flex: 0 0 auto; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14); }
+  .task-line > div { min-width: 0; flex: 1; }
+  .task-line b { display: block; font-family: var(--mono); font-size: 9px; font-weight: 500; color: #2c3b53; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task-line small { display: block; font-size: 8.4px; color: #8493a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-stop { width: 21px; height: 21px; border-radius: 6px; border: 1px solid #f0d3d7; background: #fff6f7; color: #b23a4c; display: grid; place-items: center; flex: 0 0 auto; }
+  .mini-stop .ic { font-size: 9px; }
+  .mtable { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .mtable th { text-align: left; font-weight: 500; font-size: 8.8px; color: #8594a9; padding: 0 8px 6px 0; border-bottom: 1px solid #edf0f5; white-space: nowrap; }
+  .mtable td { padding: 6px 8px 6px 0; border-bottom: 1px solid #f0f2f6; color: #37465d; white-space: nowrap; vertical-align: middle; }
+  .mtable tr:last-child td { border-bottom: 0; padding-bottom: 1px; }
+  .mtable .tid { font-family: var(--mono); color: #7e8da3; font-size: 9px; }
+  .mtable .tname { font-family: var(--mono); font-size: 9.4px; color: #253247; }
+  .st { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 5px; font-family: var(--mono); font-size: 8px; font-weight: 500; letter-spacing: .01em; }
+  .st.ok { background: #e6f5f1; color: #0f766e; }
+  .st.warn { background: #fbf1df; color: #93600f; }
+  .st.bad { background: #fbeaec; color: #b23a4c; }
+  .st.idle { background: #eef1f6; color: #5d6e85; }
+  .mtable .cpu { font-family: var(--mono); font-size: 9px; color: #42536b; }
+
+  /* Watch screen */
+  .query-card { padding: 11px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .q-main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 108px 76px; gap: 8px; }
+  .q-expr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
+  .field { min-width: 0; }
+  .field label { display: flex; align-items: center; gap: 5px; font-size: 8.6px; font-weight: 600; color: #7a899e; letter-spacing: .04em; margin-bottom: 3px; text-transform: uppercase; }
+  .field label .opt { font-weight: 400; letter-spacing: 0; font-family: var(--mono); font-size: 8px; color: #98a6b9; text-transform: none; }
+  .input-mock { height: 28px; border: 1px solid #dfe5ee; background: #fbfcfe; border-radius: 7px; display: flex; align-items: center; padding: 0 8px; font-size: 10px; color: #253247; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .input-mock.center { justify-content: center; }
+  .input-mock .c-teal { color: var(--app-teal-dark); font-weight: 500; }
+  .input-mock .dim { color: #8b99ae; }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .vchip { font-family: var(--mono); font-size: 8.2px; color: #56677f; background: #f0f3f8; border: 1px solid #e4e9f1; border-radius: 5px; padding: 1px 5px; line-height: 1.5; }
+  .q-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 1px; }
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .tog { display: inline-flex; align-items: center; gap: 4px; height: 23px; padding: 0 6px 0 4px; border-radius: 6px; border: 1px solid #e4e9f1; background: #fff; color: #74849a; font-size: 9px; white-space: nowrap; }
+  .tog i { font-style: normal; font-family: var(--mono); font-size: 8.4px; background: #f0f3f8; border-radius: 4px; padding: 1px 4px; color: #4d5f77; }
+  .tog.on { background: #e9f6f2; border-color: #c5e5dd; color: #0f6f64; font-weight: 500; }
+  .tog.on i { background: #d2ede6; color: #0c665c; }
+  .watch-grid { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 9px; align-items: start; }
+  .stream-card { padding-bottom: 8px; }
+  .subcount { font-size: 9px; color: #7e8da3; font-weight: 400; }
+  .subcount b { color: #1e293b; font-family: var(--mono); }
+  .mini-actions { display: flex; gap: 9px; align-items: center; }
+  .hit { border: 1px solid #e9edf3; border-radius: 9px; padding: 7px 8px 8px; margin-bottom: 6px; background: #fff; }
+  .hit:last-of-type { margin-bottom: 2px; }
+  .hit-err { border-color: #f1d5d9; background: #fffafa; }
+  .hit-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+  .ev { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 5px; font-size: 8.4px; font-weight: 600; white-space: nowrap; }
+  .ev.ok { background: #e6f5f1; color: #0f766e; }
+  .ev.bad { background: #fbeaec; color: #b23a4c; }
+  .hit-time { font-family: var(--mono); font-size: 8.6px; color: #8695aa; }
+  .hit-thread { font-family: var(--mono); font-size: 8.4px; color: #6f8097; background: #f3f5f9; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .hit-cost { margin-left: auto; font-family: var(--mono); font-size: 9px; font-weight: 600; white-space: nowrap; }
+  .hit-cost.ok { color: #0f766e; }
+  .hit-cost.warn { color: #a36a12; }
+  .hit-cost.bad { color: #b23a4c; }
+  .hit-kv { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 6px; font-size: 9px; padding: 1.5px 0; min-width: 0; }
+  .hk { font-family: var(--mono); font-size: 8.4px; color: #8493a8; }
+  .hv { font-family: var(--mono); font-size: 8.8px; color: #33425a; overflow-wrap: anywhere; line-height: 1.55; }
+  .hv b { font-weight: 500; color: #1d2b42; }
+  .hv .ty { color: #6d55c0; }
+  .hv .str { color: #0f766e; }
+  .hv .num { color: #a35f16; }
+  .hv.dim { color: #8c9aae; }
+  .stream-foot { font-size: 8.6px; color: #8e9cb0; padding: 2px 2px 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .watch-side { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .stat { border: 1px solid #e9edf3; border-radius: 8px; padding: 6px 7px; background: #fbfcfe; }
+  .stat span { display: block; font-size: 8.4px; color: #8493a8; }
+  .stat b { display: block; font-family: var(--mono); font-size: 13px; font-weight: 600; color: #1c2a40; line-height: 1.4; white-space: nowrap; }
+  .stat b small { font-family: var(--sans); font-size: 8px; font-weight: 400; color: #8493a8; }
+  .stat b.rose { color: #b23a4c; }
+  .histo-head { display: flex; justify-content: space-between; font-size: 8.8px; color: #7d8da3; margin: 9px 0 3px; }
+  .histo { display: flex; align-items: flex-end; gap: 4px; height: 60px; padding: 3px 2px 0; border-bottom: 1px solid #e7ecf3; }
+  .histo i { flex: 1; display: block; border-radius: 3px 3px 0 0; background: #99d9d0; min-height: 3px; }
+  .histo i.hot { background: #f0b858; }
+  .histo-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 7.6px; color: #98a6b9; margin-top: 3px; }
+  .tipcard p { margin: 4px 0 0; font-size: 9.4px; line-height: 1.65; color: #687a90; }
+  .cmd-strip { display: flex; align-items: center; gap: 7px; background: #111c2e; color: #cbd5e1; border-radius: 9px; padding: 7px 9px; font-family: var(--mono); font-size: 9px; min-width: 0; }
+  .cmd-strip .prompt { color: #5eead4; flex: 0 0 auto; }
+  .cmd-strip code { white-space: nowrap; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; }
+  .cmd-strip code::-webkit-scrollbar { display: none; }
+  .cmd-strip .copy-mock { flex: 0 0 auto; font-family: var(--sans); font-size: 8.8px; color: #93c5fd; border-left: 1px solid rgba(148, 163, 184, 0.25); padding-left: 8px; }
+
+  /* Hotswap screen */
+  .hs-grid { display: grid; grid-template-columns: 154px minmax(0, 1.6fr) minmax(0, 0.9fr); gap: 9px; align-items: start; }
+  .hs-classes { padding: 9px 8px; }
+  .search-mock { height: 26px; border: 1px solid #dfe5ee; background: #fbfcfe; border-radius: 7px; display: flex; align-items: center; gap: 5px; padding: 0 7px; font-size: 9.4px; color: #93a1b5; white-space: nowrap; }
+  .search-mock .ic { font-size: 11px; }
+  .list-meta { font-family: var(--mono); font-size: 8px; color: #8e9cb0; padding: 7px 3px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .class-item { padding: 6px 7px; border-radius: 7px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .class-item b { font-family: var(--mono); font-size: 9.4px; font-weight: 500; color: #33445c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .class-item span { font-family: var(--mono); font-size: 7.8px; color: #8c9aae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .class-item.is-sel { background: #e9f6f2; }
+  .class-item.is-sel b { color: #0f6f64; font-weight: 600; }
+  .hs-code { padding: 0; overflow: hidden; }
+  .code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 0; border-bottom: 1px solid #e9edf3; flex-wrap: wrap; }
+  .code-tabs { display: flex; gap: 2px; }
+  .ct { font-size: 9.4px; color: #7f8ea4; padding: 3px 7px 7px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .ct.is-on { color: #0f6f64; font-weight: 600; border-bottom-color: #0d9488; }
+  .code-head .mcard-sub { padding-bottom: 7px; }
+  .code-scroll { overflow-x: auto; padding: 8px 0 9px; }
+  .code { font-family: var(--mono); font-size: 8.7px; line-height: 1.74; color: #33445c; }
+  .cl { display: flex; align-items: baseline; gap: 9px; padding: 0 10px; white-space: pre; }
+  .cl .ln { flex: 0 0 17px; width: 17px; text-align: right; color: #a5b2c4; font-size: 8.2px; user-select: none; }
+  .cl .sign { flex: 0 0 7px; color: transparent; font-size: 9px; }
+  .cl.add { background: rgba(13, 148, 136, 0.09); box-shadow: inset 2px 0 0 #0d9488; }
+  .cl.add .sign { color: #0f766e; }
+  .cl.add .src { color: #0f5f56; }
+  .kw { color: #6d55c0; }
+  .strc { color: #0f766e; }
+  .ann { color: #a35f16; }
+  .cm { color: #8c9aae; }
+  .code-foot { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-top: 1px solid #e9edf3; background: #fbfcfe; font-size: 8.8px; color: #5d6f86; flex-wrap: wrap; }
+  .code-foot .okic { color: #0d9488; font-size: 11px; }
+  .code-foot .mono { font-size: 8.5px; color: #42546c; }
+  .hs-side { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .pill-amber { font-size: 8.4px; font-weight: 600; color: #94610f; background: #fbf1df; border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .steps li { display: flex; align-items: flex-start; gap: 8px; position: relative; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: -9px; width: 1px; background: #e3e9f1; }
+  .step-ic { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; font-family: var(--mono); font-size: 8px; font-weight: 600; margin-top: 1px; position: relative; z-index: 1; }
+  .steps li.done .step-ic { background: #e0f2ee; color: #0f766e; }
+  .steps li.done .step-ic .ic { font-size: 9px; }
+  .steps li.cur .step-ic { background: #fdf1dd; color: #94610f; box-shadow: 0 0 0 3px rgba(217, 154, 43, 0.14); }
+  .steps li.todo .step-ic { background: #eef2f7; color: #8493a8; }
+  .steps b { display: block; font-size: 9.8px; font-weight: 600; color: #25344b; line-height: 1.45; }
+  .steps small { display: block; font-size: 8.2px; color: #8493a8; line-height: 1.5; font-family: var(--mono); margin-top: 1px; overflow-wrap: anywhere; }
+  .warn-note { border-color: #efdcc0; background: #fffaf1; }
+  .warn-note b { display: block; font-size: 9.6px; color: #8a5b12; margin-bottom: 3px; }
+  .warn-note p { margin: 0; font-size: 8.8px; line-height: 1.65; color: #77623f; }
+  .entry-row { display: flex; align-items: center; gap: 7px; padding: 5px 0; border-bottom: 1px solid #eef1f5; }
+  .entry-row:last-child { border-bottom: 0; padding-bottom: 1px; }
+  .entry-row > div { flex: 1; min-width: 0; }
+  .entry-row b { display: block; font-family: var(--mono); font-size: 8.8px; font-weight: 500; color: #2c3b53; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .entry-row small { display: block; font-family: var(--mono); font-size: 7.8px; color: #8a99ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .entry-id { font-family: var(--mono); font-size: 8.5px; color: #0f766e; background: #e7f6f2; border-radius: 4px; padding: 1px 5px; flex: 0 0 auto; }
+  .entry-act { font-size: 8.8px; font-weight: 500; color: #94610f; background: #fbf3e4; border-radius: 5px; padding: 2px 6px; flex: 0 0 auto; white-space: nowrap; }
+
+  /* Profiler screen */
+  .prof-form { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; padding: 9px 11px; }
+  .prof-form .field { flex: 1 1 84px; }
+  .prof-form .field.wide { flex: 2 1 170px; }
+  .prof-form .input-mock { height: 26px; font-size: 9.2px; }
+  .prof-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 9px; align-items: start; }
+  .flame-head-right { display: flex; align-items: center; gap: 7px; font-size: 8.8px; color: #8a99ad; }
+  .flame-search { height: 22px; border: 1px solid #dfe5ee; background: #fbfcfe; border-radius: 6px; padding: 0 7px; display: flex; align-items: center; gap: 4px; font-size: 8.8px; color: #94a2b5; width: 108px; }
+  .flame-search .ic { font-size: 10px; }
+  .flame-svg { width: 100%; height: auto; display: block; }
+  .flame-svg text { font-family: var(--mono); font-size: 8.9px; text-anchor: middle; pointer-events: none; }
+  .flame-caption { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 8.6px; color: #8c9aae; }
+  .prof-side { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .hot-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 34px; align-items: center; gap: 6px; padding: 4px 0; }
+  .hot-label { min-width: 0; }
+  .hot-label .mono { display: block; font-size: 8.5px; color: #33445c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hot-label small { display: block; font-size: 7.8px; color: #8b99ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hot-track { height: 7px; background: #eef2f6; border-radius: 4px; overflow: hidden; }
+  .hot-track i { display: block; height: 100%; background: #0d9488; border-radius: 4px; }
+  .hot-track i.hot { background: #e6a53a; }
+  .hot-row b { font-family: var(--mono); font-size: 8.8px; font-weight: 600; color: #33445c; text-align: right; white-space: nowrap; }
+  .ctx-list { display: flex; flex-direction: column; gap: 4px; }
+  .ctx-row { display: flex; justify-content: space-between; gap: 8px; font-size: 9px; color: #77879d; padding: 3px 0; border-bottom: 1px solid #f0f2f6; }
+  .ctx-row:last-child { border-bottom: 0; }
+  .ctx-row b { font-family: var(--mono); font-size: 8.7px; font-weight: 500; color: #33445c; text-align: right; overflow-wrap: anywhere; }
+  .ctx-row b.teal { color: #0f766e; }
+
+  .preview-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 11.5px; color: #8c8578; }
+  .preview-foot .ic { font-size: 12px; margin-right: 4px; color: #a39a8a; }
+
+  /* ---------- Coverage ---------- */
+  .cover-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cover-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 17px 17px; box-shadow: 0 2px 8px rgba(24, 34, 47, 0.04); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .cover-head { display: flex; align-items: center; gap: 10px; }
+  .cover-ic { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto; background: var(--accent-soft); color: var(--accent); }
+  .cover-ic .ic { font-size: 16px; }
+  .cover-ic.amber { background: #fbf1e2; color: #a5681e; }
+  .cover-ic.sky { background: #e9f1f8; color: #2f6c92; }
+  .cover-ic.violet { background: #efeafb; color: #6750ad; }
+  .cover-ic.rose { background: #fbe9eb; color: #b04a59; }
+  .cover-ic.slate { background: #eceff4; color: #526077; }
+  .cover-title { min-width: 0; flex: 1; }
+  .cover-title h3 { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
+  .cover-title p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .cover-count { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(47, 111, 94, 0.12); border-radius: 7px; padding: 3px 7px; white-space: nowrap; flex: 0 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-family: var(--mono); font-size: 10.5px; color: #39485b; background: #f8f5ef; border: 1px solid #ebe3d6; border-radius: 6px; padding: 3px 7px; line-height: 1.45; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+  .chip:hover { background: var(--accent-soft); border-color: rgba(47, 111, 94, 0.25); color: var(--accent); }
+  .cover-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; padding: 10px 14px; border: 1px dashed #d9d0bf; border-radius: 12px; background: rgba(255, 253, 249, 0.55); font-size: 12px; color: #6a7584; }
+  .cover-note b { color: var(--ink); font-weight: 600; }
+  .cover-note .mono { font-size: 11px; color: var(--accent); }
+
+  /* ---------- Mechanism ---------- */
+  .mech-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .journey { padding: 17px 20px 18px; }
+  .journey h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; }
+  .journey > p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .jlist { list-style: none; margin: 0; padding: 0; position: relative; }
+  .jlist::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 14px; width: 1.5px; background: #d6e3dc; }
+  .jlist li { position: relative; padding: 0 0 12px 32px; display: flex; flex-direction: column; gap: 1px; }
+  .jlist li:last-child { padding-bottom: 0; }
+  .jlist .jn { position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 9.5px; font-weight: 600; display: grid; place-items: center; z-index: 1; }
+  .jlist b { font-size: 13px; font-weight: 600; line-height: 1.5; }
+  .jlist span { font-size: 12px; color: #5f6b7b; line-height: 1.62; }
+  .jlist code { font-size: 11px; color: #3d5a53; background: #f0f5f2; border-radius: 4px; padding: 1px 4px; white-space: nowrap; }
+  .mech-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .risk-card { padding: 15px 17px 14px; }
+  .risk-card h3, .limits-card h3 { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; }
+  .risk-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+  .risk-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .risk-row:first-of-type { padding-top: 2px; }
+  .risk-tag { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--mono); font-size: 9.5px; font-weight: 600; border-radius: 6px; padding: 3px 6px; white-space: nowrap; margin-top: 1px; }
+  .risk-tag i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .r0 { color: #46617c; background: #ecf2f7; }
+  .r1 { color: #94610f; background: #fbf1df; }
+  .r2 { color: #a6592b; background: #fbeee3; }
+  .r3 { color: #b23a4c; background: #fbeaec; }
+  .risk-row b { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+  .risk-row span { display: block; font-size: 11.8px; color: #5e6a7a; line-height: 1.6; }
+  .limits-card { padding: 15px 17px 15px; background: #fbf8f1; }
+  .limits-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .limits-card li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.62; color: #525f70; }
+  .limits-card li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--copper); }
+  .limits-card code { font-size: 11px; color: #4f4334; background: #f1eadf; border-radius: 4px; padding: 1px 4px; white-space: nowrap; }
+
+  /* ---------- Roadmap ---------- */
+  .roadmap { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 11px 20px 8px; box-shadow: 0 2px 8px rgba(24, 34, 47, 0.04); }
+  .road-item { display: grid; grid-template-columns: 84px 132px minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px 0 14px; border-bottom: 1px solid var(--line-soft); position: relative; }
+  .road-item:last-child { border-bottom: 0; }
+  .road-phase { display: flex; flex-direction: column; gap: 2px; }
+  .road-phase strong { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: -.01em; }
+  .road-phase span { font-size: 11px; color: #8a8478; font-family: var(--mono); white-space: nowrap; }
+  .road-theme { font-size: 13.5px; font-weight: 600; line-height: 1.45; padding-top: 1px; }
+  .road-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .road-body p { margin: 0; font-size: 12.5px; line-height: 1.66; color: #4f5d6f; }
+  .road-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rtag { font-family: var(--mono); font-size: 10px; color: #4a5b6e; background: #f7f4ee; border: 1px solid #ebe3d6; border-radius: 5px; padding: 2px 6px; line-height: 1.5; white-space: nowrap; }
+  .next-box { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; background: var(--accent); color: #f3fbf7; border-radius: 16px; padding: 16px 19px; }
+  .next-box .nb-title { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+  .next-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; }
+  .next-list div { min-width: 0; }
+  .next-list b { display: block; font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .next-list span { display: block; font-size: 11.5px; line-height: 1.6; color: #c7e2d8; }
+
+  /* ---------- Footer ---------- */
+  .footer { margin-top: 48px; border-top: 1px solid var(--line); padding: 20px 0 34px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #7b838d; }
+  .footer b { color: #46505e; font-weight: 600; }
+  .src-links { display: flex; flex-wrap: wrap; gap: 5px 14px; }
+  .src-links a { color: #5b6c7d; border-bottom: 1px solid #d8cfc0; }
+  .src-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .fine { font-size: 11.5px; color: #938c80; line-height: 1.6; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .arch-grid, .mech-grid { grid-template-columns: 1fr; }
+    .arch-notes { padding: 4px 16px; }
+    .cover-grid { grid-template-columns: 1fr; }
+    .hs-grid { grid-template-columns: 140px minmax(0, 1fr); }
+    .hs-side { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; }
+    .next-box { grid-template-columns: 1fr; gap: 10px; }
+    .next-list { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (max-width: 820px) {
+    .wrap { width: calc(100% - 32px); }
+    .app-body { grid-template-columns: 1fr; min-height: 0; }
+    .mock-side { display: none; }
+    .dash-grid, .watch-grid, .prof-grid { grid-template-columns: 1fr; }
+    .dash-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .hs-grid { grid-template-columns: 1fr; }
+    .hs-classes { display: none; }
+    .hs-side { grid-template-columns: 1fr; }
+    .cmd-trigger { min-width: 0; max-width: 180px; }
+    .cmd-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .road-item { grid-template-columns: 74px minmax(0, 1fr); }
+    .road-body { grid-column: 1 / -1; padding-left: 0; }
+    .road-theme { padding-top: 0; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 14px; }
+    .wrap { width: calc(100% - 26px); }
+    .hero { padding-top: 24px; }
+    .hero h1 { margin-top: 16px; }
+    .hero h1 br { display: none; }
+    .lede { font-size: 14px; }
+    .hero-facts > div { flex: 1 1 44%; min-width: 0; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line-soft); }
+    .hero-facts > div + div { padding-left: 0; }
+    .hero-facts > div:nth-child(2n) { padding-left: 14px; border-right: 0; }
+    .hero-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+    .hero-facts > div:last-child { border-bottom: 0; }
+    .hero-toc { gap: 5px 14px; }
+    .section { padding-top: 38px; }
+    .section-head { gap: 10px; margin-bottom: 15px; }
+    .screen-tab { padding: 7px 9px; font-size: 12px; }
+    .screen-tab .tag { display: none; }
+    .preview-hint { display: none; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-side { grid-template-columns: 1fr; }
+    .q-main { grid-template-columns: 1fr 1fr; }
+    .q-main .field:nth-child(1), .q-main .field:nth-child(2) { grid-column: span 2; }
+    .q-expr { grid-template-columns: 1fr; }
+    .mock-tab:not(.is-active) { display: none; }
+    .mock-topbar { padding: 0 10px; }
+    .cmd-trigger { display: none; }
+    .mock-content { padding: 11px 10px 12px; }
+    .hide-xs { display: none; }
+    .mtable .hide-xs { display: none; }
+    .pg-title h3 { font-size: 15px; }
+    .mcard { padding: 10px; }
+    .route .road-item { grid-template-columns: 1fr; gap: 2px; }
+    .roadmap { padding: 8px 14px 6px; }
+    .cover-card { padding: 14px; }
+    .journey, .risk-card, .limits-card { padding: 14px; }
+    .hot-row { grid-template-columns: 82px minmax(0, 1fr) 32px; }
+    .mtabs-wrap { overflow-x: auto; }
+  }
+  @media (max-width: 400px) {
+    .mock-main .crumb small { display: none; }
+    .kpi-val { font-size: 15px; }
+    .quick b { font-size: 9.2px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7H21"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 8.5L9 3.5 6 12H2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6"/><path d="M12 18h8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h7M15 18h5"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2 0 2 1 3 2 3 0-3-1-6 1-8.8Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">
+      <span class="mark"><svg class="ic"><use href="#i-pulse"/></svg></span>
+      <span>Arthas Studio</span>
+      <span class="slash">/</span>
+      <span>产品规划蓝图</span>
+      <span class="ver">v0.1 · 2026.12.16</span>
+    </div>
+    <h1>把 Arthas 的 54 个命令，<br><span class="accent">收进一张安静的工作台。</span></h1>
+    <p class="lede">以 Arthas 4.3.6 官方文档为基线：高频诊断交给结构化界面，长尾能力交给原生命令台兜底；屏幕上永远看得见目标 JVM，也看得见每条操作对应的真实命令。</p>
+    <div class="hero-facts" aria-label="方案概览">
+      <div><strong>54</strong><span>官方命令 100% 可达</span></div>
+      <div><strong>7</strong><span>HTTP API 动作全链路编排</span></div>
+      <div><strong>4</strong><span>级风险护栏贯穿所有入口</span></div>
+      <div><strong>5</strong><span>个阶段从协议探针到交付</span></div>
+    </div>
+    <nav class="hero-toc" aria-label="章节导航">
+      <a href="#architecture"><span>01</span>产品骨架</a>
+      <a href="#preview"><span>02</span>界面预览</a>
+      <a href="#coverage"><span>03</span>能力覆盖</a>
+      <a href="#mechanism"><span>04</span>安全机制</a>
+      <a href="#roadmap"><span>05</span>交付路线</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 01 Architecture -->
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <div class="section-index">01</div>
+        <div>
+          <p class="kicker">产品骨架</p>
+          <h2>三层结构，一条主线：所有动作都是可验证的命令。</h2>
+          <p class="section-lead">GUI 不重写 Arthas 的诊断逻辑。它负责把表单变成命令、把命令放进独立会话、把持续返回的结果整理成可读、可筛选、可导出的界面。</p>
+        </div>
+      </div>
+      <div class="arch-grid">
+        <div class="card arch-card">
+          <svg class="arch-svg" viewBox="0 0 760 436" role="img" aria-label="Arthas Studio 架构：工作台 UI、Rust 应用核心与接入层，连接目标 JVM 内的 Arthas。">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8c9a8f"/></marker>
+            </defs>
+
+            <rect x="20" y="16" width="720" height="94" rx="14" fill="#fbf8f1" stroke="#e7dfd1"/>
+            <text x="36" y="38" class="kicker-s">01 · 工作台 UI / REACT</text>
+            <g>
+              <rect x="90" y="50" width="86" height="38" rx="9" fill="#ffffff" stroke="#e0d7c8"/><text x="133" y="74" text-anchor="middle" class="chip-t">总览</text>
+              <rect x="184" y="50" width="90" height="38" rx="9" fill="#ffffff" stroke="#e0d7c8"/><text x="229" y="74" text-anchor="middle" class="chip-t">方法观测</text>
+              <rect x="282" y="50" width="90" height="38" rx="9" fill="#ffffff" stroke="#e0d7c8"/><text x="327" y="74" text-anchor="middle" class="chip-t">链路分析</text>
+              <rect x="380" y="50" width="104" height="38" rx="9" fill="#e9f2ed" stroke="#c5ddd2"/><text x="432" y="74" text-anchor="middle" class="chip-t" fill="#245d4f">类与热更新</text>
+              <rect x="492" y="50" width="86" height="38" rx="9" fill="#ffffff" stroke="#e0d7c8"/><text x="535" y="74" text-anchor="middle" class="chip-t">火焰图</text>
+              <rect x="586" y="50" width="86" height="38" rx="9" fill="#ffffff" stroke="#e0d7c8"/><text x="629" y="74" text-anchor="middle" class="chip-t">命令台</text>
+            </g>
+
+            <line x1="380" y1="110" x2="380" y2="144" stroke="#8c9a8f" stroke-width="1.4" marker-end="url(#arw)"/>
+            <text x="390" y="132" class="arrow-t">Tauri IPC · 类型化事件</text>
+
+            <rect x="20" y="148" width="720" height="112" rx="14" fill="#fbf8f1" stroke="#e7dfd1"/>
+            <text x="36" y="170" class="kicker-s">02 · 应用核心 / RUST</text>
+            <g>
+              <rect x="36" y="184" width="132" height="58" rx="9" fill="#e9f2ed" stroke="#c5ddd2"/>
+              <text x="102" y="208" text-anchor="middle" class="box-t">SessionPool</text>
+              <text x="102" y="225" text-anchor="middle" class="box-s">会话池 · 任务编排</text>
+
+              <rect x="176" y="184" width="134" height="58" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="243" y="208" text-anchor="middle" class="box-t">Result Adapters</text>
+              <text x="243" y="225" text-anchor="middle" class="box-s">结构化 / 文本解析</text>
+
+              <rect x="318" y="184" width="124" height="58" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="380" y="208" text-anchor="middle" class="box-t">SafetyGuard</text>
+              <text x="380" y="225" text-anchor="middle" class="box-s">风险分级 · 审计</text>
+
+              <rect x="450" y="184" width="128" height="58" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="514" y="208" text-anchor="middle" class="box-t">ArtifactService</text>
+              <text x="514" y="225" text-anchor="middle" class="box-s">产物下载与索引</text>
+
+              <rect x="586" y="184" width="138" height="58" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="655" y="208" text-anchor="middle" class="box-t">LocalAttachMgr</text>
+              <text x="655" y="225" text-anchor="middle" class="box-s">进程发现 · Attach</text>
+            </g>
+
+            <line x1="240" y1="260" x2="240" y2="300" stroke="#8c9a8f" stroke-width="1.4" marker-end="url(#arw)"/>
+            <text x="250" y="285" class="arrow-t">子进程 · 流式 HTTP</text>
+            <line x1="590" y1="260" x2="590" y2="300" stroke="#8c9a8f" stroke-width="1.4" marker-end="url(#arw)"/>
+            <text x="600" y="285" class="arrow-t">POST /api</text>
+
+            <rect x="20" y="306" width="436" height="112" rx="14" fill="#fbf8f1" stroke="#e7dfd1"/>
+            <text x="36" y="327" class="kicker-s">03 · 接入层 / 连接中心</text>
+            <g>
+              <rect x="34" y="338" width="124" height="66" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="96" y="357" text-anchor="middle" class="box-t" style="font-size:11px">本地 Attach</text>
+              <text x="96" y="373" text-anchor="middle" class="box-s mono" style="font-size:9px">arthas-boot</text>
+              <text x="96" y="387" text-anchor="middle" class="box-s mono" style="font-size:9px">--attach-only</text>
+
+              <rect x="166" y="338" width="132" height="66" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="232" y="357" text-anchor="middle" class="box-t" style="font-size:11px">远程 HTTP API</text>
+              <text x="232" y="374" text-anchor="middle" class="box-s mono" style="font-size:9px">:8563 /api · 长轮询</text>
+              <text x="232" y="389" text-anchor="middle" class="box-s">Basic Auth</text>
+
+              <rect x="306" y="338" width="132" height="66" rx="9" fill="#ffffff" stroke="#e0d7c8"/>
+              <text x="372" y="357" text-anchor="middle" class="box-t" style="font-size:10.5px">Tunnel / Web Console</text>
+              <text x="372" y="374" text-anchor="middle" class="box-s">WebView 兜底</text>
+              <text x="372" y="389" text-anchor="middle" class="box-s">协议待验证</text>
+            </g>
+
+            <line x1="456" y1="368" x2="496" y2="368" stroke="#8c9a8f" stroke-width="1.4" marker-end="url(#arw)"/>
+            <text x="476" y="360" text-anchor="middle" class="arrow-t" style="font-size:8.5px">HTTP</text>
+
+            <rect x="500" y="306" width="240" height="112" rx="14" fill="#245d4f" stroke="#1d4d41"/>
+            <text x="516" y="327" class="kicker-s" style="fill:#a9d4c4">目标 JVM / ARTHAS AGENT</text>
+            <text x="516" y="351" class="box-t" fill="#f5fbf8" style="font-size:12px">Java 进程 + Arthas Agent</text>
+            <text x="516" y="369" class="box-s" fill="#c4e0d5" style="font-size:10px">任意已加载 Arthas 的 JVM</text>
+            <text x="516" y="386" class="box-s mono" fill="#9cd0bd" style="font-size:8.8px">dashboard · watch · trace · tt …</text>
+            <text x="516" y="402" class="box-s" fill="#c4e0d5" style="font-size:9.5px">保持 Arthas 原有语义与限制</text>
+          </svg>
+        </div>
+        <aside class="arch-notes" aria-label="三条设计主线">
+          <div class="note">
+            <span class="note-n">01</span>
+            <div>
+              <h3>表单即命令</h3>
+              <p>每个表单底部实时生成等效 Arthas 命令，可复制、可在命令台打开。命令目录由连接后的 help 动态补齐，内置 54 条命令与外部命令使用同一套入口。</p>
+            </div>
+          </div>
+          <div class="note">
+            <span class="note-n">02</span>
+            <div>
+              <h3>一个任务，一个会话</h3>
+              <p>watch / trace / dashboard 等流式命令各自占用独立 Arthas 会话，走 init_session → async_exec → pull_results 长轮询，互不阻塞，可独立停止与清理。</p>
+            </div>
+          </div>
+          <div class="note">
+            <span class="note-n">03</span>
+            <div>
+              <h3>先护栏，后执行</h3>
+              <p>风险分级贯穿表单、批量脚本和命令台：L1 默认限额与 TTL，L2 展示影响与回滚说明，L3 默认锁定并需要输入目标名确认，全部写入审计。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 Preview -->
+    <section class="section" id="preview">
+      <div class="section-head">
+        <div class="section-index">02</div>
+        <div>
+          <p class="kicker">界面预览</p>
+          <h2>四个工作界面，共用一套外壳与节奏。</h2>
+          <p class="section-lead">深色导航承载稳定的信息架构，浅色工作区承载高密度数据。页签切换工作现场，抽屉处理详情，等效命令始终在触手可及的位置。</p>
+        </div>
+      </div>
+
+      <div class="preview-top">
+        <div class="screen-tabs" role="tablist" aria-label="界面预览切换">
+          <button class="screen-tab" role="tab" id="tab-dashboard" aria-controls="screen-dashboard" aria-selected="true" data-screen="dashboard" data-title="总览"><svg class="ic"><use href="#i-grid"/></svg>总览<span class="tag">dashboard</span></button>
+          <button class="screen-tab" role="tab" id="tab-watch" aria-controls="screen-watch" aria-selected="false" data-screen="watch"><svg class="ic"><use href="#i-pulse"/></svg>方法观测<span class="tag">watch</span></button>
+          <button class="screen-tab" role="tab" id="tab-hotswap" aria-controls="screen-hotswap" aria-selected="false" data-screen="hotswap"><svg class="ic"><use href="#i-bolt"/></svg>类与热更新<span class="tag">retransform</span></button>
+          <button class="screen-tab" role="tab" id="tab-profiler" aria-controls="screen-profiler" aria-selected="false" data-screen="profiler"><svg class="ic"><use href="#i-flame"/></svg>性能剖析<span class="tag">profiler</span></button>
+        </div>
+        <div class="preview-hint"><svg class="ic"><use href="#i-arrow"/></svg>点击切换界面 · 预览为 1440 × 900 设计基准的缩放示意</div>
+      </div>
+
+      <div class="app-window" role="tabpanel" aria-label="Arthas Studio 界面预览">
+        <div class="app-titlebar">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <span class="doc-title">Arthas Studio</span>
+          <span class="doc-path">order-service-prod · 10.0.3.18:8563</span>
+        </div>
+        <div class="app-body">
+          <aside class="mock-side" aria-label="应用导航示意">
+            <div class="brand">
+              <span class="brand-mark"><svg class="ic"><use href="#i-pulse"/></svg></span>
+              <span class="brand-name">Arthas Studio<span class="brand-sub">诊断工作台</span></span>
+            </div>
+            <div class="target-card">
+              <div class="row"><span class="target-name">order-service-prod</span><i class="status-dot"></i></div>
+              <div class="target-meta">PID 24516 · 10.0.3.18:8563<br>Arthas 4.3.6 · OpenJDK 17</div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">工作台</div>
+              <div class="nav-item active" data-nav="dashboard"><svg class="ic"><use href="#i-grid"/></svg>总览</div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">在线诊断</div>
+              <div class="nav-item" data-nav="watch"><svg class="ic"><use href="#i-pulse"/></svg>方法观测<span class="count">2</span></div>
+              <div class="nav-item"><svg class="ic"><use href="#i-activity"/></svg>链路分析</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-layers"/></svg>时空隧道</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-code"/></svg>源码行探针</div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">类与运行时</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-book"/></svg>类浏览器</div>
+              <div class="nav-item" data-nav="hotswap"><svg class="ic"><use href="#i-bolt"/></svg>热更新工作台</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-cpu"/></svg>线程与内存</div>
+              <div class="nav-item" data-nav="profiler"><svg class="ic"><use href="#i-flame"/></svg>性能分析</div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">工作区</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-clock"/></svg>任务中心<span class="count">2</span></div>
+              <div class="nav-item"><svg class="ic"><use href="#i-terminal"/></svg>命令台</div>
+            </div>
+            <div class="side-foot">
+              <div class="side-task"><i class="mini-pulse"></i>2 个观测任务运行中</div>
+              <div class="nav-item"><svg class="ic"><use href="#i-shield"/></svg>只读模式 · 关</div>
+            </div>
+          </aside>
+
+          <div class="mock-main">
+            <header class="mock-topbar">
+              <div class="crumb">order-service-prod <small>生产 · live</small></div>
+              <div class="cmd-trigger"><svg class="ic"><use href="#i-search"/></svg><span>搜索页面、命令或已加载类…</span><kbd>Ctrl K</kbd></div>
+              <div class="top-icon" title="活动任务"><svg class="ic"><use href="#i-clock"/></svg></div>
+              <div class="top-icon" title="设置"><svg class="ic"><use href="#i-sliders"/></svg></div>
+            </header>
+            <div class="mock-tabs" aria-hidden="true">
+              <span class="mock-tab is-active" data-navtab="dashboard">总览 <span class="x">×</span></span>
+              <span class="mock-tab" data-navtab="watch">watch: OrderService#createOrder <span class="x">×</span></span>
+              <span class="mock-tab" data-navtab="hotswap">hotswap: OrderService <span class="x">×</span></span>
+              <span class="mock-tab" data-navtab="profiler">profiler: cpu <span class="x">×</span></span>
+              <span class="mock-tab-add">+</span>
+            </div>
+
+            <div class="mock-content">
+
+              <!-- Screen 1: Dashboard -->
+              <section class="screen is-active" id="screen-dashboard" data-screen="dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+                <div class="pg-head">
+                  <div class="pg-title">
+                    <h3>总览 <span class="en">dashboard</span></h3>
+                    <p>order-service-prod · PID 24516 · OpenJDK 17.0.11 · G1 GC · 运行 6d 14h</p>
+                  </div>
+                  <div class="pg-actions">
+                    <span class="live-pill"><i class="live-dot"></i>Live · 2s</span>
+                    <button type="button" class="ghost-btn"><svg class="ic"><use href="#i-sliders"/></svg>自定义指标</button>
+                  </div>
+                </div>
+
+                <div class="kpi-grid">
+                  <div class="kpi">
+                    <div class="kpi-top"><span>堆内存</span><svg class="ic"><use href="#i-layers"/></svg></div>
+                    <div class="kpi-val">1.84<small>/ 4.0 GB</small></div>
+                    <div class="kpi-foot"><span>46% · G1 · <span class="up">↑ 6.2%</span></span>
+                      <svg class="spark" viewBox="0 0 54 16" style="stroke:#0d9488"><path d="M1 12 C8 11 12 12 18 9 S28 10 34 7 S44 9 53 4"/></svg>
+                    </div>
+                  </div>
+                  <div class="kpi">
+                    <div class="kpi-top"><span>活跃线程</span><svg class="ic"><use href="#i-activity"/></svg></div>
+                    <div class="kpi-val">312<small>峰值 428</small></div>
+                    <div class="kpi-foot"><span>BLOCKED <b style="color:#b23a4c;font-family:var(--mono);font-weight:600">3</b> · 需关注</span>
+                      <svg class="spark" viewBox="0 0 54 16" style="stroke:#d99a2b"><path d="M1 10 C8 8 12 11 18 9 S28 6 34 9 S44 7 53 8"/></svg>
+                    </div>
+                  </div>
+                  <div class="kpi">
+                    <div class="kpi-top"><span>GC 暂停</span><svg class="ic"><use href="#i-clock"/></svg></div>
+                    <div class="kpi-val">2.1<small>秒 · Young 142</small></div>
+                    <div class="kpi-foot"><span>Full GC 0 次 · <span class="okc">正常</span></span>
+                      <svg class="spark" viewBox="0 0 54 16" style="stroke:#3478b8"><path d="M1 13 C10 12 16 13 24 11 S36 12 44 10 S50 11 53 9"/></svg>
+                    </div>
+                  </div>
+                  <div class="kpi">
+                    <div class="kpi-top"><span>进程 CPU</span><svg class="ic"><use href="#i-cpu"/></svg></div>
+                    <div class="kpi-val">38.6<small>% · 14 个可运行</small></div>
+                    <div class="kpi-foot"><span>采样间隔 200 ms</span>
+                      <svg class="spark" viewBox="0 0 54 16" style="stroke:#7c6bc4"><path d="M1 11 C8 9 12 12 18 7 S28 9 34 5 S44 8 53 3"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dash-grid">
+                  <div class="mcard">
+                    <div class="mcard-head">
+                      <div class="mcard-title">堆内存趋势 <span class="mcard-sub">近 15 分钟 · 2s 采样</span></div>
+                      <div class="legend">
+                        <span class="lg"><i style="background:#0d9488"></i>heap</span>
+                        <span class="lg"><i style="background:#3478b8"></i>eden</span>
+                        <span class="lg"><i style="background:#d99a2b"></i>old</span>
+                      </div>
+                    </div>
+                    <svg class="chart-svg" viewBox="0 0 560 170" role="img" aria-label="堆内存趋势折线图示意">
+                      <defs>
+                        <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#0d9488" stop-opacity=".24"/>
+                          <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <g stroke="#e8edf4" stroke-width="1" stroke-dasharray="3 5">
+                        <line x1="42" y1="22" x2="540" y2="22"/><line x1="42" y1="70" x2="540" y2="70"/><line x1="42" y1="118" x2="540" y2="118"/><line x1="42" y1="148" x2="540" y2="148"/>
+                      </g>
+                      <g fill="#93a1b5" font-size="9" font-family="JetBrains Mono, monospace">
+                        <text x="10" y="25">4G</text><text x="10" y="73">2G</text><text x="10" y="121">1G</text>
+                        <text x="42" y="162">11:27</text><text x="136" y="162">11:30</text><text x="230" y="162">11:33</text><text x="324" y="162">11:36</text><text x="418" y="162">11:39</text><text x="516" y="162">11:42</text>
+                      </g>
+                      <path d="M42 114 C76 108 96 112 130 100 S188 104 224 86 S284 92 320 78 S372 84 408 70 S476 76 540 58 L540 148 L42 148 Z" fill="url(#gTeal)"/>
+                      <path d="M42 114 C76 108 96 112 130 100 S188 104 224 86 S284 92 320 78 S372 84 408 70 S476 76 540 58" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M42 132 C82 126 110 130 150 124 S220 118 262 122 S330 112 370 116 S452 106 540 110" fill="none" stroke="#3478b8" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+                      <path d="M42 126 C110 122 170 118 232 116 S360 108 424 104 S492 98 540 94" fill="none" stroke="#d99a2b" stroke-width="1.6" stroke-linecap="round"/>
+                      <line x1="430" y1="22" x2="430" y2="148" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+                      <circle cx="430" cy="66" r="3.2" fill="#0d9488"/>
+                      <circle cx="540" cy="58" r="3.4" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+                    </svg>
+                  </div>
+
+                  <div class="dash-side">
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">快捷诊断</div><span class="link-mock">全部命令 →</span></div>
+                      <div class="quick-grid">
+                        <div class="quick"><span class="q-ic teal"><svg class="ic"><use href="#i-pulse"/></svg></span><div><b>方法观测</b><small>watch</small></div></div>
+                        <div class="quick"><span class="q-ic sky"><svg class="ic"><use href="#i-activity"/></svg></span><div><b>链路分析</b><small>trace · stack</small></div></div>
+                        <div class="quick"><span class="q-ic violet"><svg class="ic"><use href="#i-code"/></svg></span><div><b>类反编译</b><small>sc · sm · jad</small></div></div>
+                        <div class="quick"><span class="q-ic amber"><svg class="ic"><use href="#i-flame"/></svg></span><div><b>火焰图</b><small>profiler</small></div></div>
+                        <div class="quick"><span class="q-ic slate"><svg class="ic"><use href="#i-cpu"/></svg></span><div><b>线程快照</b><small>thread</small></div></div>
+                        <div class="quick"><span class="q-ic rose"><svg class="ic"><use href="#i-disk"/></svg></span><div><b>堆转储</b><small>heapdump</small></div></div>
+                      </div>
+                    </div>
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">活动任务 <span class="mcard-sub">2</span></div><span class="link-mock">任务中心 →</span></div>
+                      <div class="task-line"><i class="pulse-dot"></i><div><b>Watch · OrderService#createOrder</b><small>命中 18 · 运行 02:14 · TTL 09:21</small></div><span class="mini-stop"><svg class="ic"><use href="#i-stop"/></svg></span></div>
+                      <div class="task-line"><i class="pulse-dot"></i><div><b>Trace · PayCallback#handle</b><small>命中 4 · 运行 00:46 · TTL 09:48</small></div><span class="mini-stop"><svg class="ic"><use href="#i-stop"/></svg></span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mcard">
+                  <div class="mcard-head">
+                    <div class="mcard-title">最忙线程 <span class="mcard-sub">thread -n 5 · 采样 200 ms</span></div>
+                    <span class="link-mock">打开线程页 →</span>
+                  </div>
+                  <table class="mtable">
+                    <thead><tr><th>ID</th><th>线程名</th><th>状态</th><th>CPU</th><th class="hide-xs">栈顶帧</th></tr></thead>
+                    <tbody>
+                      <tr><td class="tid">58</td><td class="tname">http-nio-8080-exec-12</td><td><span class="st ok">RUNNABLE</span></td><td class="cpu">38.2%</td><td class="hide-xs"><span style="font-family:var(--mono);font-size:8.8px;color:#6c7d93">OrderController.createOrder(OrderController.java:46)</span></td></tr>
+                      <tr><td class="tid">21</td><td class="tname">pool-2-thread-1</td><td><span class="st bad">BLOCKED</span></td><td class="cpu">0.4%</td><td class="hide-xs"><span style="font-family:var(--mono);font-size:8.8px;color:#6c7d93">HikariPool.getConnection(HikariPool.java:112) · 持有者 exec-7</span></td></tr>
+                      <tr><td class="tid">34</td><td class="tname">GC Thread#3</td><td><span class="st ok">RUNNABLE</span></td><td class="cpu">2.1%</td><td class="hide-xs"><span style="font-family:var(--mono);font-size:8.8px;color:#6c7d93">G1 Evacuate Collection Set</span></td></tr>
+                      <tr><td class="tid">12</td><td class="tname">arthas-command-execute</td><td><span class="st idle">WAITING</span></td><td class="cpu">0.1%</td><td class="hide-xs"><span style="font-family:var(--mono);font-size:8.8px;color:#6c7d93">Watching · OrderService#createOrder</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- Screen 2: Watch -->
+              <section class="screen" id="screen-watch" data-screen="watch" role="tabpanel" aria-labelledby="tab-watch">
+                <div class="pg-head">
+                  <div class="pg-title">
+                    <h3>方法观测 <span class="en">watch</span></h3>
+                    <p>com.acme.order.OrderService#createOrder · ClassLoader 4b85612c · listenerId 5</p>
+                  </div>
+                  <div class="pg-actions">
+                    <span class="live-pill"><i class="live-dot"></i>监听中 · 02:14</span>
+                    <button type="button" class="soft-btn danger"><svg class="ic"><use href="#i-stop"/></svg>停止观测</button>
+                  </div>
+                </div>
+
+                <div class="mcard query-card">
+                  <div class="q-main">
+                    <div class="field"><label>类名</label><div class="input-mock"><span class="mono c-teal">com.acme.order.OrderService</span></div></div>
+                    <div class="field"><label>方法</label><div class="input-mock"><span class="mono">createOrder</span></div></div>
+                    <div class="field"><label>ClassLoader</label><div class="input-mock"><span class="mono">4b85612c</span></div></div>
+                    <div class="field"><label>次数 -n</label><div class="input-mock center"><span class="mono">20</span></div></div>
+                  </div>
+                  <div class="q-expr">
+                    <div class="field">
+                      <label>条件表达式 <span class="opt">OGNL</span></label>
+                      <div class="input-mock"><span class="mono dim">#cost &gt; 20</span></div>
+                    </div>
+                    <div class="field">
+                      <label>观察表达式</label>
+                      <div class="input-mock"><span class="mono">{params, returnObj, throwExp}</span></div>
+                      <div class="chips-row"><span class="vchip">params</span><span class="vchip">returnObj</span><span class="vchip">throwExp</span><span class="vchip">target</span><span class="vchip">#cost</span></div>
+                    </div>
+                  </div>
+                  <div class="q-foot">
+                    <div class="toggle-row">
+                      <span class="tog"><i>-b</i>调用前</span>
+                      <span class="tog"><i>-e</i>异常后</span>
+                      <span class="tog"><i>-s</i>返回后</span>
+                      <span class="tog on"><i>-f</i>结束后</span>
+                      <span class="tog on"><i>-x 2</i>展开</span>
+                      <span class="tog"><i>-E</i>正则</span>
+                    </div>
+                    <span class="link-mock">高级参数 +</span>
+                  </div>
+                </div>
+
+                <div class="watch-grid">
+                  <div class="mcard stream-card">
+                    <div class="mcard-head">
+                      <div class="mcard-title">实时命中 <span class="subcount">命中 <b>18</b> · TTL 09:21</span></div>
+                      <div class="mini-actions"><span class="link-mock">清空</span><span class="link-mock">导出 JSON</span></div>
+                    </div>
+
+                    <div class="hit">
+                      <div class="hit-top">
+                        <span class="ev ok">正常返回</span>
+                        <span class="hit-time">11:42:08.312</span>
+                        <span class="hit-thread">http-nio-8080-exec-12</span>
+                        <span class="hit-cost ok">8.4 ms</span>
+                      </div>
+                      <div class="hit-kv"><span class="hk">params[0]</span><span class="hv">@Long[882190]</span></div>
+                      <div class="hit-kv"><span class="hk">returnObj</span><span class="hv"><span class="ty">@OrderResult</span>{ <b>orderId</b>=<span class="str">"SO-20261216-0821"</span>, <b>amount</b>=<span class="num">268.00</span>, <b>status</b>=<span class="ty">CREATED</span> }</span></div>
+                    </div>
+
+                    <div class="hit hit-err">
+                      <div class="hit-top">
+                        <span class="ev bad">抛出异常</span>
+                        <span class="hit-time">11:42:07.904</span>
+                        <span class="hit-thread">http-nio-8080-exec-7</span>
+                        <span class="hit-cost bad">218.6 ms</span>
+                      </div>
+                      <div class="hit-kv"><span class="hk">params[0]</span><span class="hv">@Long[882187]</span></div>
+                      <div class="hit-kv"><span class="hk">throwExp</span><span class="hv"><span class="ty">@InventoryTimeoutException</span>: reserve <b>SKU-2091</b> timeout after 200ms</span></div>
+                      <div class="hit-kv"><span class="hk"></span><span class="hv dim">at com.acme.inventory.InventoryClient.reserve(InventoryClient.java:84)</span></div>
+                    </div>
+
+                    <div class="hit">
+                      <div class="hit-top">
+                        <span class="ev ok">正常返回</span>
+                        <span class="hit-time">11:42:06.781</span>
+                        <span class="hit-thread">http-nio-8080-exec-3</span>
+                        <span class="hit-cost warn">26.9 ms</span>
+                      </div>
+                      <div class="hit-kv"><span class="hk">params[0]</span><span class="hv">@Long[882181]</span></div>
+                      <div class="hit-kv"><span class="hk">returnObj</span><span class="hv"><span class="ty">@OrderResult</span>{ <b>orderId</b>=<span class="str">"SO-20261216-0818"</span>, <b>amount</b>=<span class="num">59.90</span>, <b>status</b>=<span class="ty">CREATED</span> }</span></div>
+                    </div>
+
+                    <div class="stream-foot"><span>仅保留最近 2,000 条 · 虚拟滚动</span><span class="mono">自动滚动：已暂停</span></div>
+                  </div>
+
+                  <div class="watch-side">
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">本次观测</div><span class="mcard-sub">listenerId 5</span></div>
+                      <div class="stat-grid">
+                        <div class="stat"><span>命中</span><b>18</b></div>
+                        <div class="stat"><span>异常</span><b class="rose">2</b></div>
+                        <div class="stat"><span>平均耗时</span><b>26.4 <small>ms</small></b></div>
+                        <div class="stat"><span>P95 耗时</span><b>96.2 <small>ms</small></b></div>
+                      </div>
+                      <div class="histo-head"><span>耗时分布</span><span>ms</span></div>
+                      <div class="histo" aria-hidden="true">
+                        <i style="height:26%"></i><i style="height:44%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:58%"></i><i style="height:36%"></i><i style="height:52%"></i><i class="hot" style="height:82%"></i><i style="height:22%"></i><i style="height:12%"></i>
+                      </div>
+                      <div class="histo-axis"><span>0</span><span>50</span><span>100</span><span>200+</span></div>
+                    </div>
+                    <div class="mcard tipcard">
+                      <div class="mcard-title">护栏已启用</div>
+                      <p>-n 20 次后自动停止，TTL 10 分钟兜底。ClassLoader 4b85612c 已带入命令；停止后可一键复位增强类。</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cmd-strip" aria-label="等效命令预览">
+                  <span class="prompt">$</span>
+                  <code>watch com.acme.order.OrderService createOrder '{params, returnObj, throwExp}' -f -x 2 -n 20 -c 4b85612c</code>
+                  <span class="copy-mock">复制</span>
+                </div>
+              </section>
+
+              <!-- Screen 3: Hotswap -->
+              <section class="screen" id="screen-hotswap" data-screen="hotswap" role="tabpanel" aria-labelledby="tab-hotswap">
+                <div class="pg-head">
+                  <div class="pg-title">
+                    <h3>类与热更新 <span class="en">retransform</span></h3>
+                    <p>com.acme.order.OrderService · order-service.jar · ClassLoader 4b85612c</p>
+                  </div>
+                  <div class="pg-actions">
+                    <span class="pill-amber">发布向导 · 第 4 / 5 步</span>
+                    <button type="button" class="ghost-btn">保存草稿</button>
+                    <button type="button" class="soft-btn amber"><svg class="ic"><use href="#i-bolt"/></svg>校验并应用</button>
+                  </div>
+                </div>
+
+                <div class="hs-grid">
+                  <div class="mcard hs-classes">
+                    <div class="search-mock"><svg class="ic"><use href="#i-search"/></svg>搜索类名…</div>
+                    <div class="list-meta">sc com.acme.order.* · 6 个结果</div>
+                    <div class="class-item is-sel"><b>OrderService</b><span>order-service.jar · 4b85612c</span></div>
+                    <div class="class-item"><b>OrderController</b><span>order-service.jar · 4b85612c</span></div>
+                    <div class="class-item"><b>InventoryClient</b><span>inventory-client.jar · 4b85612c</span></div>
+                    <div class="class-item"><b>PayCallback</b><span>pay-adapter.jar · 4b85612c</span></div>
+                    <div class="class-item"><b>OrderMapper</b><span>mybatis · 4b85612c</span></div>
+                    <div class="class-item"><b>StockDTO</b><span>common-api.jar · 4b85612c</span></div>
+                  </div>
+
+                  <div class="mcard hs-code">
+                    <div class="code-head">
+                      <div class="code-tabs"><span class="ct is-on">源码编辑</span><span class="ct">原始反编译</span><span class="ct">差异 +3</span></div>
+                      <span class="mcard-sub">Java · 草稿已保存 11:41</span>
+                    </div>
+                    <div class="code-scroll">
+                      <div class="code">
+                        <div class="cl"><span class="ln">41</span><span class="sign"></span><span class="src"><span class="kw">public</span> OrderResult createOrder(CreateOrderCmd cmd) {</span></div>
+                        <div class="cl"><span class="ln">42</span><span class="sign"></span><span class="src">    Order order = orderMapper.selectByNo(cmd.orderNo());</span></div>
+                        <div class="cl"><span class="ln">43</span><span class="sign"></span><span class="src">    <span class="kw">if</span> (order != <span class="kw">null</span> &amp;&amp; order.paid()) <span class="kw">return</span> OrderResult.of(order);</span></div>
+                        <div class="cl"><span class="ln">44</span><span class="sign"></span><span class="src">    <span class="kw">var</span> resp = inventoryClient.reserve(cmd.skuId(), cmd.qty());</span></div>
+                        <div class="cl add"><span class="ln">45</span><span class="sign">+</span><span class="src">    <span class="kw">if</span> (resp == <span class="kw">null</span> || !resp.success()) {</span></div>
+                        <div class="cl add"><span class="ln">46</span><span class="sign">+</span><span class="src">        <span class="kw">throw</span> <span class="kw">new</span> InventoryTimeoutException(<span class="strc">"reserve "</span> + cmd.skuId());</span></div>
+                        <div class="cl add"><span class="ln">47</span><span class="sign">+</span><span class="src">    }</span></div>
+                        <div class="cl"><span class="ln">48</span><span class="sign"></span><span class="src">    <span class="kw">var</span> result = orderService.doCreate(cmd, resp);</span></div>
+                        <div class="cl"><span class="ln">49</span><span class="sign"></span><span class="src">    log.info(<span class="strc">"order created {}"</span>, result.orderId());</span></div>
+                        <div class="cl"><span class="ln">50</span><span class="sign"></span><span class="src">    <span class="kw">return</span> result;</span></div>
+                        <div class="cl"><span class="ln">51</span><span class="sign"></span><span class="src">}</span></div>
+                      </div>
+                    </div>
+                    <div class="code-foot"><svg class="ic okic"><use href="#i-check"/></svg>编译成功 <span class="mono">OrderService.class · 3.2 KB</span><span class="mono" style="margin-left:auto;color:#8b99ad">mc -c 4b85612c</span></div>
+                  </div>
+
+                  <div class="hs-side">
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">发布流程</div><span class="pill-amber">retransform 优先</span></div>
+                      <ol class="steps">
+                        <li class="done"><span class="step-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>反编译并备份</b><small>jad --source-only</small></div></li>
+                        <li class="done"><span class="step-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>编辑 &amp; 差异检查</b><small>+3 行 · 草稿已保存</small></div></li>
+                        <li class="done"><span class="step-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>内存编译</b><small>mc · 0 errors</small></div></li>
+                        <li class="cur"><span class="step-ic">4</span><div><b>校验与确认</b><small>类签名 · 输入类简名确认</small></div></li>
+                        <li class="todo"><span class="step-ic">5</span><div><b>应用 &amp; 验证</b><small>retransform · jad 复核</small></div></li>
+                      </ol>
+                    </div>
+                    <div class="mcard warn-note">
+                      <b>硬约束 · 已检查</b>
+                      <p>redefine 不可增删字段/方法，且与 watch / trace 冲突；reset 无效。默认走 retransform，回滚时删除条目并重新触发。</p>
+                    </div>
+                    <div class="mcard">
+                      <div class="mcard-head" style="margin-bottom:4px"><div class="mcard-title">retransform 条目 <span class="mcard-sub">2</span></div><span class="link-mock">retransform -l</span></div>
+                      <div class="entry-row"><span class="entry-id">#12</span><div><b>OrderService</b><small>4b85612c · TransformCount 1</small></div><span class="entry-act">还原</span></div>
+                      <div class="entry-row"><span class="entry-id">#09</span><div><b>PayCallback</b><small>4b85612c · TransformCount 2</small></div><span class="entry-act">还原</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cmd-strip" aria-label="等效命令预览">
+                  <span class="prompt">$</span>
+                  <code>retransform -c 4b85612c /tmp/hotswap/classes/com/acme/order/OrderService.class</code>
+                  <span class="copy-mock">复制</span>
+                </div>
+              </section>
+
+              <!-- Screen 4: Profiler -->
+              <section class="screen" id="screen-profiler" data-screen="profiler" role="tabpanel" aria-labelledby="tab-profiler">
+                <div class="pg-head">
+                  <div class="pg-title">
+                    <h3>性能剖析 <span class="en">profiler</span></h3>
+                    <p>order-service-prod · async-profiler 4.6 · event cpu · 输出到 arthas-output/</p>
+                  </div>
+                  <div class="pg-actions">
+                    <span class="pill-amber">采样中 · 00:18</span>
+                    <button type="button" class="primary-btn"><svg class="ic"><use href="#i-stop"/></svg>停止并生成火焰图</button>
+                  </div>
+                </div>
+
+                <div class="mcard prof-form">
+                  <div class="field"><label>事件</label><div class="input-mock"><span class="mono">cpu</span></div></div>
+                  <div class="field"><label>采样间隔 -i</label><div class="input-mock"><span class="mono">10 ms</span></div></div>
+                  <div class="field"><label>时长 -d</label><div class="input-mock"><span class="mono">30 s</span></div></div>
+                  <div class="field"><label>格式 --format</label><div class="input-mock"><span class="mono">flamegraph</span></div></div>
+                  <div class="field wide hide-xs"><label>输出 --file</label><div class="input-mock"><span class="mono">arthas-output/profiler-20261216-1142.html</span></div></div>
+                </div>
+
+                <div class="prof-grid">
+                  <div class="mcard">
+                    <div class="mcard-head">
+                      <div class="mcard-title">火焰图 <span class="mcard-sub">1,284 samples · collapsed 解析</span></div>
+                      <div class="flame-head-right"><span>点击放大聚焦</span><div class="flame-search"><svg class="ic"><use href="#i-search"/></svg>搜索帧…</div></div>
+                    </div>
+                    <svg class="flame-svg" viewBox="0 0 560 178" role="img" aria-label="CPU 火焰图示意：OrderService.createOrder 调用链中 HikariPool.getConnection 与 socketRead0 为热点">
+                      <g>
+                        <title>Thread.run · 100%</title>
+                        <rect x="10" y="12" width="540" height="23" rx="4" fill="#0f766e"/>
+                        <text x="280" y="27.5" fill="#ffffff">Thread.run · 100% (1,284 samples)</text>
+                      </g>
+                      <g>
+                        <title>http-nio-8080-exec-12 · 81%</title>
+                        <rect x="10" y="38" width="436" height="23" rx="4" fill="#0f766e"/>
+                        <text x="228" y="53.5" fill="#ffffff">http-nio-8080-exec-12 · 81%</text>
+                      </g>
+                      <g>
+                        <title>other · 19%</title>
+                        <rect x="450" y="38" width="100" height="23" rx="4" fill="#64748b"/>
+                        <text x="500" y="53.5" fill="#ffffff">other · 19%</text>
+                      </g>
+                      <g>
+                        <title>Controller · 13%</title>
+                        <rect x="10" y="64" width="72" height="23" rx="4" fill="#0d9488"/>
+                        <text x="46" y="79.5" fill="#ffffff">Controller</text>
+                      </g>
+                      <g>
+                        <title>OrderService.createOrder · 28%</title>
+                        <rect x="84" y="64" width="150" height="23" rx="4" fill="#115e59"/>
+                        <text x="159" y="79.5" fill="#ffffff">OrderService.createOrder</text>
+                      </g>
+                      <g>
+                        <title>HikariPool.getConnection · 21%</title>
+                        <rect x="236" y="64" width="112" height="23" rx="4" fill="#f59e0b"/>
+                        <text x="292" y="79.5" fill="#3b2300">HikariPool.getConn</text>
+                      </g>
+                      <g>
+                        <title>jackson · 11%</title>
+                        <rect x="350" y="64" width="58" height="23" rx="4" fill="#2aa79b"/>
+                        <text x="379" y="79.5" fill="#ffffff">jackson</text>
+                      </g>
+                      <g>
+                        <title>bytes · 7%</title>
+                        <rect x="410" y="64" width="36" height="23" rx="4" fill="#5eead4"/>
+                      </g>
+                      <g>
+                        <title>resolveArgs · 13%</title>
+                        <rect x="10" y="90" width="72" height="23" rx="4" fill="#14b8a6"/>
+                        <text x="46" y="105.5" fill="#042f2e">resolveArgs</text>
+                      </g>
+                      <g>
+                        <title>validate · 8%</title>
+                        <rect x="84" y="90" width="46" height="23" rx="4" fill="#2aa79b"/>
+                        <text x="107" y="105.5" fill="#ffffff">validate</text>
+                      </g>
+                      <g>
+                        <title>InventoryClient.reserve · 9%</title>
+                        <rect x="132" y="90" width="50" height="23" rx="4" fill="#f59e0b"/>
+                        <text x="157" y="105.5" fill="#3b2300">reserve</text>
+                      </g>
+                      <g>
+                        <title>mapper.insert · 9%</title>
+                        <rect x="184" y="90" width="48" height="23" rx="4" fill="#14b8a6"/>
+                        <text x="208" y="105.5" fill="#042f2e">insert</text>
+                      </g>
+                      <g>
+                        <title>socketRead · 12%</title>
+                        <rect x="236" y="90" width="62" height="23" rx="4" fill="#f59e0b"/>
+                        <text x="267" y="105.5" fill="#3b2300">socketRead</text>
+                      </g>
+                      <g>
+                        <title>park · 9%</title>
+                        <rect x="300" y="90" width="46" height="23" rx="4" fill="#0d9488"/>
+                        <text x="323" y="105.5" fill="#ffffff">park</text>
+                      </g>
+                      <g>
+                        <title>writeValue · 11%</title>
+                        <rect x="350" y="90" width="58" height="23" rx="4" fill="#2aa79b"/>
+                        <text x="379" y="105.5" fill="#ffffff">writeValue</text>
+                      </g>
+                      <g>
+                        <title>Class.forName · 13%</title>
+                        <rect x="10" y="116" width="72" height="23" rx="4" fill="#99f6e4"/>
+                        <text x="46" y="131.5" fill="#042f2e">Class.forName</text>
+                      </g>
+                      <g>
+                        <title>http call · 9%</title>
+                        <rect x="132" y="116" width="50" height="23" rx="4" fill="#d97706"/>
+                        <text x="157" y="131.5" fill="#ffffff">http call</text>
+                      </g>
+                      <g>
+                        <title>execute · 9%</title>
+                        <rect x="184" y="116" width="48" height="23" rx="4" fill="#0d9488"/>
+                        <text x="208" y="131.5" fill="#ffffff">execute</text>
+                      </g>
+                      <g>
+                        <title>socketRead0 · 12%</title>
+                        <rect x="236" y="116" width="62" height="23" rx="4" fill="#d97706"/>
+                        <text x="267" y="131.5" fill="#ffffff">read0</text>
+                      </g>
+                      <line x1="10" y1="148" x2="550" y2="148" stroke="#e7ecf3" stroke-width="1"/>
+                      <text x="10" y="165" fill="#8b99ad" style="text-anchor:start;font-family:Outfit,sans-serif;font-size:9px">宽度 = 采样占比 · 悬停查看 Self / Total · 琥珀 = 热点路径</text>
+                    </svg>
+                  </div>
+
+                  <div class="prof-side">
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">Top 热点 <span class="mcard-sub">self time</span></div><span class="mcard-sub">占比</span></div>
+                      <div class="hot-row"><div class="hot-label"><span class="mono">socketRead0</span><small>HikariPool.getConnection</small></div><div class="hot-track"><i class="hot" style="width:84%"></i></div><b>18.6%</b></div>
+                      <div class="hot-row"><div class="hot-label"><span class="mono">http call</span><small>InventoryClient.reserve</small></div><div class="hot-track"><i class="hot" style="width:48%"></i></div><b>10.4%</b></div>
+                      <div class="hot-row"><div class="hot-label"><span class="mono">JDBC execute</span><small>OrderMapper.insert</small></div><div class="hot-track"><i style="width:37%"></i></div><b>7.8%</b></div>
+                      <div class="hot-row"><div class="hot-label"><span class="mono">writeValue</span><small>jackson serialize</small></div><div class="hot-track"><i style="width:22%"></i></div><b>4.9%</b></div>
+                    </div>
+                    <div class="mcard">
+                      <div class="mcard-head"><div class="mcard-title">采样上下文</div><span class="mcard-sub">profiler status</span></div>
+                      <div class="ctx-list">
+                        <div class="ctx-row"><span>事件 / 间隔</span><b>cpu · 10 ms</b></div>
+                        <div class="ctx-row"><span>已采样 / 时长</span><b>00:18 / 30 s</b></div>
+                        <div class="ctx-row"><span>采样线程</span><b>1,284 samples</b></div>
+                        <div class="ctx-row"><span>输出文件</span><b class="teal">arthas-output/profiler-…html</b></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cmd-strip" aria-label="等效命令预览">
+                  <span class="prompt">$</span>
+                  <code>profiler stop --format flamegraph --file arthas-output/profiler-20261216-1142.html</code>
+                  <span class="copy-mock">复制</span>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-foot">
+        <span><svg class="ic"><use href="#i-check"/></svg>外壳：深色导航（204px 缩放示意，对应设计值 244px，可折叠）· 顶栏上下文 · 工作区页签 · 内容卡片 · 等效命令条</span>
+        <span>预览数据为设计示意，非真实运行结果</span>
+      </div>
+    </section>
+
+    <!-- 03 Coverage -->
+    <section class="section" id="coverage">
+      <div class="section-head">
+        <div class="section-index">03</div>
+        <div>
+          <p class="kicker">能力覆盖</p>
+          <h2>54 条命令，一个都不留在界面之外。</h2>
+          <p class="section-lead">高频动作拥有专用工作台，其余能力进入命令台、命令目录与工具箱。连接后从 help 动态获取可用命令——由目标 Arthas 版本与 JDK 能力决定，不假装所有环境都一样。</p>
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic amber"><svg class="ic"><use href="#i-pulse"/></svg></span>
+            <div class="cover-title"><h3>观测诊断与性能</h3><p>独立工作台 · 实时流 · 限额与 TTL</p></div>
+            <span class="cover-count">8 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">watch</span><span class="chip">trace</span><span class="chip">stack</span><span class="chip">monitor</span><span class="chip">tt</span><span class="chip">line</span><span class="chip">profiler</span><span class="chip">jfr</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic"><svg class="ic"><use href="#i-cpu"/></svg></span>
+            <div class="cover-title"><h3>JVM 运行与内存</h3><p>总览 · 线程 · 内存与堆 · 对象工具</p></div>
+            <span class="cover-count">8 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">dashboard</span><span class="chip">jvm</span><span class="chip">memory</span><span class="chip">thread</span><span class="chip">heapdump</span><span class="chip">perfcounter</span><span class="chip">vmtool</span><span class="chip">getstatic</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic violet"><svg class="ic"><use href="#i-code"/></svg></span>
+            <div class="cover-title"><h3>类与字节码</h3><p>类浏览器 · 类加载器 · 热更新工作台</p></div>
+            <span class="cover-count">9 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">sc</span><span class="chip">sm</span><span class="chip">jad</span><span class="chip">dump</span><span class="chip">mc</span><span class="chip">redefine</span><span class="chip">retransform</span><span class="chip">classloader</span><span class="chip">classloader-metaspace</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic sky"><svg class="ic"><use href="#i-sliders"/></svg></span>
+            <div class="cover-title"><h3>运行时配置与表达式</h3><p>可编辑配置带确认 · OGNL Lab 带审计</p></div>
+            <span class="cover-count">6 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">sysprop</span><span class="chip">sysenv</span><span class="chip">vmoption</span><span class="chip">logger</span><span class="chip">mbean</span><span class="chip">ognl</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic rose"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <div class="cover-title"><h3>会话、安全与全局</h3><p>连接与身份 · 停止/复位区别清晰 · 全局开关</p></div>
+            <span class="cover-count">7 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">auth</span><span class="chip">options</span><span class="chip">session</span><span class="chip">version</span><span class="chip">reset</span><span class="chip">stop</span><span class="chip">quit</span>
+          </div>
+        </div>
+
+        <div class="cover-card">
+          <div class="cover-head">
+            <span class="cover-ic slate"><svg class="ic"><use href="#i-terminal"/></svg></span>
+            <div class="cover-title"><h3>命令台与任务</h3><p>结构化命令块 · 原生终端 · 批量脚本 · 后台 jobs</p></div>
+            <span class="cover-count">16 条</span>
+          </div>
+          <div class="chips">
+            <span class="chip">jobs</span><span class="chip">kill</span><span class="chip">fg</span><span class="chip">bg</span><span class="chip">grep</span><span class="chip">plaintext</span><span class="chip">wc</span><span class="chip">base64</span><span class="chip">cat</span><span class="chip">cls</span><span class="chip">echo</span><span class="chip">help</span><span class="chip">history</span><span class="chip">keymap</span><span class="chip">pwd</span><span class="chip">tee</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-note">
+        <span><b>另含运行机制：</b>外部命令（SPI 启动时加载，经 <span class="mono">help</span> 动态发现）· 批处理脚本（<span class="mono">.as</span>）· HTTP API 7 个动作 · MCP 实验端点（可选：<span class="mono">viewfile</span> / <span class="mono">upload_file</span>）</span>
+        <span><b>核对：</b>8 + 8 + 9 + 6 + 7 + 16 = <span class="mono">54</span></span>
+      </div>
+    </section>
+
+    <!-- 04 Mechanism -->
+    <section class="section" id="mechanism">
+      <div class="section-head">
+        <div class="section-index">04</div>
+        <div>
+          <p class="kicker">安全机制</p>
+          <h2>长任务有始有终，危险动作有据可查。</h2>
+          <p class="section-lead">生产诊断的风险来自两点：持续的字节码增强，以及难以撤销的修改。把风险分级做进每一个入口，而不是只在文档里提醒。</p>
+        </div>
+      </div>
+
+      <div class="mech-grid">
+        <div class="card journey">
+          <h3>一次观测任务的旅程</h3>
+          <p>从选择类到清理现场，六步闭环；每一步都能回看对应的等效命令。</p>
+          <ol class="jlist">
+            <li><span class="jn">1</span><b>选择目标</b><span>类与方法来自已加载类及 sm 联想；ClassLoader Hash 作为上下文自动带入 <code>-c</code>，多 ClassLoader 同名类不再猜。</span></li>
+            <li><span class="jn">2</span><b>生成命令</b><span>表单实时拼出等效命令，先看清楚再执行；可复制，也可在命令台打开由用户亲自回车。</span></li>
+            <li><span class="jn">3</span><b>风险护栏</b><span>未设 <code>-n</code> 时给出警告并启用 TTL；L2/L3 动作展示影响说明、回滚方式与确认输入。</span></li>
+            <li><span class="jn">4</span><b>独立会话</b><span><code>init_session → async_exec → pull_results</code> 长轮询；5 分钟消费者超时自动 <code>join_session</code> 续接，不重复执行。</span></li>
+            <li><span class="jn">5</span><b>结果适配</b><span>原生结构化 JSON 优先，文本表格解析兜底，ANSI 清洗后统一成对象树、调用树与指标图；无法解析时回退原始输出。</span></li>
+            <li><span class="jn">6</span><b>收尾与清理</b><span><code>interrupt_job</code> / <code>close_session</code>；TT 提示清空；retransform 条目可删除并重新触发；<code>reset</code> 单独确认。</span></li>
+          </ol>
+        </div>
+
+        <div class="mech-side">
+          <div class="card risk-card">
+            <h3>风险分级 · 贯穿表单、批量脚本与命令台</h3>
+            <div class="risk-row">
+              <span class="risk-tag r0"><i></i>L0 只读</span>
+              <div><b>直接执行</b><span>dashboard、jvm、thread、sc、sm、jad、sysenv、getstatic… 只读模式下唯一允许的等级。</span></div>
+            </div>
+            <div class="risk-row">
+              <span class="risk-tag r1"><i></i>L1 观测</span>
+              <div><b>默认限额 + TTL + 全局活动指示</b><span>watch / trace / stack / monitor / tt / line / profiler / jfr；一键停止与“停止并复位”入口。</span></div>
+            </div>
+            <div class="risk-row">
+              <span class="risk-tag r2"><i></i>L2 变更</span>
+              <div><b>影响说明 + 二次确认 + 审计</b><span>sysprop / vmoption / logger 写操作、heapdump、mc、tt 重放、OGNL 执行、vmtool forceGc 等。</span></div>
+            </div>
+            <div class="risk-row">
+              <span class="risk-tag r3"><i></i>L3 高危</span>
+              <div><b>默认锁定 · 输入目标名确认</b><span>stop、redefine、options unsafe、vmtool interruptThread 与未知风险的外部命令。</span></div>
+            </div>
+          </div>
+          <div class="card limits-card">
+            <h3>来自官方文档的硬边界</h3>
+            <ul>
+              <li><code>tt</code> 缓存退出 Arthas 也不会自动清除，需要 <code>tt -d -i &lt;index&gt;</code> 或 <code>tt --delete-all</code>。</li>
+              <li><code>retransform</code> 条目会持续生效；消除影响要删除条目并重新触发。</li>
+              <li><code>redefine</code> 不可恢复、<code>reset</code> 无效，且与 watch / trace / jad / tt 冲突——所以默认走 retransform。</li>
+              <li>profiler 文档列出的原生库为 Linux 与 macOS；JFR 不可用时 <code>classloader-metaspace</code> 不注册。</li>
+              <li>HTTP API 消费者 5 分钟超时；<code>exec</code> 长任务会挂起到超时，所以流式任务统一走异步会话。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Roadmap -->
+    <section class="section" id="roadmap">
+      <div class="section-head">
+        <div class="section-index">05</div>
+        <div>
+          <p class="kicker">交付路线</p>
+          <h2>先验证协议，再交付界面。约 9–11 周到 P4。</h2>
+          <p class="section-lead">按 2 名工程师估算。P0 先用真实 demo JVM 把 54 条命令的 HTTP 响应录成样本，再写界面：解析器按事实写，界面不返工。</p>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <div class="road-item">
+          <div class="road-phase"><strong>P0</strong><span>3–4 天</span></div>
+          <div class="road-theme">协议探针与设计基座</div>
+          <div class="road-body">
+            <p>对 math-game 与自建 Spring Boot 演示应用运行 54 条命令，产出 capability-matrix.json 与 fixtures；搭 Tauri + React 脚手架、设计 Token 与 App Shell。</p>
+            <div class="road-tags"><span class="rtag">capability-matrix</span><span class="rtag">fixtures</span><span class="rtag">设计 Token</span><span class="rtag">退出：可点击外壳</span></div>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-phase"><strong>P1</strong><span>1.5–2 周</span></div>
+          <div class="road-theme">连得上、看得清</div>
+          <div class="road-body">
+            <p>连接中心（本地 Attach + 远程 HTTP API）、命令目录（来自 help）、命令台（结构化命令块 + xterm 原生）、总览（dashboard / jvm / memory / thread 摘要）与 quit / stop 护栏。</p>
+            <div class="road-tags"><span class="rtag">本地 Attach</span><span class="rtag">远程 HTTP</span><span class="rtag">命令台</span><span class="rtag">Dashboard</span></div>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-phase"><strong>P2</strong><span>2–3 周</span></div>
+          <div class="road-theme">核心诊断与任务中心</div>
+          <div class="road-body">
+            <p>Watch、Trace / Stack、Monitor、TT、Line 专用界面；SessionPool / TaskOrchestrator；对象树、调用树、指标图；SafetyGuard V1、只读模式、审计与导出。</p>
+            <div class="road-tags"><span class="rtag">6 个观测命令</span><span class="rtag">SessionPool</span><span class="rtag">Result Adapters</span><span class="rtag">≥5 并发任务</span></div>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-phase"><strong>P3</strong><span>2–3 周</span></div>
+          <div class="road-theme">类、字节码与运行时配置</div>
+          <div class="road-body">
+            <p>类浏览器 sc / sm / jad、类加载器（含 metaspace）、热更新工作台（mc / redefine / retransform + 条目与回滚）、线程页完整版、内存与堆转储、运行时配置 6 页签、对象与表达式、产物中心。</p>
+            <div class="road-tags"><span class="rtag">类浏览器</span><span class="rtag">热更新工作台</span><span class="rtag">vmtool / ognl</span><span class="rtag">产物中心</span></div>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-phase"><strong>P4</strong><span>2 周</span></div>
+          <div class="road-theme">性能剖析与硬化</div>
+          <div class="road-body">
+            <p>Profiler 采集 + 内置火焰图 / 调用树 / Markdown；JFR；服务端 jobs 面板；批量脚本器；命令工具箱；外部命令目录；MCP 可选接入；Tunnel 研究与 WebView 兜底；打包签名与自动更新。</p>
+            <div class="road-tags"><span class="rtag">Profiler 火焰图</span><span class="rtag">JFR</span><span class="rtag">批量脚本</span><span class="rtag">三端安装包</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-box">
+        <div class="nb-title">启动 P0 前，只需确认三件事</div>
+        <div class="next-list">
+          <div><b>产品形态</b><span>推荐 Tauri 2 桌面（Rust + React）；备选 Electron，纯 TS 团队更快上手。</span></div>
+          <div><b>远程接入范围</b><span>首版直连 Arthas HTTP API；SSH 转发与 Tunnel 原生代理先做协议验证，未验证前 WebView 兜底。</span></div>
+          <div><b>首版优先级</b><span>Windows 优先、简体中文首发，macOS / Linux 同步对齐；自动化测试覆盖 54 条命令。</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div><b>资料基线</b> · Arthas 官方文档（站点显示 v4.3.6，2026-12-16 核对）· 完整方案见同目录 arthas-gui-plan.md</div>
+    <div class="src-links">
+      <a href="https://arthas.aliyun.com/doc/" target="_blank" rel="noopener">文档首页</a>
+      <a href="https://arthas.aliyun.com/doc/commands.html" target="_blank" rel="noopener">命令列表</a>
+      <a href="https://arthas.aliyun.com/doc/http-api.html" target="_blank" rel="noopener">Http API</a>
+      <a href="https://arthas.aliyun.com/doc/auth.html" target="_blank" rel="noopener">鉴权 auth</a>
+      <a href="https://arthas.aliyun.com/doc/tunnel.html" target="_blank" rel="noopener">Arthas Tunnel</a>
+      <a href="https://arthas.aliyun.com/doc/mcp-server.html" target="_blank" rel="noopener">MCP Server</a>
+      <a href="https://arthas.aliyun.com/doc/async.html" target="_blank" rel="noopener">后台异步任务</a>
+    </div>
+    <div class="fine">界面预览为静态设计示意，演示数据与火焰图均为样例，不代表真实运行结果。规划版本 v0.1。</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.screen-tab'));
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var navs = Array.prototype.slice.call(document.querySelectorAll('.mock-side .nav-item[data-nav]'));
+  var navTabs = Array.prototype.slice.call(document.querySelectorAll('.mock-tab[data-navtab]'));
+
+  function activate(name, focusTab) {
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-screen') === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focusTab) tab.focus();
+    });
+    screens.forEach(function (panel) {
+      panel.classList.toggle('is-active', panel.getAttribute('data-screen') === name);
+    });
+    navs.forEach(function (item) {
+      item.classList.toggle('active', item.getAttribute('data-nav') === name);
+    });
+    navTabs.forEach(function (item) {
+      item.classList.toggle('is-active', item.getAttribute('data-navtab') === name);
+    });
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    tab.addEventListener('click', function () {
+      activate(tab.getAttribute('data-screen'), false);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        activate(tabs[next].getAttribute('data-screen'), true);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help mc"
+  },
+  "response": {
+    "body": {
+      "command": "help mc",
+      "jobId": 25,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "sourcefiles",
+                "multiValued": true,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  mc /tmp/Test.java\n  mc -c 327a647b /tmp/Test.java\n  mc -d /tmp/output /tmp/ClassA.java /tmp/ClassB.java\n\nWIKI:\n  https://arthas.aliyun.com/doc/mc",
+            "name": "mc",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special ClassLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "Sets the destination directory for class files",
+                "longName": "directory",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": true,
+                "description": "Source file encoding",
+                "longName": "encoding"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Memory compiler, compiles java files into bytecode and class files in memory.",
+            "usage": "  mc [-c <value>] [--classLoaderClass <value>] [-d <value>] [--encoding <value>] [-h] sourcefiles... "
+          },
+          "jobId": 25,
+          "type": "help"
+        },
+        {
+          "jobId": 25,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "d7957378-fecf-458c-84a0-4a72842455ab",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 114
+  },
+  "error": null
+}

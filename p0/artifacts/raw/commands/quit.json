@@ -1,0 +1,24 @@
+{
+  "command": "quit",
+  "probes": [
+    {
+      "label": "quit-temp-session",
+      "request": {
+        "action": "exec",
+        "command": "quit",
+        "execTimeout": 4000
+      },
+      "response": {
+        "body": {
+          "command": "quit"
+        },
+        "message": "Exec command failed:java.lang.IllegalArgumentException: quit: command not found",
+        "sessionId": "2c02e136-bd57-42c4-ac78-c063ef931ecd",
+        "state": "FAILED",
+        "_httpStatus": 200,
+        "_elapsedMs": 4
+      },
+      "error": null
+    }
+  ]
+}

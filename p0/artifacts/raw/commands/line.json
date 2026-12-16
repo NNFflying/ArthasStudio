@@ -1,0 +1,183 @@
+{
+  "command": "line",
+  "probes": [
+    {
+      "label": "list-lines",
+      "request": {
+        "action": "exec",
+        "command": "line --list-lines --class com.acme.demo.OrderService --method createOrder",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "line --list-lines --class com.acme.demo.OrderService --method createOrder",
+          "jobId": 105,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "className": "com.acme.demo.OrderService",
+              "jobId": 105,
+              "lines": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                33,
+                34,
+                35
+              ],
+              "methodDesc": "(Lcom/acme/demo/CreateOrderCmd;)Lcom/acme/demo/OrderResult;",
+              "methodName": "createOrder",
+              "sourceFile": "OrderService.java",
+              "type": "line-list"
+            },
+            {
+              "className": "com.acme.demo.OrderService",
+              "jobId": 105,
+              "lines": [
+                39,
+                40
+              ],
+              "methodDesc": "(Ljava/lang/Long;I)Lcom/acme/demo/OrderResult;",
+              "methodName": "createOrder",
+              "sourceFile": "OrderService.java",
+              "type": "line-list"
+            },
+            {
+              "jobId": 105,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "301b1d2d-c762-4697-a988-65cafc30ca37",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 108
+      },
+      "error": null
+    },
+    {
+      "label": "probe-line",
+      "request": {
+        "action": "async_session",
+        "command": "line --class com.acme.demo.OrderService --method createOrder --line 34 --express '{params, localVarMap}' -n 2 -x 2"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "e323b7",
+          "consumerIdTail": "95_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "line --class com.acme.demo.OrderService --method createOrder --line 34 --express '{params, localVarMap}' -n 2 -x 2",
+            "jobId": 106,
+            "jobStatus": "READY"
+          },
+          "sessionId": "6e457385-25c9-4e8a-bb59-80fab1e323b7",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 7
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:37.260",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "line --class com.acme.demo.OrderService --method createOrder --line 34 --express '{params, localVarMap}' -n 2 -x 2",
+                "jobId": 106,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 78,
+                  "listenerId": 6,
+                  "methodCount": 1
+                },
+                "jobId": 106,
+                "success": true,
+                "type": "enhancer"
+              },
+              {
+                "className": "com.acme.demo.OrderService",
+                "cost": 28.455,
+                "jobId": 106,
+                "lineNumber": 34,
+                "methodDesc": "(Lcom/acme/demo/CreateOrderCmd;)Lcom/acme/demo/OrderResult;",
+                "methodName": "createOrder",
+                "threadId": 31,
+                "threadName": "order-worker-2",
+                "ts": "2026-12-16 11:52:37.376442400",
+                "type": "line",
+                "value": "@ArrayList[\n    @Object[][\n        @CreateOrderCmd[CreateOrderCmd[orderNo=SO-1203, skuId=SKU-1003, quantity=4]],\n    ],\n    @LinkedHashMap[\n        @String[cmd]:@CreateOrderCmd[CreateOrderCmd[orderNo=SO-1203, skuId=SKU-1003, quantity=4]],\n        @String[quantity]:@Integer[4],\n        @String[skuId]:@String[SKU-1003],\n        @String[orderId]:@Long[500203],\n        @String[resp]:@InventoryResp[InventoryResp[success=true, message=reserved 4 of SKU-1003]],\n        @String[amount]:@Double[119.6],\n        @String[inserted]:@Long[500203],\n    ],\n]"
+              },
+              {
+                "className": "com.acme.demo.OrderService",
+                "cost": 28.126,
+                "jobId": 106,
+                "lineNumber": 34,
+                "methodDesc": "(Lcom/acme/demo/CreateOrderCmd;)Lcom/acme/demo/OrderResult;",
+                "methodName": "createOrder",
+                "threadId": 30,
+                "threadName": "order-worker-1",
+                "ts": "2026-12-16 11:52:37.385575400",
+                "type": "line",
+                "value": "@ArrayList[\n    @Object[][\n        @CreateOrderCmd[CreateOrderCmd[orderNo=SO-1204, skuId=SKU-1004, quantity=1]],\n    ],\n    @LinkedHashMap[\n        @String[cmd]:@CreateOrderCmd[CreateOrderCmd[orderNo=SO-1204, skuId=SKU-1004, quantity=1]],\n        @String[quantity]:@Integer[1],\n        @String[skuId]:@String[SKU-1004],\n        @String[orderId]:@Long[500204],\n        @String[resp]:@InventoryResp[InventoryResp[success=true, message=reserved 1 of SKU-1004]],\n        @String[amount]:@Double[29.9],\n        @String[inserted]:@Long[500204],\n    ],\n]"
+              },
+              {
+                "jobId": 106,
+                "statusCode": 0,
+                "type": "status"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          }
+        ],
+        "interrupt": null,
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 4
+        }
+      },
+      "error": null
+    }
+  ]
+}

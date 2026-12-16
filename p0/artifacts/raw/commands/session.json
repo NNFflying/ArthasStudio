@@ -1,0 +1,40 @@
+{
+  "command": "session",
+  "probes": [
+    {
+      "label": "read",
+      "request": {
+        "action": "exec",
+        "command": "session",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "session",
+          "jobId": 54,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "javaPid": 33756,
+              "jobId": 54,
+              "sessionId": "0bc9b04b-b279-41b7-92c0-6ad73203aa16",
+              "tunnelConnected": false,
+              "type": "session"
+            },
+            {
+              "jobId": 54,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "0bc9b04b-b279-41b7-92c0-6ad73203aa16",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 115
+      },
+      "error": null
+    }
+  ]
+}

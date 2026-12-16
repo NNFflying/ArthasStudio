@@ -1,0 +1,98 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help sc"
+  },
+  "response": {
+    "body": {
+      "command": "help sc",
+      "jobId": 9,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  sc -d org.apache.commons.lang.StringUtils\n  sc -d org/apache/commons/lang/StringUtils\n  sc -d *StringUtils\n  sc -d -f org.apache.commons.lang.StringUtils\n  sc -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/sc",
+            "name": "sc",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "The return value of the special class's ClassLoader#toString().",
+                "longName": "classLoaderStr",
+                "shortName": "cs"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display the details of class",
+                "longName": "details",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (0 by default)",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display all the member variables",
+                "longName": "field",
+                "shortName": "f"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum number of matching classes with details (100 by default)",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Search all the classes loaded by JVM",
+            "usage": "  sc [-c <value>] [--classLoaderClass <value>] [-cs <value>] [-d] [-x <value>] [-f] [-h] [-n <value>] [-E] class-pattern "
+          },
+          "jobId": 9,
+          "type": "help"
+        },
+        {
+          "jobId": 9,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "81c28175-6699-4718-932d-edeca22aa1ed",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 112
+  },
+  "error": null
+}

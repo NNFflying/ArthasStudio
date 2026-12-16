@@ -1,0 +1,184 @@
+{
+  "command": "sc",
+  "probes": [
+    {
+      "label": "order-details",
+      "request": {
+        "action": "exec",
+        "command": "sc -d -f com.acme.demo.OrderService",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "sc -d -f com.acme.demo.OrderService",
+          "jobId": 82,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "classInfo": {
+                "annotation": false,
+                "annotations": [],
+                "anonymousClass": false,
+                "array": false,
+                "classInfo": "com.acme.demo.OrderService",
+                "classLoaderHash": "6bc7c054",
+                "classloader": [
+                  "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                ],
+                "codeSource": "/E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/demo-app/target/demo-app.jar",
+                "enum": false,
+                "fields": [
+                  {
+                    "annotations": [],
+                    "modifier": "final,private,static",
+                    "name": "log",
+                    "static": true,
+                    "type": "org.slf4j.Logger",
+                    "value": "com.taobao.arthas.core.command.model.ObjectVO@558f32ae"
+                  },
+                  {
+                    "annotations": [],
+                    "modifier": "final,public,static",
+                    "name": "COUNTER",
+                    "static": true,
+                    "type": "java.util.concurrent.atomic.AtomicLong",
+                    "value": "com.taobao.arthas.core.command.model.ObjectVO@2c6cea95"
+                  },
+                  {
+                    "annotations": [],
+                    "modifier": "final,private,static",
+                    "name": "SERVICE_VERSION",
+                    "static": true,
+                    "type": "java.lang.String",
+                    "value": "com.taobao.arthas.core.command.model.ObjectVO@7dd99140"
+                  },
+                  {
+                    "annotations": [],
+                    "modifier": "final,private",
+                    "name": "inventoryClient",
+                    "static": false,
+                    "type": "com.acme.demo.InventoryClient"
+                  },
+                  {
+                    "annotations": [],
+                    "modifier": "final,private",
+                    "name": "orderMapper",
+                    "static": false,
+                    "type": "com.acme.demo.OrderMapper"
+                  },
+                  {
+                    "annotations": [],
+                    "modifier": "final,private",
+                    "name": "failureCount",
+                    "static": false,
+                    "type": "java.util.concurrent.atomic.AtomicInteger"
+                  }
+                ],
+                "interface": false,
+                "interfaces": [],
+                "localClass": false,
+                "memberClass": false,
+                "modifier": "public",
+                "name": "com.acme.demo.OrderService",
+                "primitive": false,
+                "simpleName": "OrderService",
+                "superClass": [
+                  "java.lang.Object"
+                ],
+                "synthetic": false
+              },
+              "detailed": true,
+              "jobId": 82,
+              "segment": 0,
+              "type": "sc",
+              "withField": true
+            },
+            {
+              "jobId": 82,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 82,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "e5f60fe4-2cdc-4c38-bca1-e883f60519bb",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 125
+      },
+      "error": null
+    },
+    {
+      "label": "hotfix-details",
+      "request": {
+        "action": "exec",
+        "command": "sc -d com.acme.demo.HotfixTarget",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "sc -d com.acme.demo.HotfixTarget",
+          "jobId": 94,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "classInfo": {
+                "annotation": false,
+                "annotations": [],
+                "anonymousClass": false,
+                "array": false,
+                "classInfo": "com.acme.demo.HotfixTarget",
+                "classLoaderHash": "6bc7c054",
+                "classloader": [
+                  "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                ],
+                "codeSource": "/E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/demo-app/target/demo-app.jar",
+                "enum": false,
+                "interface": false,
+                "interfaces": [],
+                "localClass": false,
+                "memberClass": false,
+                "modifier": "public",
+                "name": "com.acme.demo.HotfixTarget",
+                "primitive": false,
+                "simpleName": "HotfixTarget",
+                "superClass": [
+                  "java.lang.Object"
+                ],
+                "synthetic": false
+              },
+              "detailed": true,
+              "jobId": 94,
+              "segment": 0,
+              "type": "sc",
+              "withField": false
+            },
+            {
+              "jobId": 94,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 94,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "199bc731-7180-45ef-81ec-94a5fa1b2a73",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    }
+  ]
+}

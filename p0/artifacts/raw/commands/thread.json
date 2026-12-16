@@ -1,0 +1,139 @@
+{
+  "command": "thread",
+  "probes": [
+    {
+      "label": "top-2",
+      "request": {
+        "action": "exec",
+        "command": "thread -n 2",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "thread -n 2",
+          "jobId": 58,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "all": false,
+              "busyThreads": [
+                {
+                  "blockedCount": 13,
+                  "blockedTime": -1,
+                  "cpu": 0,
+                  "daemon": false,
+                  "deltaTime": 0,
+                  "group": "main",
+                  "id": 1,
+                  "inNative": false,
+                  "interrupted": false,
+                  "lockInfo": {
+                    "className": "java.lang.Thread",
+                    "identityHashCode": 834600351
+                  },
+                  "lockName": "java.lang.Thread@31befd9f",
+                  "lockOwnerId": -1,
+                  "lockedMonitors": [],
+                  "lockedSynchronizers": [],
+                  "name": "main",
+                  "priority": 5,
+                  "stackTrace": [
+                    {
+                      "fileName": "Object.java",
+                      "lineNumber": -2,
+                      "className": "java.lang.Object",
+                      "methodName": "wait0"
+                    },
+                    {
+                      "fileName": "Object.java",
+                      "lineNumber": 366,
+                      "className": "java.lang.Object",
+                      "methodName": "wait"
+                    },
+                    {
+                      "fileName": "Thread.java",
+                      "lineNumber": 2078,
+                      "className": "java.lang.Thread",
+                      "methodName": "join"
+                    },
+                    {
+                      "fileName": "Thread.java",
+                      "lineNumber": 2154,
+                      "className": "java.lang.Thread",
+                      "methodName": "join"
+                    },
+                    {
+                      "fileName": "DemoApplication.java",
+                      "lineNumber": 62,
+                      "className": "com.acme.demo.DemoApplication",
+                      "methodName": "main"
+                    }
+                  ],
+                  "state": "WAITING",
+                  "suspended": false,
+                  "time": 578,
+                  "waitedCount": 2,
+                  "waitedTime": -1
+                },
+                {
+                  "blockedCount": 0,
+                  "blockedTime": -1,
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 9,
+                  "inNative": false,
+                  "interrupted": false,
+                  "lockOwnerId": -1,
+                  "lockedMonitors": [],
+                  "lockedSynchronizers": [],
+                  "name": "Reference Handler",
+                  "priority": 10,
+                  "stackTrace": [
+                    {
+                      "fileName": "Reference.java",
+                      "lineNumber": -2,
+                      "className": "java.lang.ref.Reference",
+                      "methodName": "waitForReferencePendingList"
+                    },
+                    {
+                      "fileName": "Reference.java",
+                      "lineNumber": 246,
+                      "className": "java.lang.ref.Reference",
+                      "methodName": "processPendingReferences"
+                    },
+                    {
+                      "fileName": "Reference.java",
+                      "lineNumber": 208,
+                      "className": "java.lang.ref.Reference$ReferenceHandler",
+                      "methodName": "run"
+                    }
+                  ],
+                  "state": "RUNNABLE",
+                  "suspended": false,
+                  "time": 0,
+                  "waitedCount": 0,
+                  "waitedTime": -1
+                }
+              ],
+              "jobId": 58,
+              "type": "thread"
+            },
+            {
+              "jobId": 58,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "80998d95-1957-47d0-aa83-f93be8d9211a",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 233
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "command": "help",
+  "probes": [
+    {
+      "label": "index",
+      "request": {
+        "action": "exec",
+        "command": "help",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "help",
+          "jobId": 5,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "commands": [
+                {
+                  "arguments": [],
+                  "name": "help",
+                  "options": [],
+                  "summary": "Display Arthas Help"
+                },
+                {
+                  "arguments": [],
+                  "name": "auth",
+                  "options": [],
+                  "summary": "Authenticates the current session"
+                },
+                {
+                  "arguments": [],
+                  "name": "keymap",
+                  "options": [],
+                  "summary": "Display all the available keymap for the specified connection."
+                },
+                {
+                  "arguments": [],
+                  "name": "sc",
+                  "options": [],
+                  "summary": "Search all the classes loaded by JVM"
+                },
+                {
+                  "arguments": [],
+                  "name": "sm",
+                  "options": [],
+                  "summary": "Search the method of classes loaded by JVM"
+                },
+                {
+                  "arguments": [],
+                  "name": "classloader",
+                  "options": [],
+                  "summary": "Show classloader info"
+                },
+                {
+                  "arguments": [],
+                  "name": "jad",
+                  "options": [],
+                  "summary": "Decompile class"
+                },
+                {
+                  "arguments": [],
+                  "name": "getstatic",
+                  "options": [],
+                  "summary": "Show the static field of a class"
+                },
+                {
+                  "arguments": [],
+                  "name": "monitor",
+                  "options": [],
+                  "summary": "Monitor method execution statistics, e.g. total/success/failure count, average rt, fail rate, etc. "
+                },
+                {
+                  "arguments": [],
+                  "name": "stack",
+                  "options": [],
+                  "summary": "Display the stack trace for the specified class and method"
+                },
+                {
+                  "arguments": [],
+                  "name": "thread",
+                  "options": [],
+                  "summary": "Display thread info, thread stack"
+                },
+                {
+                  "arguments": [],
+                  "name": "trace",
+                  "options": [],
+                  "summary": "Trace the execution time of specified method invocation."
+                },
+                {
+                  "arguments": [],
+                  "name": "watch",
+                  "options": [],
+                  "summary": "Display the input/output parameter, return object, and thrown exception of specified method invocation"
+                },
+                {
+                  "arguments": [],
+                  "name": "line",
+                  "options": [],
+                  "summary": "Watch local variables and expression result at specified source line numbers"
+                },
+                {
+                  "arguments": [],
+                  "name": "tt",
+                  "options": [],
+                  "summary": "Time Tunnel"
+                },
+                {
+                  "arguments": [],
+                  "name": "jvm",
+                  "options": [],
+                  "summary": "Display the target JVM information"
+                },
+                {
+                  "arguments": [],
+                  "name": "memory",
+                  "options": [],
+                  "summary": "Display jvm memory info."
+                },
+                {
+                  "arguments": [],
+                  "name": "perfcounter",
+                  "options": [],
+                  "summary": "Display the perf counter information."
+                },
+                {
+                  "arguments": [],
+                  "name": "ognl",
+                  "options": [],
+                  "summary": "Execute ognl expression."
+                },
+                {
+                  "arguments": [],
+                  "name": "mc",
+                  "options": [],
+                  "summary": "Memory compiler, compiles java files into bytecode and class files in memory."
+                },
+                {
+                  "arguments": [],
+                  "name": "redefine",
+                  "options": [],
+                  "summary": "Redefine classes. @see Instrumentation#redefineClasses(ClassDefinition...)"
+                },
+                {
+                  "arguments": [],
+                  "name": "retransform",
+                  "options": [],
+                  "summary": "Retransform classes. @see Instrumentation#retransformClasses(Class...)"
+                },
+                {
+                  "arguments": [],
+                  "name": "dashboard",
+                  "options": [],
+                  "summary": "Overview of target jvm's thread, memory, gc, vm, tomcat info."
+                },
+                {
+                  "arguments": [],
+                  "name": "dump",
+                  "options": [],
+                  "summary": "Dump class byte array from JVM"
+                },
+                {
+                  "arguments": [],
+                  "name": "heapdump",
+                  "options": [],
+                  "summary": "Heap dump"
+                },
+                {
+                  "arguments": [],
+                  "name": "options",
+                  "options": [],
+                  "summary": "View and change various Arthas options"
+                },
+                {
+                  "arguments": [],
+                  "name": "cls",
+                  "options": [],
+                  "summary": "Clear the screen"
+                },
+                {
+                  "arguments": [],
+                  "name": "reset",
+                  "options": [],
+                  "summary": "Reset all the enhanced classes"
+                },
+                {
+                  "arguments": [],
+                  "name": "version",
+                  "options": [],
+                  "summary": "Display Arthas version"
+                },
+                {
+                  "arguments": [],
+                  "name": "session",
+                  "options": [],
+                  "summary": "Display current session information"
+                },
+                {
+                  "arguments": [],
+                  "name": "sysprop",
+                  "options": [],
+                  "summary": "Display and change the system properties."
+                },
+                {
+                  "arguments": [],
+                  "name": "sysenv",
+                  "options": [],
+                  "summary": "Display the system env."
+                },
+                {
+                  "arguments": [],
+                  "name": "vmoption",
+                  "options": [],
+                  "summary": "Display, and update the vm diagnostic options."
+                },
+                {
+                  "arguments": [],
+                  "name": "logger",
+                  "options": [],
+                  "summary": "Print logger info, and update the logger level"
+                },
+                {
+                  "arguments": [],
+                  "name": "history",
+                  "options": [],
+                  "summary": "Display command history"
+                },
+                {
+                  "arguments": [],
+                  "name": "cat",
+                  "options": [],
+                  "summary": "Concatenate and print files"
+                },
+                {
+                  "arguments": [],
+                  "name": "base64",
+                  "options": [],
+                  "summary": "Encode and decode using Base64 representation"
+                },
+                {
+                  "arguments": [],
+                  "name": "echo",
+                  "options": [],
+                  "summary": "write arguments to the standard output"
+                },
+                {
+                  "arguments": [],
+                  "name": "pwd",
+                  "options": [],
+                  "summary": "Return working directory name"
+                },
+                {
+                  "arguments": [],
+                  "name": "mbean",
+                  "options": [],
+                  "summary": "Display the mbean information"
+                },
+                {
+                  "arguments": [],
+                  "name": "grep",
+                  "options": [],
+                  "summary": "grep command for pipes."
+                },
+                {
+                  "arguments": [],
+                  "name": "tee",
+                  "options": [],
+                  "summary": "tee command for pipes."
+                },
+                {
+                  "arguments": [],
+                  "name": "profiler",
+                  "options": [],
+                  "summary": "Async Profiler. https://github.com/jvm-profiling-tools/async-profiler"
+                },
+                {
+                  "arguments": [],
+                  "name": "vmtool",
+                  "options": [],
+                  "summary": "jvm tool"
+                },
+                {
+                  "arguments": [],
+                  "name": "stop",
+                  "options": [],
+                  "summary": "Stop/Shutdown Arthas server and exit the console."
+                },
+                {
+                  "arguments": [],
+                  "name": "classloader-metaspace",
+                  "options": [],
+                  "summary": "Show ClassLoader metaspace statistics"
+                },
+                {
+                  "arguments": [],
+                  "name": "jfr",
+                  "options": [],
+                  "summary": "Java Flight Recorder Command"
+                }
+              ],
+              "jobId": 5,
+              "type": "help"
+            },
+            {
+              "jobId": 5,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "6a6a06a5-2cc9-49a9-886a-666a607de925",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 120
+      },
+      "error": null
+    }
+  ]
+}

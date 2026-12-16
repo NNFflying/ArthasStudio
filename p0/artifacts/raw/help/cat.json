@@ -1,0 +1,61 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help cat"
+  },
+  "response": {
+    "body": {
+      "command": "help cat",
+      "jobId": 41,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "files",
+                "multiValued": true,
+                "required": true
+              }
+            ],
+            "name": "cat",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "File encoding",
+                "longName": "encoding"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Upper size limit in bytes for the result (128 * 1024 by default, the maximum value is 8 * 1024 * 1024)",
+                "longName": "sizeLimit",
+                "shortName": "M"
+              }
+            ],
+            "summary": "Concatenate and print files",
+            "usage": "  cat [--encoding <value>] [-h] [-M <value>] files... "
+          },
+          "jobId": 41,
+          "type": "help"
+        },
+        {
+          "jobId": 41,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "be7307cc-8e06-483e-bfcb-4ee3a957af90",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 104
+  },
+  "error": null
+}

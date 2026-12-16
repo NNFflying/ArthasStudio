@@ -1,0 +1,49 @@
+{
+  "command": "heapdump",
+  "probes": [
+    {
+      "label": "live",
+      "request": {
+        "action": "exec",
+        "command": "heapdump --live arthas-output/heapdump-probe.hprof",
+        "execTimeout": 40000
+      },
+      "response": {
+        "body": {
+          "command": "heapdump --live arthas-output/heapdump-probe.hprof",
+          "jobId": 118,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 118,
+              "message": "Dumping heap to arthas-output/heapdump-probe.hprof ...",
+              "type": "message"
+            },
+            {
+              "jobId": 118,
+              "message": "Heap dump file created",
+              "type": "message"
+            },
+            {
+              "dumpFile": "arthas-output/heapdump-probe.hprof",
+              "jobId": 118,
+              "live": true,
+              "type": "heapdump"
+            },
+            {
+              "jobId": 118,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "24d0ba61-0e88-4701-a92d-cf4d3bd54509",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 280
+      },
+      "error": null
+    }
+  ]
+}

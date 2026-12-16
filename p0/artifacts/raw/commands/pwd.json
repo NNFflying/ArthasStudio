@@ -1,0 +1,38 @@
+{
+  "command": "pwd",
+  "probes": [
+    {
+      "label": "pwd",
+      "request": {
+        "action": "exec",
+        "command": "pwd",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "pwd",
+          "jobId": 68,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 68,
+              "type": "pwd",
+              "workingDir": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app"
+            },
+            {
+              "jobId": 68,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "8a765861-39e2-4652-bf22-bb3d6c35039f",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 110
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help classloader"
+  },
+  "response": {
+    "body": {
+      "command": "help classloader",
+      "jobId": 11,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nEXAMPLES:\n  classloader\n  classloader -t\n  classloader -l\n  classloader -c 327a647b\n  classloader -c 327a647b -r META-INF/MANIFEST.MF\n  classloader -a\n  classloader -a -c 327a647b\n  classloader -c 659e0bfd --load demo.MathGame\n  classloader -u      # url statistics\n  classloader -c 659e0bfd --url-classes\n  classloader -c 659e0bfd --url-classes -d\n  classloader -c 659e0bfd --url-classes --jar spring-core --class org.springframework\n\nWIKI:\n  https://arthas.aliyun.com/doc/classloader",
+            "name": "classloader",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "Display all classes loaded by ClassLoader",
+                "longName": "all",
+                "shortName": "a"
+              },
+              {
+                "acceptValue": true,
+                "description": "Filter classes by keyword/package (or regex with -E), only works with --url-classes",
+                "longName": "class"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special ClassLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display class list for each jar(URL), only works with --url-classes",
+                "longName": "details",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Include sun.reflect.DelegatingClassLoader",
+                "longName": "include-reflection-classloader",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": true,
+                "description": "Filter jar(URL) by keyword (or regex with -E), only works with --url-classes",
+                "longName": "jar"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum number of classes to display per jar(URL) in details mode (100 by default), only works with --url-classes -d",
+                "longName": "limit",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display statistics info by classloader instance",
+                "longName": "list-classloader",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": true,
+                "description": "Use ClassLoader to load class, won't work without -c specified",
+                "longName": "load"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match for --jar/--class, only works with --url-classes",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "Use ClassLoader to find resources, won't work without -c specified",
+                "longName": "resource",
+                "shortName": "r"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display ClassLoader tree",
+                "longName": "tree",
+                "shortName": "t"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display relationship between jar(URL) and loaded classes in the specified ClassLoader",
+                "longName": "url-classes"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display classloader url statistics",
+                "longName": "url-stat",
+                "shortName": "u"
+              }
+            ],
+            "summary": "Show classloader info",
+            "usage": "  classloader [-a] [--class <value>] [-c <value>] [--classLoaderClass <value>] [-d] [-h] [-i] [--jar <value>] [-n <value>] [-l] [--load <value>] [-E] [-r <value>] [-t] [--url-classes] [-u] "
+          },
+          "jobId": 11,
+          "type": "help"
+        },
+        {
+          "jobId": 11,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "7cc68931-f972-4bda-95f8-1c6255b3a72c",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 122
+  },
+  "error": null
+}

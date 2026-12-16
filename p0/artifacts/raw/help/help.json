@@ -1,0 +1,51 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help help"
+  },
+  "response": {
+    "body": {
+      "command": "help help",
+      "jobId": 6,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "cmd",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "Examples:\n help\n help sc\n help sm\n help watch",
+            "name": "help",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display Arthas Help",
+            "usage": "  help [-h] [cmd] "
+          },
+          "jobId": 6,
+          "type": "help"
+        },
+        {
+          "jobId": 6,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "fd0f5389-1180-4d55-8904-2e4c7d205f3e",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 115
+  },
+  "error": null
+}

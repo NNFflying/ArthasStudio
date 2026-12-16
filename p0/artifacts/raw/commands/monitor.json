@@ -1,0 +1,133 @@
+{
+  "command": "monitor",
+  "probes": [
+    {
+      "label": "two-cycles",
+      "request": {
+        "action": "async_session",
+        "command": "monitor -c 1 com.acme.demo.OrderService createOrder"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "aa882c",
+          "consumerIdTail": "ed_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "monitor -c 1 com.acme.demo.OrderService createOrder",
+            "jobId": 98,
+            "jobStatus": "READY"
+          },
+          "sessionId": "1acd3ae9-9a87-4da1-b3fc-053022aa882c",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 6
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:34.074",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "monitor -c 1 com.acme.demo.OrderService createOrder",
+                "jobId": 98,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 54,
+                  "listenerId": 4,
+                  "methodCount": 2
+                },
+                "jobId": 98,
+                "success": true,
+                "type": "enhancer"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 98,
+                "monitorDataList": [
+                  {
+                    "className": "com.acme.demo.OrderService",
+                    "cost": 331.52329999999995,
+                    "failed": 1,
+                    "methodName": "createOrder",
+                    "success": 9,
+                    "timestamp": "2026-12-16 11:52:35.048808",
+                    "total": 10
+                  }
+                ],
+                "type": "monitor"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 98,
+                "monitorDataList": [
+                  {
+                    "className": "com.acme.demo.OrderService",
+                    "cost": 264.7752,
+                    "failed": 1,
+                    "methodName": "createOrder",
+                    "success": 7,
+                    "timestamp": "2026-12-16 11:52:35.887473",
+                    "total": 8
+                  }
+                ],
+                "type": "monitor"
+              }
+            ]
+          }
+        ],
+        "interrupt": {
+          "body": {
+            "jobId": 98,
+            "jobStatus": "TERMINATED"
+          },
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 2
+        },
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 4
+        }
+      },
+      "error": null
+    }
+  ]
+}

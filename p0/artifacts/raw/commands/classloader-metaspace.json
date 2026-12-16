@@ -1,0 +1,97 @@
+{
+  "command": "classloader-metaspace",
+  "probes": [
+    {
+      "label": "sample",
+      "request": {
+        "action": "exec",
+        "command": "classloader-metaspace --duration 1s --period 300ms --limit 5",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "classloader-metaspace --duration 1s --period 300ms --limit 5",
+          "jobId": 86,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "durationMillis": 1000,
+              "jobId": 86,
+              "periodMillis": 300,
+              "rows": [
+                {
+                  "blockSize": 18616480,
+                  "chunkSize": 18628608,
+                  "classCount": 2940,
+                  "classLoaderData": 2598324705792,
+                  "hash": "44796835",
+                  "hiddenBlockSize": 0,
+                  "name": "com.taobao.arthas.agent.ArthasClassloader@44796835",
+                  "type": "com.taobao.arthas.agent.ArthasClassloader"
+                },
+                {
+                  "blockSize": 17379600,
+                  "chunkSize": 17559552,
+                  "classCount": 4259,
+                  "classLoaderData": 2598242759472,
+                  "hash": "null",
+                  "hiddenBlockSize": 437152,
+                  "name": "BootstrapClassLoader",
+                  "type": "BootstrapClassLoader"
+                },
+                {
+                  "blockSize": 1888720,
+                  "chunkSize": 1905664,
+                  "classCount": 558,
+                  "classLoaderData": 2598245630656,
+                  "hash": "6bc7c054",
+                  "hiddenBlockSize": 0,
+                  "name": "app",
+                  "type": "jdk.internal.loader.ClassLoaders$AppClassLoader"
+                },
+                {
+                  "blockSize": 621368,
+                  "chunkSize": 640000,
+                  "classCount": 112,
+                  "classLoaderData": 2598245633472,
+                  "hash": "7093885d",
+                  "hiddenBlockSize": 0,
+                  "name": "platform",
+                  "type": "jdk.internal.loader.ClassLoaders$PlatformClassLoader"
+                },
+                {
+                  "blockSize": 547344,
+                  "chunkSize": 561152,
+                  "classCount": 44,
+                  "classLoaderData": 2598333080304,
+                  "hash": "2e9c804e",
+                  "hiddenBlockSize": 0,
+                  "name": "com.alibaba.arthas.deps.com.alibaba.fastjson2.util.DynamicClassLoader@2e9c804e",
+                  "type": "com.alibaba.arthas.deps.com.alibaba.fastjson2.util.DynamicClassLoader"
+                }
+              ],
+              "type": "classloader-metaspace",
+              "verbose": false
+            },
+            {
+              "jobId": 86,
+              "rowCount": 5,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 86,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "4147077f-1500-4abf-851f-1198bbc95615",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 1616
+      },
+      "error": null
+    }
+  ]
+}

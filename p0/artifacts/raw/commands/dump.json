@@ -1,0 +1,53 @@
+{
+  "command": "dump",
+  "probes": [
+    {
+      "label": "hotfix-class",
+      "request": {
+        "action": "exec",
+        "command": "dump -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump com.acme.demo.HotfixTarget",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "dump -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump com.acme.demo.HotfixTarget",
+          "jobId": 93,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "dumpedClasses": [
+                {
+                  "classLoaderHash": "6bc7c054",
+                  "classloader": [
+                    "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                    "jdk.internal.loader.ClassLoaders$PlatformClassLoader@7093885d"
+                  ],
+                  "location": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\artifacts\\tmp\\dump\\jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054\\com\\acme\\demo\\HotfixTarget.class",
+                  "name": "com.acme.demo.HotfixTarget"
+                }
+              ],
+              "jobId": 93,
+              "type": "dump"
+            },
+            {
+              "jobId": 93,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 93,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "73f37ec3-d27e-4fc7-9f99-5957b04d6144",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 116
+      },
+      "error": null
+    }
+  ]
+}

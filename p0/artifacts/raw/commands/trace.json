@@ -1,0 +1,343 @@
+{
+  "command": "trace",
+  "probes": [
+    {
+      "label": "two-invocations",
+      "request": {
+        "action": "async_session",
+        "command": "trace -n 2 com.acme.demo.OrderService createOrder"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "6d1d5b",
+          "consumerIdTail": "2f_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "trace -n 2 com.acme.demo.OrderService createOrder",
+            "jobId": 96,
+            "jobStatus": "READY"
+          },
+          "sessionId": "78c8ba08-5d2c-4008-953d-f978b66d1d5b",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 7
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:33.596",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "trace -n 2 com.acme.demo.OrderService createOrder",
+                "jobId": 96,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 101,
+                  "listenerId": 2,
+                  "methodCount": 2
+                },
+                "jobId": 96,
+                "success": true,
+                "type": "enhancer"
+              },
+              {
+                "jobId": 96,
+                "nodeCount": 16,
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 30500,
+                          "invoking": true,
+                          "lineNumber": 23,
+                          "maxCost": 30500,
+                          "methodName": "skuId",
+                          "minCost": 30500,
+                          "times": 1,
+                          "totalCost": 30500,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 12400,
+                          "invoking": true,
+                          "lineNumber": 23,
+                          "maxCost": 12400,
+                          "methodName": "quantity",
+                          "minCost": 12400,
+                          "times": 1,
+                          "totalCost": 12400,
+                          "type": "method"
+                        },
+                        {
+                          "className": "org.slf4j.Logger",
+                          "cost": 192500,
+                          "invoking": true,
+                          "lineNumber": 23,
+                          "maxCost": 192500,
+                          "methodName": "info",
+                          "minCost": 192500,
+                          "times": 1,
+                          "totalCost": 192500,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 8000,
+                          "invoking": true,
+                          "lineNumber": 24,
+                          "maxCost": 8000,
+                          "methodName": "quantity",
+                          "minCost": 8000,
+                          "times": 1,
+                          "totalCost": 8000,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 6900,
+                          "invoking": true,
+                          "lineNumber": 25,
+                          "maxCost": 6900,
+                          "methodName": "skuId",
+                          "minCost": 6900,
+                          "times": 1,
+                          "totalCost": 6900,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.OrderMapper",
+                          "cost": 15400,
+                          "invoking": true,
+                          "lineNumber": 26,
+                          "maxCost": 15400,
+                          "methodName": "nextId",
+                          "minCost": 15400,
+                          "times": 1,
+                          "totalCost": 15400,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.InventoryClient",
+                          "cost": 18602300,
+                          "invoking": true,
+                          "lineNumber": 27,
+                          "maxCost": 18602300,
+                          "methodName": "reserve",
+                          "minCost": 18602300,
+                          "times": 1,
+                          "totalCost": 18602300,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.OrderService",
+                          "cost": 19300,
+                          "invoking": true,
+                          "lineNumber": 28,
+                          "maxCost": 19300,
+                          "methodName": "round2",
+                          "minCost": 19300,
+                          "times": 1,
+                          "totalCost": 19300,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.InventoryResp",
+                          "cost": 7500,
+                          "invoking": true,
+                          "lineNumber": 29,
+                          "maxCost": 7500,
+                          "methodName": "success",
+                          "minCost": 7500,
+                          "times": 1,
+                          "totalCost": 7500,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 10900,
+                          "invoking": true,
+                          "lineNumber": 33,
+                          "maxCost": 10900,
+                          "methodName": "orderNo",
+                          "minCost": 10900,
+                          "times": 1,
+                          "totalCost": 10900,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.OrderMapper",
+                          "cost": 9015000,
+                          "invoking": true,
+                          "lineNumber": 33,
+                          "maxCost": 9015000,
+                          "methodName": "insert",
+                          "minCost": 9015000,
+                          "times": 1,
+                          "totalCost": 9015000,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 9100,
+                          "invoking": true,
+                          "lineNumber": 34,
+                          "maxCost": 9100,
+                          "methodName": "orderNo",
+                          "minCost": 9100,
+                          "times": 1,
+                          "totalCost": 9100,
+                          "type": "method"
+                        },
+                        {
+                          "className": "org.slf4j.Logger",
+                          "cost": 210400,
+                          "invoking": true,
+                          "lineNumber": 34,
+                          "maxCost": 210400,
+                          "methodName": "info",
+                          "minCost": 210400,
+                          "times": 1,
+                          "totalCost": 210400,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.CreateOrderCmd",
+                          "cost": 62400,
+                          "invoking": true,
+                          "lineNumber": 35,
+                          "maxCost": 62400,
+                          "methodName": "orderNo",
+                          "minCost": 62400,
+                          "times": 1,
+                          "totalCost": 62400,
+                          "type": "method"
+                        },
+                        {
+                          "className": "com.acme.demo.OrderResult",
+                          "cost": 23800,
+                          "invoking": true,
+                          "lineNumber": 35,
+                          "maxCost": 23800,
+                          "methodName": "<init>",
+                          "minCost": 23800,
+                          "times": 1,
+                          "totalCost": 23800,
+                          "type": "method"
+                        }
+                      ],
+                      "className": "com.acme.demo.OrderService",
+                      "cost": 28720500,
+                      "invoking": false,
+                      "lineNumber": -1,
+                      "maxCost": 28720500,
+                      "methodName": "createOrder",
+                      "minCost": 28720500,
+                      "times": 1,
+                      "totalCost": 28720500,
+                      "type": "method"
+                    }
+                  ],
+                  "classloader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "daemon": true,
+                  "priority": 5,
+                  "threadId": 31,
+                  "threadName": "order-worker-2",
+                  "timestamp": "2026-12-16 11:52:33.707772100",
+                  "type": "thread"
+                },
+                "type": "trace"
+              },
+              {
+                "jobId": 96,
+                "nodeCount": 1,
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "exception": "com.acme.demo.InventoryTimeoutException",
+                          "lineNumber": 31,
+                          "message": "reserve failed: SKU-1009",
+                          "type": "throw"
+                        }
+                      ],
+                      "className": "com.acme.demo.OrderService",
+                      "cost": 71460400,
+                      "invoking": false,
+                      "lineNumber": -1,
+                      "mark": "throws Exception",
+                      "maxCost": 71460400,
+                      "methodName": "createOrder",
+                      "minCost": 71460400,
+                      "throw": true,
+                      "times": 1,
+                      "totalCost": 71460400,
+                      "type": "method"
+                    }
+                  ],
+                  "classloader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "daemon": true,
+                  "priority": 5,
+                  "threadId": 30,
+                  "threadName": "order-worker-1",
+                  "timestamp": "2026-12-16 11:52:33.670320800",
+                  "type": "thread"
+                },
+                "type": "trace"
+              },
+              {
+                "jobId": 96,
+                "statusCode": 0,
+                "type": "status"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          }
+        ],
+        "interrupt": null,
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 6
+        }
+      },
+      "error": null
+    }
+  ]
+}

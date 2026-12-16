@@ -1,0 +1,51 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help sysenv"
+  },
+  "response": {
+    "body": {
+      "command": "help sysenv",
+      "jobId": 37,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "env-name",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  sysenv\n  sysenv USER\n\nWIKI:\n  https://arthas.aliyun.com/doc/sysenv",
+            "name": "sysenv",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display the system env.",
+            "usage": "  sysenv [-h] [env-name] "
+          },
+          "jobId": 37,
+          "type": "help"
+        },
+        {
+          "jobId": 37,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "d0399f22-6252-4d22-87b9-c7fb299e58e3",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

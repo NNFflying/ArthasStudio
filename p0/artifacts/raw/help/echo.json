@@ -1,0 +1,51 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help echo"
+  },
+  "response": {
+    "body": {
+      "command": "help echo",
+      "jobId": 43,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "message",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nExamples:\n  echo 'abc'\n\nWIKI:\n  https://arthas.aliyun.com/doc/echo",
+            "name": "echo",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "write arguments to the standard output",
+            "usage": "  echo [-h] [message] "
+          },
+          "jobId": 43,
+          "type": "help"
+        },
+        {
+          "jobId": 43,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "0c386e8f-ddda-4b6f-96bc-1d936ada8bea",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 108
+  },
+  "error": null
+}

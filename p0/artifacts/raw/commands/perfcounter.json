@@ -1,0 +1,34 @@
+{
+  "command": "perfcounter",
+  "probes": [
+    {
+      "label": "details",
+      "request": {
+        "action": "exec",
+        "command": "perfcounter -d",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "perfcounter -d",
+          "jobId": 59,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 59,
+              "message": "please check arthas log. if java version >=9 , try to add jvm options when start your process: --add-opens java.base/jdk.internal.perf=ALL-UNNAMED --add-exports java.base/jdk.internal.perf=ALL-UNNAMED --add-opens java.management/sun.management.counter.perf=ALL-UNNAMED --add-opens java.management/sun.management.counter=ALL-UNNAMED",
+              "statusCode": 1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "8a6f2332-dd34-4507-82ad-67281cb17415",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 106
+      },
+      "error": null
+    }
+  ]
+}

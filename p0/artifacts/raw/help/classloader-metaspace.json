@@ -1,0 +1,77 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help classloader-metaspace"
+  },
+  "response": {
+    "body": {
+      "command": "help classloader-metaspace",
+      "jobId": 51,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nEXAMPLES:\n  classloader-metaspace\n  classloader-metaspace --classLoaderClass com.example.ModuleClassLoader\n  classloader-metaspace -c 1a2b3c4d --duration 3s\n  classloader-metaspace --limit 20\n  classloader-metaspace --verbose\n\nWIKI:\n  https://arthas.aliyun.com/doc/classloader-metaspace",
+            "name": "classloader-metaspace",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special ClassLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special ClassLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "JFR sample duration, support ms/s/m, 2500ms by default.",
+                "longName": "duration"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum rows to display, unlimited by default.",
+                "longName": "limit"
+              },
+              {
+                "acceptValue": true,
+                "description": "JFR ClassLoaderStatistics period, support ms/s/m, 500ms by default.",
+                "longName": "period"
+              },
+              {
+                "acceptValue": false,
+                "description": "Show verbose columns, including classLoaderData, hiddenBlockSize and type.",
+                "longName": "verbose",
+                "shortName": "v"
+              }
+            ],
+            "summary": "Show ClassLoader metaspace statistics",
+            "usage": "  classloader-metaspace [-c <value>] [--classLoaderClass <value>] [--duration <value>] [-h] [--limit <value>] [--period <value>] [-v] "
+          },
+          "jobId": 51,
+          "type": "help"
+        },
+        {
+          "jobId": 51,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "9528bc09-fb31-4654-9c98-4a9cd030eaee",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 111
+  },
+  "error": null
+}

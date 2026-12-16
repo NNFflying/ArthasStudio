@@ -1,0 +1,110 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help vmtool"
+  },
+  "response": {
+    "body": {
+      "command": "help vmtool",
+      "jobId": 49,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nEXAMPLES:\n  vmtool --action getInstances --className demo.MathGame\n  vmtool --action getInstances --className demo.MathGame --express 'instances.length'\n  vmtool --action getInstances --className demo.MathGame --express 'instances[0]'\n  vmtool --action getInstances --className demo.MathGame -x 2\n  vmtool --action getInstances --className java.lang.String --limit 10\n  vmtool --action getInstances --classLoaderClass org.springframework.boot.loader.LaunchedURLClassLoader --className org.springframework.context.ApplicationContext\n  vmtool --action forceGc\n  vmtool --action heapAnalyze --classNum 20 --objectNum 20\n  vmtool --action referenceAnalyze --className java.lang.String --objectNum 20 --backtraceNum 2\n  vmtool --action interruptThread -t 1\n  vmtool --action mallocTrim\n  vmtool --action mallocStats\n\nWIKI:\n  https://arthas.aliyun.com/doc/vmtool",
+            "name": "vmtool",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "Action to execute",
+                "longName": "action",
+                "shortName": "a"
+              },
+              {
+                "acceptValue": true,
+                "description": "The steps of backtrace by reference.",
+                "longName": "backtraceNum"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name",
+                "longName": "className"
+              },
+              {
+                "acceptValue": true,
+                "description": "The number of classes to be shown.",
+                "longName": "classNum"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default)",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": true,
+                "description": "The ognl expression, default value is `instances`.",
+                "longName": "express"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "The specify lib path.",
+                "longName": "libPath"
+              },
+              {
+                "acceptValue": true,
+                "description": "Set the limit value of the getInstances action, default value is 10, set to -1 is unlimited",
+                "longName": "limit",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": true,
+                "description": "The number of objects to be shown.",
+                "longName": "objectNum"
+              },
+              {
+                "acceptValue": true,
+                "description": "The id of the thread to be interrupted",
+                "longName": "threadId",
+                "shortName": "t"
+              }
+            ],
+            "summary": "jvm tool",
+            "usage": "  vmtool -a {forceGc, getInstances, heapAnalyze, interruptThread, mallocStats, mallocTrim, referenceAnalyze} [--backtraceNum <value>] [-c <value>] [--classLoaderClass <value>] [--className <value>] [--classNum <value>] [-x <value>] [--express <value>] [-h] [--libPath <value>] [-l <value>] [--objectNum <value>] [-t <value>] "
+          },
+          "jobId": 49,
+          "type": "help"
+        },
+        {
+          "jobId": 49,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "0d648abe-d5a9-4184-9cc3-a3390a2dc82b",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 106
+  },
+  "error": null
+}

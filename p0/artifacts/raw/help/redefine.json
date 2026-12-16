@@ -1,0 +1,62 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help redefine"
+  },
+  "response": {
+    "body": {
+      "command": "help redefine",
+      "jobId": 26,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "classfilePaths",
+                "multiValued": true,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  redefine /tmp/Test.class\n  redefine -c 327a647b /tmp/Test.class /tmp/Test\\$Inner.class \n  redefine --classLoaderClass 'sun.misc.Launcher$AppClassLoader' /tmp/Test.class \n\nWIKI:\n  https://arthas.aliyun.com/doc/redefine",
+            "name": "redefine",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "classLoader hashcode",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Redefine classes. @see Instrumentation#redefineClasses(ClassDefinition...)",
+            "usage": "  redefine [-c <value>] [--classLoaderClass <value>] [-h] classfilePaths... "
+          },
+          "jobId": 26,
+          "type": "help"
+        },
+        {
+          "jobId": 26,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "9c60adb1-111f-4bde-ba12-dd9e87c22181",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 123
+  },
+  "error": null
+}

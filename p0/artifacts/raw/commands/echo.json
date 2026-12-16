@@ -1,0 +1,38 @@
+{
+  "command": "echo",
+  "probes": [
+    {
+      "label": "hello",
+      "request": {
+        "action": "exec",
+        "command": "echo hello-arthas",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "echo hello-arthas",
+          "jobId": 69,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "content": "hello-arthas",
+              "jobId": 69,
+              "type": "echo"
+            },
+            {
+              "jobId": 69,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "279e3cce-0e55-4482-9b58-ddb858fc70e4",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 118
+      },
+      "error": null
+    }
+  ]
+}

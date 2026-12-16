@@ -1,0 +1,137 @@
+{
+  "command": "jfr",
+  "probes": [
+    {
+      "label": "start",
+      "request": {
+        "action": "exec",
+        "command": "jfr start -n probe-rec --duration 3s -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-rec.jfr",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "jfr start -n probe-rec --duration 3s -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-rec.jfr",
+          "jobId": 114,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jfrOutput": "Started recording 2. The result will be written to:\nE:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-rec.jfr",
+              "jobId": 114,
+              "type": "jfr"
+            },
+            {
+              "jobId": 114,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "6d383512-77ee-4c66-95a0-64f901b644f4",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 208
+      },
+      "error": null
+    },
+    {
+      "label": "status",
+      "request": {
+        "action": "exec",
+        "command": "jfr status",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "jfr status",
+          "jobId": 115,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jfrOutput": "Recording: recording=2 name=probe-rec duration=PT3S (running)\n",
+              "jobId": 115,
+              "type": "jfr"
+            },
+            {
+              "jobId": 115,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "18c2b752-9e45-4e2c-824a-5a87766acca2",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    },
+    {
+      "label": "dump",
+      "request": {
+        "action": "exec",
+        "command": "jfr dump -r 2 -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-dump.jfr",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "jfr dump -r 2 -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-dump.jfr",
+          "jobId": 116,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jfrOutput": "Dump recording 2, The result will be written to:\nE:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-dump.jfr",
+              "jobId": 116,
+              "type": "jfr"
+            },
+            {
+              "jobId": 116,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "a36f1f62-f9dd-4dca-a8d2-c4a8630e75e7",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 712
+      },
+      "error": null
+    },
+    {
+      "label": "stop",
+      "request": {
+        "action": "exec",
+        "command": "jfr stop -r 2",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "jfr stop -r 2",
+          "jobId": 117,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jfrOutput": "Stop recording 2, The result will be written to:\nE:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\arthas-output\\20261216-115240.jfr",
+              "jobId": 117,
+              "type": "jfr"
+            },
+            {
+              "jobId": 117,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "6990af50-c7fa-420a-b134-e2954dab59a3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 106
+      },
+      "error": null
+    }
+  ]
+}

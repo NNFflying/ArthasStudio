@@ -1,0 +1,44 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help version"
+  },
+  "response": {
+    "body": {
+      "command": "help version",
+      "jobId": 34,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "name": "version",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display Arthas version",
+            "usage": "  version [-h] "
+          },
+          "jobId": 34,
+          "type": "help"
+        },
+        {
+          "jobId": 34,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "6c349dff-8eec-4b5a-81a8-226c5447a652",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 107
+  },
+  "error": null
+}

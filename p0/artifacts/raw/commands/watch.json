@@ -1,0 +1,140 @@
+{
+  "command": "watch",
+  "probes": [
+    {
+      "label": "live",
+      "request": {
+        "action": "async_session",
+        "command": "watch com.acme.demo.OrderService createOrder '{params, returnObj, throwExp}' -f -x 2 -n 3"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "bf3fb9",
+          "consumerIdTail": "8e_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "watch com.acme.demo.OrderService createOrder '{params, returnObj, throwExp}' -f -x 2 -n 3",
+            "jobId": 95,
+            "jobStatus": "READY"
+          },
+          "sessionId": "effa9ca5-8263-450a-b786-774a14bf3fb9",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 5
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:33.058",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "watch com.acme.demo.OrderService createOrder '{params, returnObj, throwExp}' -f -x 2 -n 3",
+                "jobId": 95,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 100,
+                  "listenerId": 1,
+                  "methodCount": 2
+                },
+                "jobId": 95,
+                "success": true,
+                "type": "enhancer"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "accessPoint": "AtExit",
+                "className": "com.acme.demo.OrderService",
+                "cost": 28.9304,
+                "jobId": 95,
+                "methodName": "createOrder",
+                "ts": "2026-12-16 11:52:33.275332500",
+                "type": "watch",
+                "value": "@ArrayList[\n    @Object[][\n        @CreateOrderCmd[CreateOrderCmd[orderNo=SO-1165, skuId=SKU-1005, quantity=2]],\n    ],\n    @OrderResult[\n        orderNo=@String[SO-1165],\n        amount=@Double[59.8],\n        status=@String[CREATED],\n    ],\n    null,\n]"
+              },
+              {
+                "accessPoint": "AtExit",
+                "className": "com.acme.demo.OrderService",
+                "cost": 28.7111,
+                "jobId": 95,
+                "methodName": "createOrder",
+                "ts": "2026-12-16 11:52:33.313255900",
+                "type": "watch",
+                "value": "@ArrayList[\n    @Object[][\n        @CreateOrderCmd[CreateOrderCmd[orderNo=SO-1166, skuId=SKU-1006, quantity=3]],\n    ],\n    @OrderResult[\n        orderNo=@String[SO-1166],\n        amount=@Double[89.7],\n        status=@String[CREATED],\n    ],\n    null,\n]"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "accessPoint": "AtExit",
+                "className": "com.acme.demo.OrderService",
+                "cost": 27.7003,
+                "jobId": 95,
+                "methodName": "createOrder",
+                "ts": "2026-12-16 11:52:33.485077700",
+                "type": "watch",
+                "value": "@ArrayList[\n    @Object[][\n        @CreateOrderCmd[CreateOrderCmd[orderNo=SO-1167, skuId=SKU-1007, quantity=4]],\n    ],\n    @OrderResult[\n        orderNo=@String[SO-1167],\n        amount=@Double[119.6],\n        status=@String[CREATED],\n    ],\n    null,\n]"
+              },
+              {
+                "jobId": 95,
+                "statusCode": 0,
+                "type": "status"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          }
+        ],
+        "interrupt": null,
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 5
+        }
+      },
+      "error": null
+    }
+  ]
+}

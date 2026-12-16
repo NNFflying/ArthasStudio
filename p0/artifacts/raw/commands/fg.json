@@ -1,0 +1,24 @@
+{
+  "command": "fg",
+  "probes": [
+    {
+      "label": "no-such-job",
+      "request": {
+        "action": "exec",
+        "command": "fg 99999",
+        "execTimeout": 8000
+      },
+      "response": {
+        "body": {
+          "command": "fg 99999"
+        },
+        "message": "Exec command failed:java.lang.IllegalArgumentException: fg: command not found",
+        "sessionId": "98b9eb32-89f4-4988-9d1c-efb66025419b",
+        "state": "FAILED",
+        "_httpStatus": 200,
+        "_elapsedMs": 3
+      },
+      "error": null
+    }
+  ]
+}

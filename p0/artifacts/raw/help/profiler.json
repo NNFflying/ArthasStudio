@@ -1,0 +1,246 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help profiler"
+  },
+  "response": {
+    "body": {
+      "command": "help profiler",
+      "jobId": 48,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "action",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "actionArg",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  profiler start\n  profiler stop\n  profiler list                # list all supported events\n  profiler actions             # list all supported actions\n  profiler start --event alloc\n  profiler start --timeout 300s  profiler start --loop 300s -f /tmp/result-%t.html  profiler start --duration 300  profiler stop --format html   # output file format, support flat[=N]|traces[=N]|collapsed|flamegraph|tree|jfr\n  profiler stop --format md     # output Markdown report (LLM friendly), support md[=N]\n  profiler stop --file /tmp/result.html\n  profiler stop --threads \n  profiler stop --include 'java/*' --include 'com/demo/*' --exclude '*Unsafe.park*'\n  profiler status\n  profiler resume              # Start or resume profiling without resetting collected data.\n  profiler getSamples          # Get the number of samples collected during the profiling session\n  profiler dumpFlat            # Dump flat profile, i.e. the histogram of the hottest methods\n  profiler dumpCollapsed       # Dump profile in 'collapsed stacktraces' format\n  profiler dumpTraces          # Dump collected stack traces\n  profiler execute 'stop,file=/tmp/result.html'   # Execute an agent-compatible profiling command\n\nWIKI:\n  https://arthas.aliyun.com/doc/profiler",
+            "name": "profiler",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "annotate Java methods",
+                "shortName": "a"
+              },
+              {
+                "acceptValue": false,
+                "description": "include only user-mode events",
+                "longName": "all-user"
+              },
+              {
+                "acceptValue": true,
+                "description": "allocation profiling interval in bytes",
+                "longName": "alloc"
+              },
+              {
+                "acceptValue": true,
+                "description": "automatically start profiling when the specified native function is executed",
+                "longName": "begin"
+              },
+              {
+                "acceptValue": true,
+                "description": "approximate size limits for a single JFR chunk in bytes (default: 100 MB) or other units",
+                "longName": "chunksize"
+              },
+              {
+                "acceptValue": true,
+                "description": "approximate time limits for a single JFR chunk in second (default: 1 hour) or other units",
+                "longName": "chunktime"
+              },
+              {
+                "acceptValue": true,
+                "description": "Clock source for sampling timestamps: monotonic or tsc",
+                "longName": "clock"
+              },
+              {
+                "acceptValue": true,
+                "description": "how to traverse C stack: fp|dwarf|vm|vmx|no",
+                "longName": "cstack"
+              },
+              {
+                "acceptValue": true,
+                "description": "run profiling for <duration> seconds",
+                "longName": "duration",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": true,
+                "description": "automatically stop profiling when the specified native function is executed",
+                "longName": "end"
+              },
+              {
+                "acceptValue": true,
+                "description": "which event to trace (cpu, alloc, lock, cache-misses etc.), default value is cpu",
+                "longName": "event",
+                "shortName": "e"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude stack traces containing PATTERN, for example: '*Unsafe.park*'",
+                "longName": "exclude",
+                "shortName": "X"
+              },
+              {
+                "acceptValue": true,
+                "description": "Features enabled for profiling",
+                "longName": "features",
+                "shortName": "F"
+              },
+              {
+                "acceptValue": true,
+                "description": "dump output to <filename>, if ends with html or jfr, content format can be infered",
+                "longName": "file",
+                "shortName": "f"
+              },
+              {
+                "acceptValue": true,
+                "description": "dump output content format(flat[=N]|traces[=N]|collapsed|flamegraph|tree|jfr|md[=N])",
+                "longName": "format",
+                "shortName": "o"
+              },
+              {
+                "acceptValue": false,
+                "description": "print method signatures",
+                "shortName": "g"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "include stack traces containing PATTERN, for example: 'java/*'",
+                "longName": "include",
+                "shortName": "I"
+              },
+              {
+                "acceptValue": true,
+                "description": "sampling interval in ns (default: 10'000'000, i.e. 10 ms)",
+                "longName": "interval",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": true,
+                "description": "Start Java Flight Recording with the given config along with the profiler. Accepts a predefined profile name, a path to a .jfc file, or a list of JFR events starting with '+'. ",
+                "longName": "jfrsync"
+              },
+              {
+                "acceptValue": true,
+                "description": "maximum Java stack depth (default: 2048)",
+                "longName": "jstackdepth",
+                "shortName": "j"
+              },
+              {
+                "acceptValue": false,
+                "description": "prepend library names",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": false,
+                "description": "build allocation profile from live objects only",
+                "longName": "live"
+              },
+              {
+                "acceptValue": true,
+                "description": "lock profiling threshold in nanoseconds",
+                "longName": "lock"
+              },
+              {
+                "acceptValue": true,
+                "description": "run profiler in a loop (continuous profiling)",
+                "longName": "loop"
+              },
+              {
+                "acceptValue": true,
+                "description": "FlameGraph minimum frame width in percent",
+                "longName": "minwidth"
+              },
+              {
+                "acceptValue": false,
+                "description": "Normalize method names by removing unique numerical suffixes from lambda classes.",
+                "longName": "norm"
+              },
+              {
+                "acceptValue": false,
+                "description": "generate stack-reversed FlameGraph / Call tree",
+                "longName": "reverse"
+              },
+              {
+                "acceptValue": false,
+                "description": "use simple class names instead of FQN",
+                "shortName": "s"
+              },
+              {
+                "acceptValue": false,
+                "description": "group threads by scheduling policy",
+                "longName": "sched"
+              },
+              {
+                "acceptValue": true,
+                "description": "Set the profiling signal to use",
+                "longName": "signal"
+              },
+              {
+                "acceptValue": false,
+                "description": "profile different threads separately",
+                "longName": "threads",
+                "shortName": "t"
+              },
+              {
+                "acceptValue": true,
+                "description": "automatically stop profiler at TIME (absolute or relative)",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": true,
+                "description": "FlameGraph title",
+                "longName": "title"
+              },
+              {
+                "acceptValue": false,
+                "description": "count the total value (time, bytes, etc.) instead of samples",
+                "longName": "total"
+              },
+              {
+                "acceptValue": false,
+                "description": "time-to-safepoint profiling. An alias for --begin SafepointSynchronize::begin --end RuntimeService::record_safepoint_synchronized",
+                "longName": "ttsp"
+              },
+              {
+                "acceptValue": true,
+                "description": "wall clock profiling interval in milliseconds(recommended: 200)",
+                "longName": "wall"
+              }
+            ],
+            "summary": "Async Profiler. https://github.com/jvm-profiling-tools/async-profiler",
+            "usage": "  profiler [-a] [--all-user] [--alloc <value>] [--begin <value>] [--chunksize <value>] [--chunktime <value>] [--clock <value>] [--cstack <value>] [-d <value>] [--end <value>] [-e <value>] [-X <value>] [-F <value>] [-f <value>] [-o <value>] [-g] [-h] [-I <value>] [-i <value>] [--jfrsync <value>] [-j <value>] [-l] [--live] [--lock <value>] [--loop <value>] [--minwidth <value>] [--norm] [--reverse] [-s] [--sched] [--signal <value>] [-t] [--timeout <value>] [--title <value>] [--total] [--ttsp] [--wall <value>] action [actionArg] "
+          },
+          "jobId": 48,
+          "type": "help"
+        },
+        {
+          "jobId": 48,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "f12eb318-2ce3-41c2-9940-30e243827cca",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 108
+  },
+  "error": null
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help perfcounter"
+  },
+  "response": {
+    "body": {
+      "command": "help perfcounter",
+      "jobId": 23,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nExamples:\n  perfcounter\n  perfcounter -d\n\nWIKI:\n  https://arthas.aliyun.com/doc/perfcounter",
+            "name": "perfcounter",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "print all perf counter details",
+                "longName": "details",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display the perf counter information.",
+            "usage": "  perfcounter [-d] [-h] "
+          },
+          "jobId": 23,
+          "type": "help"
+        },
+        {
+          "jobId": 23,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "8470772b-1767-47ce-a9db-a52044d47f2f",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 108
+  },
+  "error": null
+}

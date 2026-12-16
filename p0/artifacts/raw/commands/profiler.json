@@ -1,0 +1,121 @@
+{
+  "command": "profiler",
+  "probes": [
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "profiler list",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "profiler list",
+          "jobId": 110,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 110,
+              "message": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+              "statusCode": 1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "9f14f8e3-7b79-4ff4-ae3e-9b6890d5c433",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 106
+      },
+      "error": null
+    },
+    {
+      "label": "start",
+      "request": {
+        "action": "exec",
+        "command": "profiler start -e cpu",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "profiler start -e cpu",
+          "jobId": 111,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 111,
+              "message": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+              "statusCode": 1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "9e752922-3ca6-482f-b78b-19d95499cc6a",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    },
+    {
+      "label": "status",
+      "request": {
+        "action": "exec",
+        "command": "profiler status",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "profiler status",
+          "jobId": 112,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 112,
+              "message": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+              "statusCode": 1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "44477884-c0da-46c9-bd1f-ee55374596ba",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    },
+    {
+      "label": "stop",
+      "request": {
+        "action": "exec",
+        "command": "profiler stop --format collapsed --file E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/profiler-probe.collapsed",
+        "execTimeout": 30000
+      },
+      "response": {
+        "body": {
+          "command": "profiler stop --format collapsed --file E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/profiler-probe.collapsed",
+          "jobId": 113,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 113,
+              "message": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+              "statusCode": 1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "b9562927-8b91-401a-b06e-95a7f10d30d3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    }
+  ]
+}

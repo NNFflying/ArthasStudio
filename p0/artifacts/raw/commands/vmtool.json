@@ -1,0 +1,38 @@
+{
+  "command": "vmtool",
+  "probes": [
+    {
+      "label": "getInstances",
+      "request": {
+        "action": "exec",
+        "command": "vmtool --action getInstances --className com.acme.demo.OrderService --limit 2",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "vmtool --action getInstances --className com.acme.demo.OrderService --limit 2",
+          "jobId": 89,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 89,
+              "type": "vmtool",
+              "value": "@OrderService[][\n    @OrderService[com.acme.demo.OrderService@fd3e5df],\n]"
+            },
+            {
+              "jobId": 89,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "f28efc83-765d-44c7-b944-2e3568a1fed9",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 117
+      },
+      "error": null
+    }
+  ]
+}

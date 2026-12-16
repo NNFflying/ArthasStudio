@@ -1,0 +1,80 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help mbean"
+  },
+  "response": {
+    "body": {
+      "command": "help mbean",
+      "jobId": 45,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "name-pattern",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "attribute-pattern",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nExamples:\n  mbean\n  mbean -m java.lang:type=Threading\n  mbean java.lang:type=Threading\n  mbean java.lang:type=Threading *Count\n  mbean java.lang:type=MemoryPool,name=PS\\ Old\\ Gen\n  mbean java.lang:type=MemoryPool,name=*\n  mbean java.lang:type=MemoryPool,name=* Usage\n  mbean -E java.lang:type=Threading PeakThreadCount|ThreadCount|DaemonThreadCount\n  mbean -i 1000 java.lang:type=Threading *Count\n\nWIKI:\n  https://arthas.aliyun.com/doc/mbean",
+            "name": "mbean",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "The interval (in ms) between two executions.",
+                "longName": "interval",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": false,
+                "description": "Show metadata of mbean.",
+                "longName": "metadata",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": true,
+                "description": "The number of times this command will be executed.",
+                "longName": "number-of-execution",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match attribute name (wildcard matching by default).",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Display the mbean information",
+            "usage": "  mbean [-h] [-i <value>] [-m] [-n <value>] [-E] [name-pattern] [attribute-pattern] "
+          },
+          "jobId": 45,
+          "type": "help"
+        },
+        {
+          "jobId": 45,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "82bc7d85-3889-40de-b3c2-e8848b8d11ee",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 104
+  },
+  "error": null
+}

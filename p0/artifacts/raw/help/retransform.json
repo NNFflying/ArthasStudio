@@ -1,0 +1,89 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help retransform"
+  },
+  "response": {
+    "body": {
+      "command": "help retransform",
+      "jobId": 27,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "classfilePaths",
+                "multiValued": true,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  retransform /tmp/Test.class\n  retransform -l \n  retransform -d 1                    # delete retransform entry\n  retransform --deleteAll             # delete all retransform entries\n  retransform --classPattern demo.*   # triger retransform classes\n  retransform -c 327a647b /tmp/Test.class /tmp/Test\\$Inner.class \n  retransform --classLoaderClass 'sun.misc.Launcher$AppClassLoader' /tmp/Test.class\n\nWIKI:\n  https://arthas.aliyun.com/doc/retransform",
+            "name": "retransform",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "classLoader hashcode",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "trigger retransform matched classes by class pattern.",
+                "longName": "classPattern"
+              },
+              {
+                "acceptValue": true,
+                "description": "delete retransform entry by id.",
+                "longName": "delete",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "delete all retransform entries.",
+                "longName": "deleteAll"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "The limit of dump classes size, default value is 50",
+                "longName": "limit"
+              },
+              {
+                "acceptValue": false,
+                "description": "list all retransform entry.",
+                "longName": "list",
+                "shortName": "l"
+              }
+            ],
+            "summary": "Retransform classes. @see Instrumentation#retransformClasses(Class...)",
+            "usage": "  retransform [-c <value>] [--classLoaderClass <value>] [--classPattern <value>] [-d <value>] [--deleteAll] [-h] [--limit <value>] [-l] [classfilePaths...] "
+          },
+          "jobId": 27,
+          "type": "help"
+        },
+        {
+          "jobId": 27,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "b208b20b-3e3a-44b9-bde8-8e1dcf53c1fd",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 109
+  },
+  "error": null
+}

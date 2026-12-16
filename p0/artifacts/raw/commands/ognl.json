@@ -1,0 +1,38 @@
+{
+  "command": "ognl",
+  "probes": [
+    {
+      "label": "system-property",
+      "request": {
+        "action": "exec",
+        "command": "ognl '@java.lang.System@getProperty(\"java.version\")'",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "ognl '@java.lang.System@getProperty(\"java.version\")'",
+          "jobId": 90,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 90,
+              "type": "ognl",
+              "value": "@String[21.0.12.1]"
+            },
+            {
+              "jobId": 90,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "7e587add-647c-4400-ba21-db81a7a03a28",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 113
+      },
+      "error": null
+    }
+  ]
+}

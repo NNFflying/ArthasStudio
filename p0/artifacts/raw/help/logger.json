@@ -1,0 +1,73 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help logger"
+  },
+  "response": {
+    "body": {
+      "command": "help logger",
+      "jobId": 39,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nExamples:\n  logger\n  logger -c 327a647b\n  logger -c 327a647b --name ROOT --level debug\n  logger --include-no-appender\n\nWIKI:\n  https://arthas.aliyun.com/doc/logger",
+            "name": "logger",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "classLoader hashcode, if no value is set, default value is SystemClassLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "include the loggers which don't have appenders, default value false",
+                "longName": "include-no-appender"
+              },
+              {
+                "acceptValue": true,
+                "description": "set logger level",
+                "longName": "level",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": true,
+                "description": "logger name",
+                "longName": "name",
+                "shortName": "n"
+              }
+            ],
+            "summary": "Print logger info, and update the logger level",
+            "usage": "  logger [-c <value>] [--classLoaderClass <value>] [-h] [--include-no-appender] [-l <value>] [-n <value>] "
+          },
+          "jobId": 39,
+          "type": "help"
+        },
+        {
+          "jobId": 39,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "329bcda5-d554-41d5-947c-3bf511fc890d",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 105
+  },
+  "error": null
+}

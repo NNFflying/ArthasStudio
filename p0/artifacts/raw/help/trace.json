@@ -1,0 +1,123 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help trace"
+  },
+  "response": {
+    "body": {
+      "command": "help trace",
+      "jobId": 17,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "method-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "condition-express",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nEXAMPLES:\n  trace org.apache.commons.lang.StringUtils isBlank\n  trace *StringUtils isBlank\n  trace *StringUtils isBlank params[0].length==1\n  trace *StringUtils isBlank '#cost>100'\n  trace -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils isBlank\n  trace -E com.test.ClassA|org.test.ClassB method1|method2|method3\n  trace demo.MathGame run -n 5\n  trace demo.MathGame run --skipJDKMethod false\n  trace javax.servlet.Filter * --exclude-class-pattern com.demo.TestFilter\n  trace OuterClass$InnerClass *\n\nWIKI:\n  https://arthas.aliyun.com/doc/trace",
+            "name": "trace",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude class name pattern, use either '.' or '/' as separator",
+                "longName": "exclude-class-pattern"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+                "longName": "lazy",
+                "shortName": "L"
+              },
+              {
+                "acceptValue": true,
+                "description": "Threshold of execution times",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "The special listenerId",
+                "longName": "listenerId"
+              },
+              {
+                "acceptValue": true,
+                "description": "The maximum of matched class.",
+                "longName": "maxMatch",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": true,
+                "description": "path tracing pattern",
+                "longName": "path",
+                "shortName": "p"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "skip jdk method trace, default value true.",
+                "longName": "skipJDKMethod"
+              },
+              {
+                "acceptValue": true,
+                "description": "Timeout value in seconds for the command to exit automatically.",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enables print verbose information, default value false.",
+                "longName": "verbose",
+                "shortName": "v"
+              }
+            ],
+            "summary": "Trace the execution time of specified method invocation.",
+            "usage": "  trace [-c <value>] [--exclude-class-pattern <value>] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-p <value>] [-E] [--skipJDKMethod <value>] [--timeout <value>] [-v] class-pattern method-pattern [condition-express] "
+          },
+          "jobId": 17,
+          "type": "help"
+        },
+        {
+          "jobId": 17,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "eb884d01-31de-4e51-b340-5fecd42aa72f",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

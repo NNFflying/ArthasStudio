@@ -1,0 +1,85 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help sm"
+  },
+  "response": {
+    "body": {
+      "command": "help sm",
+      "jobId": 10,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "method-pattern",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  sm java.lang.String\n  sm -d org.apache.commons.lang.StringUtils\n  sm -d org/apache/commons/lang/StringUtils\n  sm *StringUtils *\n  sm -Ed org\\\\.apache\\\\.commons\\\\.lang\\.StringUtils .*\n\nWIKI:\n  https://arthas.aliyun.com/doc/sm",
+            "name": "sm",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": false,
+                "description": "Display the details of method",
+                "longName": "details",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum number of matching classes (100 by default)",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Search the method of classes loaded by JVM",
+            "usage": "  sm [-c <value>] [--classLoaderClass <value>] [-d] [-h] [-n <value>] [-E] class-pattern [method-pattern] "
+          },
+          "jobId": 10,
+          "type": "help"
+        },
+        {
+          "jobId": 10,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "eae9a865-158d-4e77-a873-854e521b8cad",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 111
+  },
+  "error": null
+}

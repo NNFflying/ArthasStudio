@@ -1,0 +1,24 @@
+{
+  "command": "bg",
+  "probes": [
+    {
+      "label": "no-such-job",
+      "request": {
+        "action": "exec",
+        "command": "bg 99999",
+        "execTimeout": 8000
+      },
+      "response": {
+        "body": {
+          "command": "bg 99999"
+        },
+        "message": "Exec command failed:java.lang.IllegalArgumentException: bg: command not found",
+        "sessionId": "13bb0593-1fd6-4456-9dbc-ad612ee42718",
+        "state": "FAILED",
+        "_httpStatus": 200,
+        "_elapsedMs": 5
+      },
+      "error": null
+    }
+  ]
+}

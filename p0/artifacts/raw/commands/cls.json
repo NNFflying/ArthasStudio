@@ -1,0 +1,34 @@
+{
+  "command": "cls",
+  "probes": [
+    {
+      "label": "clear",
+      "request": {
+        "action": "exec",
+        "command": "cls",
+        "execTimeout": 8000
+      },
+      "response": {
+        "body": {
+          "command": "cls",
+          "jobId": 70,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 70,
+              "message": "Command 'cls' is only support tty session.",
+              "statusCode": -1,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "c9835ecd-cb01-4b87-849b-3d3f4de62a8c",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 117
+      },
+      "error": null
+    }
+  ]
+}

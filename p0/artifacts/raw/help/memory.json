@@ -1,0 +1,45 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help memory"
+  },
+  "response": {
+    "body": {
+      "command": "help memory",
+      "jobId": 22,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nEXAMPLES:\n  memory\n\nWIKI:\n  https://arthas.aliyun.com/doc/memory",
+            "name": "memory",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display jvm memory info.",
+            "usage": "  memory [-h] "
+          },
+          "jobId": 22,
+          "type": "help"
+        },
+        {
+          "jobId": 22,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "a1168ffd-26f0-4795-bc8d-3630f391b907",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 108
+  },
+  "error": null
+}

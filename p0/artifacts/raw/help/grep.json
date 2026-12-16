@@ -1,0 +1,110 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help grep"
+  },
+  "response": {
+    "body": {
+      "command": "help grep",
+      "jobId": 46,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "pattern",
+                "multiValued": false,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n sysprop | grep java \n sysprop | grep java -n\n sysenv | grep -v JAVA\n sysenv | grep -e \"(?i)(JAVA|sun)\" -m 3  -C 2\n sysenv | grep JAVA -A2 -B3\n thread --all | grep -c HttpClient\n thread | grep -m 10 -e  \"TIMED_WAITING|WAITING\"\n\nWIKI:\n  https://arthas.aliyun.com/doc/grep",
+            "name": "grep",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "Print NUM lines of trailing context)",
+                "longName": "after-context",
+                "shortName": "A"
+              },
+              {
+                "acceptValue": true,
+                "description": "Print NUM lines of leading context)",
+                "longName": "before-context",
+                "shortName": "B"
+              },
+              {
+                "acceptValue": true,
+                "description": "Print NUM lines of output context)",
+                "longName": "context",
+                "shortName": "C"
+              },
+              {
+                "acceptValue": false,
+                "description": "Print only a count of selected lines",
+                "longName": "count",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Perform case insensitive matching.  By default, grep is case sensitive.",
+                "longName": "ignore-case",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": false,
+                "description": "Select non-matching lines",
+                "longName": "invert-match",
+                "shortName": "v"
+              },
+              {
+                "acceptValue": false,
+                "description": "Print line number with output lines",
+                "longName": "line-number",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "stop after NUM selected lines)",
+                "longName": "max-count",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match",
+                "longName": "regex",
+                "shortName": "e"
+              },
+              {
+                "acceptValue": true,
+                "description": "Remove whitespaces at the end of the line, default value true",
+                "longName": "trim-end"
+              }
+            ],
+            "summary": "grep command for pipes.",
+            "usage": "  grep [-A <value>] [-B <value>] [-C <value>] [-c] [-h] [-i] [-v] [-n] [-m <value>] [-e] [--trim-end <value>] pattern "
+          },
+          "jobId": 46,
+          "type": "help"
+        },
+        {
+          "jobId": 46,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "6a4e06d5-6625-4541-b628-fa6dc9e83068",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 119
+  },
+  "error": null
+}

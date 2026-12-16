@@ -1,0 +1,110 @@
+{
+  "command": "wc",
+  "probes": [
+    {
+      "label": "pipe-count",
+      "request": {
+        "action": "exec",
+        "command": "sysprop | wc -l",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "sysprop | wc -l",
+          "jobId": 78,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 78,
+              "props": {
+                "java.specification.version": "21",
+                "sun.cpu.isalist": "amd64",
+                "sun.jnu.encoding": "GBK",
+                "java.class.path": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "java.vm.vendor": "Oracle Corporation",
+                "sun.arch.data.model": "64",
+                "user.variant": "",
+                "java.vendor.url": "https://java.oracle.com/",
+                "user.timezone": "Asia/Shanghai",
+                "java.vm.specification.version": "21",
+                "os.name": "Windows 11",
+                "sun.java.launcher": "SUN_STANDARD",
+                "user.country": "CN",
+                "sun.boot.library.path": "E:\\MyDevelopTool\\jdk\\jdk21.0.12\\bin",
+                "sun.java.command": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "jdk.debug": "release",
+                "sun.cpu.endian": "little",
+                "user.home": "C:\\Users\\JohnnyLnex",
+                "user.language": "zh",
+                "java.specification.vendor": "Oracle Corporation",
+                "java.version.date": "2026-08-18",
+                "java.home": "E:\\MyDevelopTool\\jdk\\jdk21.0.12",
+                "file.separator": "\\",
+                "java.vm.compressedOopsMode": "Zero based",
+                "line.separator": "\r\n",
+                "java.vm.specification.vendor": "Oracle Corporation",
+                "java.specification.name": "Java Platform API Specification",
+                "user.script": "",
+                "sun.management.compiler": "HotSpot 64-Bit Tiered Compilers",
+                "java.runtime.version": "21.0.12.1+1-LTS-4",
+                "user.name": "JohnnyLnex",
+                "stdout.encoding": "GBK",
+                "path.separator": ";",
+                "os.version": "10.0",
+                "java.runtime.name": "Java(TM) SE Runtime Environment",
+                "file.encoding": "UTF-8",
+                "java.vm.name": "Java HotSpot(TM) 64-Bit Server VM",
+                "java.vendor.url.bug": "https://bugreport.java.com/bugreport/",
+                "java.io.tmpdir": "E:\\AppData\\Local\\Temp\\",
+                "java.version": "21.0.12.1",
+                "user.dir": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app",
+                "os.arch": "amd64",
+                "java.vm.specification.name": "Java Virtual Machine Specification",
+                "sun.os.patch.level": "",
+                "native.encoding": "GBK",
+                "java.library.path": "E:\\MyDevelopTool\\jdk\\jdk21.0.12\\bin;C:\\Windows\\Sun\\Java\\bin;C:\\Windows\\system32;C:\\Windows;E:\\User\\.minimax\\.minimax\\bin\\hosts\\prod-380f0a52443366a2;E:\\User\\.minimax\\.minimax\\bin;C:\\Users\\JohnnyLnex\\.pi\\agent\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;E:\\MyDevelopTool\\apache-maven-3.9.9\\bin;E:\\MyDevelopTool\\nvm;E:\\MyDevelopTool\\nodejs;E:\\MyDevelopTool\\Sybase\\Shared\\PowerBuilder;E:\\MyDevelopTool\\Sybase\\PowerBuilder 12.5;C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319;E:\\MyDevelopTool\\Microsoft VS Code\\bin;C:\\Program Files (x86)\\STMicroelectronics\\STM32 ST-LINK Utility\\ST-LINK Utility;E:\\MyDevelopTool\\Python;E:\\MyDevelopTool\\jdk\\jdk21.0.12\\bin;E:\\MyDevelopTool\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\JohnnyLnex\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\JohnnyLnex\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-15.2.0-x86_64-pc-windows-msvc;C:\\Users\\JohnnyLnex\\.dotnet\\tools;.",
+                "java.vm.info": "mixed mode, sharing",
+                "stderr.encoding": "GBK",
+                "java.vendor": "Oracle Corporation",
+                "java.vm.version": "21.0.12.1+1-LTS-4",
+                "sun.io.unicode.encoding": "UnicodeLittle",
+                "java.class.version": "65.0"
+              },
+              "type": "sysprop"
+            },
+            {
+              "jobId": 78,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "e893496b-f4e3-4612-b2c3-3cfe51277bf7",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 111
+      },
+      "error": null
+    },
+    {
+      "label": "direct",
+      "request": {
+        "action": "exec",
+        "command": "wc -l",
+        "execTimeout": 5000
+      },
+      "response": {
+        "body": {
+          "command": "wc -l"
+        },
+        "message": "Exec command failed:java.lang.IllegalArgumentException: wc: command not found",
+        "sessionId": "aa7c9d28-4ebe-4de6-b7c9-af7c38344205",
+        "state": "FAILED",
+        "_httpStatus": 200,
+        "_elapsedMs": 5
+      },
+      "error": null
+    }
+  ]
+}

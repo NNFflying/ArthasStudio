@@ -1,0 +1,58 @@
+{
+  "command": "logger",
+  "probes": [
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "logger",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "logger",
+          "jobId": 63,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 63,
+              "loggerInfoMap": {
+                "ROOT": {
+                  "name": "ROOT",
+                  "class": "ch.qos.logback.classic.Logger",
+                  "codeSource": "file:/E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/demo-app/target/demo-app.jar",
+                  "additivity": true,
+                  "level": "INFO",
+                  "effectiveLevel": "INFO",
+                  "appenders": [
+                    {
+                      "name": "CONSOLE",
+                      "class": "ch.qos.logback.core.ConsoleAppender",
+                      "target": "System.out",
+                      "classLoader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                      "classLoaderHash": "6bc7c054"
+                    }
+                  ],
+                  "classLoader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                  "classLoaderHash": "6bc7c054"
+                }
+              },
+              "type": "logger"
+            },
+            {
+              "jobId": 63,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "e215fca6-1e25-4292-8d5f-ffcf0871427d",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 111
+      },
+      "error": null
+    }
+  ]
+}

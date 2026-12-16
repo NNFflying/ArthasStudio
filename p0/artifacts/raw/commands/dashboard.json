@@ -1,0 +1,1150 @@
+{
+  "command": "dashboard",
+  "probes": [
+    {
+      "label": "snapshot",
+      "request": {
+        "action": "exec",
+        "command": "dashboard -n 1 -i 1000",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "dashboard -n 1 -i 1000",
+          "jobId": 57,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "gcInfos": [
+                {
+                  "collectionCount": 5,
+                  "collectionTime": 28,
+                  "name": "g1_young_generation"
+                },
+                {
+                  "collectionCount": 2,
+                  "collectionTime": 2,
+                  "name": "g1_concurrent_gc"
+                },
+                {
+                  "collectionCount": 0,
+                  "collectionTime": 0,
+                  "name": "g1_old_generation"
+                }
+              ],
+              "jobId": 57,
+              "memoryInfo": {
+                "heap": [
+                  {
+                    "max": 4118806528,
+                    "name": "heap",
+                    "total": 65011712,
+                    "type": "heap",
+                    "used": 27495024
+                  },
+                  {
+                    "max": -1,
+                    "name": "g1_eden_space",
+                    "total": 33554432,
+                    "type": "heap",
+                    "used": 10485760
+                  },
+                  {
+                    "max": 4118806528,
+                    "name": "g1_old_gen",
+                    "total": 25165824,
+                    "type": "heap",
+                    "used": 11557376
+                  },
+                  {
+                    "max": -1,
+                    "name": "g1_survivor_space",
+                    "total": 6291456,
+                    "type": "heap",
+                    "used": 5451888
+                  }
+                ],
+                "nonheap": [
+                  {
+                    "max": -1,
+                    "name": "nonheap",
+                    "total": 55115776,
+                    "type": "nonheap",
+                    "used": 53562704
+                  },
+                  {
+                    "max": 7667712,
+                    "name": "codeheap_'non-nmethods'",
+                    "total": 3538944,
+                    "type": "nonheap",
+                    "used": 3456896
+                  },
+                  {
+                    "max": -1,
+                    "name": "metaspace",
+                    "total": 36175872,
+                    "type": "nonheap",
+                    "used": 35797352
+                  },
+                  {
+                    "max": 121962496,
+                    "name": "codeheap_'profiled_nmethods'",
+                    "total": 8650752,
+                    "type": "nonheap",
+                    "used": 8591104
+                  },
+                  {
+                    "max": 1073741824,
+                    "name": "compressed_class_space",
+                    "total": 4194304,
+                    "type": "nonheap",
+                    "used": 4021608
+                  },
+                  {
+                    "max": 122028032,
+                    "name": "codeheap_'non-profiled_nmethods'",
+                    "total": 2555904,
+                    "type": "nonheap",
+                    "used": 1695744
+                  }
+                ],
+                "buffer_pool": [
+                  {
+                    "max": -9223372036854776000,
+                    "name": "mapped",
+                    "total": 0,
+                    "type": "buffer_pool",
+                    "used": 0
+                  },
+                  {
+                    "max": -9223372036854776000,
+                    "name": "direct",
+                    "total": 134250533,
+                    "type": "buffer_pool",
+                    "used": 134250534
+                  },
+                  {
+                    "max": -9223372036854776000,
+                    "name": "mapped - 'non-volatile memory'",
+                    "total": 0,
+                    "type": "buffer_pool",
+                    "used": 0
+                  }
+                ]
+              },
+              "runtimeInfo": {
+                "javaHome": "E:\\MyDevelopTool\\jdk\\jdk21.0.12",
+                "javaVersion": "21.0.12.1",
+                "osName": "Windows 11",
+                "osVersion": "10.0",
+                "processors": 16,
+                "systemLoadAverage": -1,
+                "timestamp": 1797393145294,
+                "uptime": 10
+              },
+              "threads": [
+                {
+                  "cpu": 0,
+                  "daemon": false,
+                  "deltaTime": 0,
+                  "group": "main",
+                  "id": 1,
+                  "interrupted": false,
+                  "name": "main",
+                  "priority": 5,
+                  "state": "WAITING",
+                  "time": 578
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 58,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-1",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 125
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 57,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-3",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 109
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 47,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-1",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 93
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 75,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-7",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 78
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "main",
+                  "id": 31,
+                  "interrupted": false,
+                  "name": "order-worker-2",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 46
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 12,
+                  "interrupted": false,
+                  "name": "Attach Listener",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 31
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "main",
+                  "id": 30,
+                  "interrupted": false,
+                  "name": "order-worker-1",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 31
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 59,
+                  "interrupted": false,
+                  "name": "arthas-command-execute",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 31
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 100,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-22",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 31
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 46,
+                  "interrupted": false,
+                  "name": "arthas-NettyHttpTelnetBootstrap-3-1",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 60,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-4",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 62,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-5",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "InnocuousThreadGroup",
+                  "id": 65,
+                  "interrupted": false,
+                  "name": "Keep-Alive-Timer",
+                  "priority": 8,
+                  "state": "TIMED_WAITING",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 69,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-7",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 76,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-10",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 80,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-12",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 81,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-10",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 82,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-13",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 83,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-11",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 84,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-14",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 88,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-16",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 90,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-17",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 91,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-15",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 92,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-18",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 93,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-16",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 95,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-17",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 96,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-20",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 99,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-19",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 101,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-20",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 105,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-22",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 106,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-25",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 117,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-28",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 15
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 9,
+                  "interrupted": false,
+                  "name": "Reference Handler",
+                  "priority": 10,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 10,
+                  "interrupted": false,
+                  "name": "Finalizer",
+                  "priority": 8,
+                  "state": "WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 11,
+                  "interrupted": false,
+                  "name": "Signal Dispatcher",
+                  "priority": 9,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 27,
+                  "interrupted": false,
+                  "name": "Notification Thread",
+                  "priority": 9,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "InnocuousThreadGroup",
+                  "id": 28,
+                  "interrupted": false,
+                  "name": "Common-Cleaner",
+                  "priority": 8,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 33,
+                  "interrupted": false,
+                  "name": "arthas-timer",
+                  "priority": 5,
+                  "state": "WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 48,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-2",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 49,
+                  "interrupted": false,
+                  "name": "arthas-shell-server",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 50,
+                  "interrupted": false,
+                  "name": "arthas-session-manager",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 53,
+                  "interrupted": false,
+                  "name": "mcp-keep-alive-scheduler",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 54,
+                  "interrupted": false,
+                  "name": "mcp-task-cleanup-1",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 61,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-2",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 63,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-3",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 66,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-6",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 67,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-4",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 70,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-5",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 71,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-8",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 72,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-6",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 74,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-9",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 77,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-8",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 78,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-11",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 79,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-9",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 85,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-12",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 86,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-15",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 87,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-13",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 89,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-14",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 94,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-19",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 97,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-18",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 98,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-21",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 102,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-23",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 103,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-21",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 104,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-24",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 107,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-23",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 108,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-26",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 109,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-24",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 110,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-27",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 111,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-25",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 112,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-28",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 113,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-26",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 114,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-29",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 115,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-27",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 116,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-30",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 118,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-31",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 119,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-29",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 120,
+                  "interrupted": false,
+                  "name": "arthas-NettyWebsocketTtyBootstrap-4-32",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 121,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-30",
+                  "priority": 5,
+                  "state": "TIMED_WAITING",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 122,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-31",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 123,
+                  "interrupted": false,
+                  "name": "arthas-TermServer-1-32",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                },
+                {
+                  "cpu": 0,
+                  "daemon": true,
+                  "deltaTime": 0,
+                  "group": "system",
+                  "id": 124,
+                  "interrupted": false,
+                  "name": "Timer-for-arthas-dashboard-e393515d-568f-4349-aeec-4d89da008716",
+                  "priority": 5,
+                  "state": "RUNNABLE",
+                  "time": 0
+                }
+              ],
+              "type": "dashboard"
+            },
+            {
+              "jobId": 57,
+              "message": "Process ends after 1 time(s).",
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "e393515d-568f-4349-aeec-4d89da008716",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 1018
+      },
+      "error": null
+    }
+  ]
+}

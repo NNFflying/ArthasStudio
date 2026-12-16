@@ -1,0 +1,63 @@
+### macOS
+# Finder metadata
+.DS_Store
+
+# Thumbnails
+._*
+
+# Custom folder icons
+Icon
+
+
+# Volume root files
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+### Windows
+# Windows thumbnail cache files
+Thumbs.db
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows shortcuts
+*.lnk
+
+### Linux
+# Backup files
+*~
+
+# Temporary files from deleted open files
+.fuse_hidden*
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder
+.Trash-*
+
+# NFS temporary files
+.nfs*
+
+# Arthas Studio
+arthas-studio-p*-handoff.zip
+arthas-studio-p*-handoff/
+p0/app/node_modules/
+p0/app/dist/
+p0/app/src-tauri/target/
+p0/app/src-tauri/gen/
+p0/app/src-tauri/Cargo.lock
+p0/artifacts/tmp/
+p0/artifacts/run/
+p0/artifacts/*.png
+p0/artifacts/*.zip
+p0/artifacts/*.log
+p0/demo-app/target/

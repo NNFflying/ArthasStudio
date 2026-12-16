@@ -1,0 +1,106 @@
+{
+  "command": "history",
+  "probes": [
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "history",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "history",
+          "jobId": 67,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "history": [
+                "version",
+                "version",
+                "version",
+                "dashboard -i 400 -n 50",
+                "help",
+                "help help",
+                "help auth",
+                "help keymap",
+                "help sc",
+                "help sm",
+                "help classloader",
+                "help jad",
+                "help getstatic",
+                "help monitor",
+                "help stack",
+                "help thread",
+                "help trace",
+                "help watch",
+                "help line",
+                "help tt",
+                "help jvm",
+                "help memory",
+                "help perfcounter",
+                "help ognl",
+                "help mc",
+                "help redefine",
+                "help retransform",
+                "help dashboard",
+                "help dump",
+                "help heapdump",
+                "help options",
+                "help cls",
+                "help reset",
+                "help version",
+                "help session",
+                "help sysprop",
+                "help sysenv",
+                "help vmoption",
+                "help logger",
+                "help history",
+                "help cat",
+                "help base64",
+                "help echo",
+                "help pwd",
+                "help mbean",
+                "help grep",
+                "help tee",
+                "help profiler",
+                "help vmtool",
+                "help stop",
+                "help classloader-metaspace",
+                "help jfr",
+                "version",
+                "session",
+                "jvm",
+                "memory",
+                "dashboard -n 1 -i 1000",
+                "thread -n 2",
+                "perfcounter -d",
+                "sysenv",
+                "sysprop",
+                "vmoption",
+                "logger",
+                "mbean com.acme:type=OrderStats",
+                "options",
+                "keymap",
+                "history"
+              ],
+              "jobId": 67,
+              "type": "history"
+            },
+            {
+              "jobId": 67,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "b0beee11-48ef-4542-ba8b-8ae27c13f3c7",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 121
+      },
+      "error": null
+    }
+  ]
+}

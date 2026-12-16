@@ -1,0 +1,44 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help stop"
+  },
+  "response": {
+    "body": {
+      "command": "help stop",
+      "jobId": 50,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "name": "stop",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Stop/Shutdown Arthas server and exit the console.",
+            "usage": "  stop [-h] "
+          },
+          "jobId": 50,
+          "type": "help"
+        },
+        {
+          "jobId": 50,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "1675d066-3ea6-46e6-9326-7d1be90f51b0",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 115
+  },
+  "error": null
+}

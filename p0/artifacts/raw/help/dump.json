@@ -1,0 +1,80 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help dump"
+  },
+  "response": {
+    "body": {
+      "command": "help dump",
+      "jobId": 29,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  dump java.lang.String\n  dump -d /tmp/output java.lang.String\n  dump org/apache/commons/lang/StringUtils\n  dump *StringUtils\n  dump -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/dump",
+            "name": "dump",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "code",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "Sets the destination directory for class files",
+                "longName": "directory",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "The limit of dump classes size, default value is 50",
+                "longName": "limit",
+                "shortName": "l"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Dump class byte array from JVM",
+            "usage": "  dump [--classLoaderClass <value>] [-c <value>] [-d <value>] [-h] [-l <value>] [-E] class-pattern "
+          },
+          "jobId": 29,
+          "type": "help"
+        },
+        {
+          "jobId": 29,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "20802d2f-53e8-413f-8570-58907a1ccbfa",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 115
+  },
+  "error": null
+}

@@ -1,0 +1,39 @@
+{
+  "command": "cat",
+  "probes": [
+    {
+      "label": "probe-file",
+      "request": {
+        "action": "exec",
+        "command": "cat E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "cat E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt",
+          "jobId": 73,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "content": "hello-arthas\nline2\n",
+              "file": "E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt",
+              "jobId": 73,
+              "type": "cat"
+            },
+            {
+              "jobId": 73,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "0fc27b58-26ad-446d-b9fd-f6bcf8ba6a5e",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 112
+      },
+      "error": null
+    }
+  ]
+}

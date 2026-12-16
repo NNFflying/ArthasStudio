@@ -1,0 +1,117 @@
+{
+  "command": "vmoption",
+  "probes": [
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "vmoption",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "vmoption",
+          "jobId": 62,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 62,
+              "type": "vmoption",
+              "vmOptions": [
+                {
+                  "name": "HeapDumpBeforeFullGC",
+                  "origin": "DEFAULT",
+                  "value": "false",
+                  "writeable": true
+                },
+                {
+                  "name": "HeapDumpAfterFullGC",
+                  "origin": "DEFAULT",
+                  "value": "false",
+                  "writeable": true
+                },
+                {
+                  "name": "HeapDumpOnOutOfMemoryError",
+                  "origin": "DEFAULT",
+                  "value": "false",
+                  "writeable": true
+                },
+                {
+                  "name": "HeapDumpPath",
+                  "origin": "DEFAULT",
+                  "value": "",
+                  "writeable": true
+                },
+                {
+                  "name": "HeapDumpGzipLevel",
+                  "origin": "DEFAULT",
+                  "value": "0",
+                  "writeable": true
+                },
+                {
+                  "name": "ShowCodeDetailsInExceptionMessages",
+                  "origin": "DEFAULT",
+                  "value": "true",
+                  "writeable": true
+                },
+                {
+                  "name": "PrintClassHistogram",
+                  "origin": "DEFAULT",
+                  "value": "false",
+                  "writeable": true
+                },
+                {
+                  "name": "MinHeapFreeRatio",
+                  "origin": "DEFAULT",
+                  "value": "40",
+                  "writeable": true
+                },
+                {
+                  "name": "MaxHeapFreeRatio",
+                  "origin": "DEFAULT",
+                  "value": "70",
+                  "writeable": true
+                },
+                {
+                  "name": "PrintConcurrentLocks",
+                  "origin": "DEFAULT",
+                  "value": "false",
+                  "writeable": true
+                },
+                {
+                  "name": "G1PeriodicGCInterval",
+                  "origin": "DEFAULT",
+                  "value": "0",
+                  "writeable": true
+                },
+                {
+                  "name": "G1PeriodicGCSystemLoadThreshold",
+                  "origin": "DEFAULT",
+                  "value": "0.0",
+                  "writeable": true
+                },
+                {
+                  "name": "SoftMaxHeapSize",
+                  "origin": "ERGONOMIC",
+                  "value": "4118806528",
+                  "writeable": true
+                }
+              ]
+            },
+            {
+              "jobId": 62,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "149f3407-02d2-4559-9b3a-45fdadb3e377",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 112
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "command": "sm",
+  "probes": [
+    {
+      "label": "order-methods",
+      "request": {
+        "action": "exec",
+        "command": "sm -d com.acme.demo.OrderService",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "sm -d com.acme.demo.OrderService",
+          "jobId": 87,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": true,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "(Lcom/acme/demo/InventoryClient;Lcom/acme/demo/OrderMapper;)V",
+                "exceptions": [],
+                "methodName": "<init>",
+                "modifier": "public",
+                "parameters": [
+                  "com.acme.demo.InventoryClient",
+                  "com.acme.demo.OrderMapper"
+                ]
+              },
+              "type": "sm"
+            },
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": false,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "(Ljava/lang/Long;I)Lcom/acme/demo/OrderResult;",
+                "exceptions": [],
+                "methodName": "createOrder",
+                "modifier": "public",
+                "parameters": [
+                  "java.lang.Long",
+                  "int"
+                ],
+                "returnType": "com.acme.demo.OrderResult"
+              },
+              "type": "sm"
+            },
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": false,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "(Lcom/acme/demo/CreateOrderCmd;)Lcom/acme/demo/OrderResult;",
+                "exceptions": [],
+                "methodName": "createOrder",
+                "modifier": "public",
+                "parameters": [
+                  "com.acme.demo.CreateOrderCmd"
+                ],
+                "returnType": "com.acme.demo.OrderResult"
+              },
+              "type": "sm"
+            },
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": false,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "(D)D",
+                "exceptions": [],
+                "methodName": "round2",
+                "modifier": "static",
+                "parameters": [
+                  "double"
+                ],
+                "returnType": "double"
+              },
+              "type": "sm"
+            },
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": false,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "()Ljava/lang/String;",
+                "exceptions": [],
+                "methodName": "serviceVersion",
+                "modifier": "public,static",
+                "parameters": [],
+                "returnType": "java.lang.String"
+              },
+              "type": "sm"
+            },
+            {
+              "detail": true,
+              "jobId": 87,
+              "methodInfo": {
+                "annotations": [],
+                "classLoaderHash": "6bc7c054",
+                "constructor": false,
+                "declaringClass": "com.acme.demo.OrderService",
+                "descriptor": "()I",
+                "exceptions": [],
+                "methodName": "failureCount",
+                "modifier": "public",
+                "parameters": [],
+                "returnType": "int"
+              },
+              "type": "sm"
+            },
+            {
+              "jobId": 87,
+              "rowCount": 6,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 87,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "f180a2b9-1429-4a59-8556-486d541010d3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 133
+      },
+      "error": null
+    }
+  ]
+}

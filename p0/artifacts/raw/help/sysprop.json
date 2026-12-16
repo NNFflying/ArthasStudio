@@ -1,0 +1,56 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help sysprop"
+  },
+  "response": {
+    "body": {
+      "command": "help sysprop",
+      "jobId": 36,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "property-name",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "property-value",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  sysprop\n  sysprop file.encoding\n  sysprop production.mode true\n\nWIKI:\n  https://arthas.aliyun.com/doc/sysprop",
+            "name": "sysprop",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display and change the system properties.",
+            "usage": "  sysprop [-h] [property-name] [property-value] "
+          },
+          "jobId": 36,
+          "type": "help"
+        },
+        {
+          "jobId": 36,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "7045a9ae-27d7-4ab1-973f-1278cf22fa9d",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

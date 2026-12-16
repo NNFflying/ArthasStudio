@@ -1,0 +1,123 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help monitor"
+  },
+  "response": {
+    "body": {
+      "command": "help monitor",
+      "jobId": 14,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "method-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "condition-express",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nExamples:\n  monitor org.apache.commons.lang.StringUtils isBlank\n  monitor org.apache.commons.lang.StringUtils isBlank -c 5\n  monitor org.apache.commons.lang.StringUtils isBlank params[0]!=null\n  monitor -b org.apache.commons.lang.StringUtils isBlank params[0]!=null\n  monitor -E org\\.apache\\.commons\\.lang\\.StringUtils isBlank\n\nWIKI:\n  https://arthas.aliyun.com/doc/monitor",
+            "name": "monitor",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "Evaluate the condition-express before method invoke",
+                "longName": "before",
+                "shortName": "b"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader"
+              },
+              {
+                "acceptValue": true,
+                "description": "The monitor interval (in seconds), 60 seconds by default",
+                "longName": "cycle",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude class name pattern, use either '.' or '/' as separator",
+                "longName": "exclude-class-pattern"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+                "longName": "lazy",
+                "shortName": "L"
+              },
+              {
+                "acceptValue": true,
+                "description": "Threshold of execution times",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "The special listenerId",
+                "longName": "listenerId"
+              },
+              {
+                "acceptValue": true,
+                "description": "The maximum of matched class.",
+                "longName": "maxMatch",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "Timeout value in seconds for the command to exit automatically.",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enables print verbose information, default value false.",
+                "longName": "verbose",
+                "shortName": "v"
+              }
+            ],
+            "summary": "Monitor method execution statistics, e.g. total/success/failure count, average rt, fail rate, etc. ",
+            "usage": "  monitor [-b] [--classloader <value>] [-c <value>] [--exclude-class-pattern <value>] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-E] [--timeout <value>] [-v] class-pattern method-pattern [condition-express] "
+          },
+          "jobId": 14,
+          "type": "help"
+        },
+        {
+          "jobId": 14,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "a3d3ad7a-3e96-46c3-88e0-5693b67aee32",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 109
+  },
+  "error": null
+}

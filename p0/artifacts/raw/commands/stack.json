@@ -1,0 +1,157 @@
+{
+  "command": "stack",
+  "probes": [
+    {
+      "label": "two-callers",
+      "request": {
+        "action": "async_session",
+        "command": "stack -n 2 com.acme.demo.OrderService createOrder"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "9bbea9",
+          "consumerIdTail": "0a_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "stack -n 2 com.acme.demo.OrderService createOrder",
+            "jobId": 97,
+            "jobStatus": "READY"
+          },
+          "sessionId": "0a3aeaa9-b8b8-4558-8750-ea70749bbea9",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 6
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:33.871",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "stack -n 2 com.acme.demo.OrderService createOrder",
+                "jobId": 97,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 50,
+                  "listenerId": 3,
+                  "methodCount": 2
+                },
+                "jobId": 97,
+                "success": true,
+                "type": "enhancer"
+              },
+              {
+                "classloader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                "cost": 0,
+                "daemon": true,
+                "jobId": 97,
+                "priority": 5,
+                "stackTrace": [
+                  {
+                    "fileName": "OrderService.java",
+                    "lineNumber": 35,
+                    "className": "com.acme.demo.OrderService",
+                    "methodName": "createOrder"
+                  },
+                  {
+                    "fileName": "DemoApplication.java",
+                    "lineNumber": 33,
+                    "className": "com.acme.demo.DemoApplication",
+                    "methodName": "lambda$main$0"
+                  },
+                  {
+                    "fileName": "Thread.java",
+                    "lineNumber": 1583,
+                    "className": "java.lang.Thread",
+                    "methodName": "run"
+                  }
+                ],
+                "threadId": "31",
+                "threadName": "order-worker-2",
+                "ts": "2026-12-16 11:52:33.957243200",
+                "type": "stack"
+              },
+              {
+                "classloader": "jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054",
+                "cost": 0,
+                "daemon": true,
+                "jobId": 97,
+                "priority": 5,
+                "stackTrace": [
+                  {
+                    "fileName": "OrderService.java",
+                    "lineNumber": 35,
+                    "className": "com.acme.demo.OrderService",
+                    "methodName": "createOrder"
+                  },
+                  {
+                    "fileName": "DemoApplication.java",
+                    "lineNumber": 33,
+                    "className": "com.acme.demo.DemoApplication",
+                    "methodName": "lambda$main$0"
+                  },
+                  {
+                    "fileName": "Thread.java",
+                    "lineNumber": 1583,
+                    "className": "java.lang.Thread",
+                    "methodName": "run"
+                  }
+                ],
+                "threadId": "30",
+                "threadName": "order-worker-1",
+                "ts": "2026-12-16 11:52:33.957243200",
+                "type": "stack"
+              },
+              {
+                "jobId": 97,
+                "statusCode": 0,
+                "type": "status"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          }
+        ],
+        "interrupt": null,
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 5
+        }
+      },
+      "error": null
+    }
+  ]
+}

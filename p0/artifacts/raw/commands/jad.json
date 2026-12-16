@@ -1,0 +1,57 @@
+{
+  "command": "jad",
+  "probes": [
+    {
+      "label": "order-source",
+      "request": {
+        "action": "exec",
+        "command": "jad --source-only com.acme.demo.OrderService",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "jad --source-only com.acme.demo.OrderService",
+          "jobId": 88,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 88,
+              "mappings": {
+                "26": 18,
+                "27": 19,
+                "31": 39,
+                "32": 40,
+                "36": 23,
+                "37": 24,
+                "38": 25,
+                "39": 26,
+                "40": 27,
+                "41": 28,
+                "42": 29,
+                "43": 30,
+                "46": 33,
+                "47": 34,
+                "52": 52,
+                "56": 48,
+                "60": 44
+              },
+              "source": "       /*\n        * Decompiled with CFR.\n        */\n       package com.acme.demo;\n       \n       import com.acme.demo.CreateOrderCmd;\n       import com.acme.demo.InventoryClient;\n       import com.acme.demo.InventoryResp;\n       import com.acme.demo.InventoryTimeoutException;\n       import com.acme.demo.OrderMapper;\n       import com.acme.demo.OrderResult;\n       import java.util.concurrent.atomic.AtomicInteger;\n       import java.util.concurrent.atomic.AtomicLong;\n       import org.slf4j.Logger;\n       import org.slf4j.LoggerFactory;\n       \n       public class OrderService {\n           private static final Logger log = LoggerFactory.getLogger(OrderService.class);\n           public static final AtomicLong COUNTER = new AtomicLong(1000L);\n           private static final String SERVICE_VERSION = \"1.0.0\";\n           private final InventoryClient inventoryClient;\n           private final OrderMapper orderMapper;\n           private final AtomicInteger failureCount = new AtomicInteger();\n       \n           public OrderService(InventoryClient inventoryClient, OrderMapper orderMapper) {\n/*18*/         this.inventoryClient = inventoryClient;\n/*19*/         this.orderMapper = orderMapper;\n           }\n       \n           public OrderResult createOrder(Long id, int quantity) {\n/*39*/         String sku = \"SKU-\" + (1000 + Math.abs(id.intValue() % 20));\n/*40*/         return this.createOrder(new CreateOrderCmd(\"SO-\" + id, sku, quantity));\n           }\n       \n           public OrderResult createOrder(CreateOrderCmd cmd) {\n/*23*/         log.info(\"create order start sku={} qty={}\", (Object)cmd.skuId(), (Object)cmd.quantity());\n/*24*/         int quantity = cmd.quantity();\n/*25*/         String skuId = cmd.skuId();\n/*26*/         long orderId = this.orderMapper.nextId();\n/*27*/         InventoryResp resp = this.inventoryClient.reserve(skuId, quantity);\n/*28*/         double amount = OrderService.round2((double)quantity * 29.9);\n/*29*/         if (!resp.success()) {\n/*30*/             this.failureCount.incrementAndGet();\n                   throw new InventoryTimeoutException(\"reserve failed: \" + skuId);\n               }\n/*33*/         long inserted = this.orderMapper.insert(orderId, cmd.orderNo(), amount);\n/*34*/         log.info(\"order created {} amount={} inserted={}\", cmd.orderNo(), amount, inserted);\n               return new OrderResult(cmd.orderNo(), amount, \"CREATED\");\n           }\n       \n           static double round2(double value) {\n/*52*/         return (double)Math.round(value * 100.0) / 100.0;\n           }\n       \n           public static String serviceVersion() {\n/*48*/         return SERVICE_VERSION;\n           }\n       \n           public int failureCount() {\n/*44*/         return this.failureCount.get();\n           }\n       }\n",
+              "type": "jad"
+            },
+            {
+              "jobId": 88,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "018c98e2-c523-439b-aa81-2995c3846e26",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 623
+      },
+      "error": null
+    }
+  ]
+}

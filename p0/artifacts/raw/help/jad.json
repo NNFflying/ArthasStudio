@@ -1,0 +1,94 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help jad"
+  },
+  "response": {
+    "body": {
+      "command": "help jad",
+      "jobId": 12,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "method-name",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  jad java.lang.String\n  jad java.lang.String toString\n  jad java.lang.String -d /tmp/jad/dump\n  jad --source-only java.lang.String\n  jad -c 39eb305e org/apache/log4j/Logger\n  jad -c 39eb305e -E org\\\\.apache\\\\.*\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/jad",
+            "name": "jad",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The class name of the special class's classLoader.",
+                "longName": "classLoaderClass"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "code",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "Sets the destination directory for dumped class files required by cfr decompiler",
+                "longName": "directory",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Hide unicode, default value false",
+                "longName": "hideUnicode"
+              },
+              {
+                "acceptValue": true,
+                "description": "Output source code contains line number, default value true",
+                "longName": "lineNumber"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": false,
+                "description": "Output source code only",
+                "longName": "source-only"
+              }
+            ],
+            "summary": "Decompile class",
+            "usage": "  jad [--classLoaderClass <value>] [-c <value>] [-d <value>] [-h] [--hideUnicode] [--lineNumber <value>] [-E] [--source-only] class-pattern [method-name] "
+          },
+          "jobId": 12,
+          "type": "help"
+        },
+        {
+          "jobId": 12,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "29ec5444-cfca-4b7d-9960-39ee3d9d8833",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 112
+  },
+  "error": null
+}

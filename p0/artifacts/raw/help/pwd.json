@@ -1,0 +1,44 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help pwd"
+  },
+  "response": {
+    "body": {
+      "command": "help pwd",
+      "jobId": 44,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "name": "pwd",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Return working directory name",
+            "usage": "  pwd [-h] "
+          },
+          "jobId": 44,
+          "type": "help"
+        },
+        {
+          "jobId": 44,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "aeab9017-ad2c-44b7-a3ca-c768cf7fc66b",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 118
+  },
+  "error": null
+}

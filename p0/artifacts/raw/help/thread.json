@@ -1,0 +1,89 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help thread"
+  },
+  "response": {
+    "body": {
+      "command": "help thread",
+      "jobId": 16,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "id",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  thread\n  thread 51\n  thread -n -1\n  thread -n 5\n  thread -b\n  thread -i 2000\n  thread --state BLOCKED\n\nWIKI:\n  https://arthas.aliyun.com/doc/thread",
+            "name": "thread",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "Display all thread results instead of the first page",
+                "longName": "all"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Find the thread who is holding a lock that blocks the most number of threads.",
+                "longName": "include-blocking-thread",
+                "shortName": "b"
+              },
+              {
+                "acceptValue": false,
+                "description": "Find the thread info with lockedMonitors flag, default value is false.",
+                "longName": "lockedMonitors"
+              },
+              {
+                "acceptValue": false,
+                "description": "Find the thread info with lockedSynchronizers flag, default value is false.",
+                "longName": "lockedSynchronizers"
+              },
+              {
+                "acceptValue": true,
+                "description": "Specify the sampling interval (in ms) when calculating cpu usage.",
+                "longName": "sample-interval",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": true,
+                "description": "Display the thread filter by the state. NEW, RUNNABLE, TIMED_WAITING, WAITING, BLOCKED, TERMINATED is optional.",
+                "longName": "state"
+              },
+              {
+                "acceptValue": true,
+                "description": "The number of thread(s) to show, ordered by cpu utilization, -1 to show all.",
+                "longName": "top-n-threads",
+                "shortName": "n"
+              }
+            ],
+            "summary": "Display thread info, thread stack",
+            "usage": "  thread [--all] [-h] [-b] [--lockedMonitors] [--lockedSynchronizers] [-i <value>] [--state <value>] [-n <value>] [id] "
+          },
+          "jobId": 16,
+          "type": "help"
+        },
+        {
+          "jobId": 16,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "d2fb57d9-83ea-4758-8442-73bc21e619ca",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

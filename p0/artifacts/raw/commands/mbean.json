@@ -1,0 +1,57 @@
+{
+  "command": "mbean",
+  "probes": [
+    {
+      "label": "custom-mbean",
+      "request": {
+        "action": "exec",
+        "command": "mbean com.acme:type=OrderStats",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "mbean com.acme:type=OrderStats",
+          "jobId": 64,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 64,
+              "mbeanAttribute": {
+                "com.acme:type=OrderStats": [
+                  {
+                    "name": "LastLatencyMs",
+                    "value": 27
+                  },
+                  {
+                    "name": "ServiceVersion",
+                    "value": "1.0.0"
+                  },
+                  {
+                    "name": "ProcessedCount",
+                    "value": 108
+                  },
+                  {
+                    "name": "FailureCount",
+                    "value": 10
+                  }
+                ]
+              },
+              "type": "mbean"
+            },
+            {
+              "jobId": 64,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "480ed13f-7ee6-4773-a062-2f92a3402c6e",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 120
+      },
+      "error": null
+    }
+  ]
+}

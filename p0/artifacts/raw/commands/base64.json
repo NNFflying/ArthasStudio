@@ -1,0 +1,70 @@
+{
+  "command": "base64",
+  "probes": [
+    {
+      "label": "encode-file",
+      "request": {
+        "action": "exec",
+        "command": "base64 -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt -o E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "base64 -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt -o E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+          "jobId": 74,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 74,
+              "type": "base64"
+            },
+            {
+              "jobId": 74,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "0b21bbe5-98a9-4e7a-8eae-09142429ae9d",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 111
+      },
+      "error": null
+    },
+    {
+      "label": "decode-file",
+      "request": {
+        "action": "exec",
+        "command": "base64 -d -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "base64 -d -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+          "jobId": 75,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "content": "hello-arthas\nline2\n",
+              "jobId": 75,
+              "type": "base64"
+            },
+            {
+              "jobId": 75,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "d9e19b83-9984-4bbc-a47f-497411191955",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    }
+  ]
+}

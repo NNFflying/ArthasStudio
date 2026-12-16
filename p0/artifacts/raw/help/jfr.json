@@ -1,0 +1,106 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help jfr"
+  },
+  "response": {
+    "body": {
+      "command": "help jfr",
+      "jobId": 52,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "cmd",
+                "multiValued": false,
+                "required": true
+              }
+            ],
+            "description": "\nEXAMPLES:\n  jfr start  # start a new JFR recording\n  jfr start -n myRecording --duration 60s -f /tmp/myRecording.jfr \n  jfr status                   # list all recordings\n  jfr status -r 1              # list recording id = 1 \n  jfr status --state running   # list recordings state = running\n  jfr stop -r 1               # stop a JFR recording to default file\n  jfr stop -r 1 -f /tmp/myRecording.jfr\n  jfr dump -r 1               # copy contents of a JFR recording to default file\n  jfr dump -r 1 -f /tmp/myRecording.jfr\n\nWIKI:\n  https://arthas.aliyun.com/doc/jfr",
+            "name": "jfr",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "Delay recording start with (s)econds, (m)inutes), (h)ours), or (d)ays, e.g. 5h. (NANOTIME, 0)",
+                "longName": "delay",
+                "shortName": "d"
+              },
+              {
+                "acceptValue": true,
+                "description": "Dump running recording when JVM shuts down (BOOLEAN, false)",
+                "longName": "dumponexit"
+              },
+              {
+                "acceptValue": true,
+                "description": "Duration of recording in (s)econds, (m)inutes, (h)ours, or (d)ays, e.g. 300s. (NANOTIME, 0)",
+                "longName": "duration"
+              },
+              {
+                "acceptValue": true,
+                "description": "Resulting recording filename, e.g. /tmp/MyRecording.jfr.",
+                "longName": "filename",
+                "shortName": "f"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum time to keep recorded data (on disk) in (s)econds, (m)inutes, (h)ours, or (d)ays, e.g. 60m, or default for no limit (NANOTIME, 0)",
+                "longName": "maxage"
+              },
+              {
+                "acceptValue": true,
+                "description": "Maximum amount of bytes to keep (on disk) in (k)B, (M)B or (G)B, e.g. 500M, 0 for no limit (MEMORY SIZE, 250MB)",
+                "longName": "maxsize"
+              },
+              {
+                "acceptValue": true,
+                "description": "Name that can be used to identify recording, e.g. \"My Recording\"",
+                "longName": "name",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "Recording number, or omit to see all recordings (LONG, -1)",
+                "longName": "recording",
+                "shortName": "r"
+              },
+              {
+                "acceptValue": true,
+                "description": "Settings file(s), e.g. profile or default. See JRE_HOME/lib/jfr (STRING , default)",
+                "longName": "settings",
+                "shortName": "s"
+              },
+              {
+                "acceptValue": true,
+                "description": "Query recordings by sate (new, delay, running, stopped, closed)",
+                "longName": "state"
+              }
+            ],
+            "summary": "Java Flight Recorder Command",
+            "usage": "  jfr [-d <value>] [--dumponexit <value>] [--duration <value>] [-f <value>] [-h] [--maxage <value>] [--maxsize <value>] [-n <value>] [-r <value>] [-s <value>] [--state <value>] cmd "
+          },
+          "jobId": 52,
+          "type": "help"
+        },
+        {
+          "jobId": 52,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "fa95adf8-4b47-43a6-ac20-e2188164c8f0",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 109
+  },
+  "error": null
+}

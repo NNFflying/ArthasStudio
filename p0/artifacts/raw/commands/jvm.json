@@ -1,0 +1,277 @@
+{
+  "command": "jvm",
+  "probes": [
+    {
+      "label": "read",
+      "request": {
+        "action": "exec",
+        "command": "jvm",
+        "execTimeout": 15000
+      },
+      "response": {
+        "body": {
+          "command": "jvm",
+          "jobId": 55,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 55,
+              "jvmInfo": {
+                "RUNTIME": [
+                  {
+                    "name": "MACHINE-NAME",
+                    "value": "33756@TANCHJIM"
+                  },
+                  {
+                    "name": "JVM-START-TIME",
+                    "value": "2026-12-16 11:52:14"
+                  },
+                  {
+                    "name": "MANAGEMENT-SPEC-VERSION",
+                    "value": "4.0"
+                  },
+                  {
+                    "name": "SPEC-NAME",
+                    "value": "Java Virtual Machine Specification"
+                  },
+                  {
+                    "name": "SPEC-VENDOR",
+                    "value": "Oracle Corporation"
+                  },
+                  {
+                    "name": "SPEC-VERSION",
+                    "value": "21"
+                  },
+                  {
+                    "name": "VM-NAME",
+                    "value": "Java HotSpot(TM) 64-Bit Server VM"
+                  },
+                  {
+                    "name": "VM-VENDOR",
+                    "value": "Oracle Corporation"
+                  },
+                  {
+                    "name": "VM-VERSION",
+                    "value": "21.0.12.1+1-LTS-4"
+                  },
+                  {
+                    "name": "INPUT-ARGUMENTS",
+                    "value": [
+                      "--add-opens=java.base/jdk.internal.perf=ALL-UNNAMED",
+                      "--add-exports=java.base/jdk.internal.perf=ALL-UNNAMED",
+                      "--add-opens=java.management/sun.management.counter.perf=ALL-UNNAMED",
+                      "--add-opens=java.management/sun.management.counter=ALL-UNNAMED"
+                    ]
+                  },
+                  {
+                    "name": "CLASS-PATH",
+                    "value": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar"
+                  },
+                  {
+                    "name": "BOOT-CLASS-PATH",
+                    "value": ""
+                  },
+                  {
+                    "name": "LIBRARY-PATH",
+                    "value": "E:\\MyDevelopTool\\jdk\\jdk21.0.12\\bin;C:\\Windows\\Sun\\Java\\bin;C:\\Windows\\system32;C:\\Windows;E:\\User\\.minimax\\.minimax\\bin\\hosts\\prod-380f0a52443366a2;E:\\User\\.minimax\\.minimax\\bin;C:\\Users\\JohnnyLnex\\.pi\\agent\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;E:\\MyDevelopTool\\apache-maven-3.9.9\\bin;E:\\MyDevelopTool\\nvm;E:\\MyDevelopTool\\nodejs;E:\\MyDevelopTool\\Sybase\\Shared\\PowerBuilder;E:\\MyDevelopTool\\Sybase\\PowerBuilder 12.5;C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319;E:\\MyDevelopTool\\Microsoft VS Code\\bin;C:\\Program Files (x86)\\STMicroelectronics\\STM32 ST-LINK Utility\\ST-LINK Utility;E:\\MyDevelopTool\\Python;E:\\MyDevelopTool\\jdk\\jdk21.0.12\\bin;E:\\MyDevelopTool\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\JohnnyLnex\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\JohnnyLnex\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-15.2.0-x86_64-pc-windows-msvc;C:\\Users\\JohnnyLnex\\.dotnet\\tools;."
+                  }
+                ],
+                "CLASS-LOADING": [
+                  {
+                    "name": "LOADED-CLASS-COUNT",
+                    "value": 6955
+                  },
+                  {
+                    "name": "TOTAL-LOADED-CLASS-COUNT",
+                    "value": 6971
+                  },
+                  {
+                    "name": "UNLOADED-CLASS-COUNT",
+                    "value": 16
+                  },
+                  {
+                    "name": "IS-VERBOSE",
+                    "value": false
+                  }
+                ],
+                "COMPILATION": [
+                  {
+                    "name": "NAME",
+                    "value": "HotSpot 64-Bit Tiered Compilers"
+                  },
+                  {
+                    "desc": "time (ms)",
+                    "name": "TOTAL-COMPILE-TIME",
+                    "value": 4479
+                  }
+                ],
+                "GARBAGE-COLLECTORS": [
+                  {
+                    "desc": "count/time (ms)",
+                    "name": "G1 Young Generation",
+                    "value": {
+                      "name": "G1 Young Generation",
+                      "collectionCount": 5,
+                      "collectionTime": 28
+                    }
+                  },
+                  {
+                    "desc": "count/time (ms)",
+                    "name": "G1 Concurrent GC",
+                    "value": {
+                      "name": "G1 Concurrent GC",
+                      "collectionCount": 2,
+                      "collectionTime": 2
+                    }
+                  },
+                  {
+                    "desc": "count/time (ms)",
+                    "name": "G1 Old Generation",
+                    "value": {
+                      "name": "G1 Old Generation",
+                      "collectionCount": 0,
+                      "collectionTime": 0
+                    }
+                  }
+                ],
+                "MEMORY-MANAGERS": [
+                  {
+                    "name": "CodeCacheManager",
+                    "value": [
+                      "CodeHeap 'non-nmethods'",
+                      "CodeHeap 'profiled nmethods'",
+                      "CodeHeap 'non-profiled nmethods'"
+                    ]
+                  },
+                  {
+                    "name": "Metaspace Manager",
+                    "value": [
+                      "Metaspace",
+                      "Compressed Class Space"
+                    ]
+                  },
+                  {
+                    "name": "G1 Young Generation",
+                    "value": [
+                      "G1 Eden Space",
+                      "G1 Survivor Space",
+                      "G1 Old Gen"
+                    ]
+                  },
+                  {
+                    "name": "G1 Concurrent GC",
+                    "value": [
+                      "G1 Old Gen"
+                    ]
+                  },
+                  {
+                    "name": "G1 Old Generation",
+                    "value": [
+                      "G1 Eden Space",
+                      "G1 Survivor Space",
+                      "G1 Old Gen"
+                    ]
+                  }
+                ],
+                "MEMORY": [
+                  {
+                    "desc": "memory in bytes",
+                    "name": "HEAP-MEMORY-USAGE",
+                    "value": {
+                      "name": "heap",
+                      "init": 257949696,
+                      "used": 25397872,
+                      "committed": 65011712,
+                      "max": 4118806528
+                    }
+                  },
+                  {
+                    "desc": "memory in bytes",
+                    "name": "NO-HEAP-MEMORY-USAGE",
+                    "value": {
+                      "name": "nonheap",
+                      "init": 7667712,
+                      "used": 53430896,
+                      "committed": 54984704,
+                      "max": -1
+                    }
+                  },
+                  {
+                    "name": "PENDING-FINALIZE-COUNT",
+                    "value": 0
+                  }
+                ],
+                "OPERATING-SYSTEM": [
+                  {
+                    "name": "OS",
+                    "value": "Windows 11"
+                  },
+                  {
+                    "name": "ARCH",
+                    "value": "amd64"
+                  },
+                  {
+                    "name": "PROCESSORS-COUNT",
+                    "value": 16
+                  },
+                  {
+                    "name": "LOAD-AVERAGE",
+                    "value": -1
+                  },
+                  {
+                    "name": "VERSION",
+                    "value": "10.0"
+                  }
+                ],
+                "THREAD": [
+                  {
+                    "name": "COUNT",
+                    "value": 81
+                  },
+                  {
+                    "name": "DAEMON-COUNT",
+                    "value": 80
+                  },
+                  {
+                    "name": "PEAK-COUNT",
+                    "value": 81
+                  },
+                  {
+                    "name": "STARTED-COUNT",
+                    "value": 86
+                  },
+                  {
+                    "name": "DEADLOCK-COUNT",
+                    "value": 0
+                  }
+                ],
+                "FILE-DESCRIPTOR": [
+                  {
+                    "name": "MAX-FILE-DESCRIPTOR-COUNT",
+                    "value": -1
+                  },
+                  {
+                    "name": "OPEN-FILE-DESCRIPTOR-COUNT",
+                    "value": -1
+                  }
+                ]
+              },
+              "type": "jvm"
+            },
+            {
+              "jobId": 55,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "fa1a5a04-81b2-48bb-bd66-2d8a25e7d15e",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 115
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help session"
+  },
+  "response": {
+    "body": {
+      "command": "help session",
+      "jobId": 35,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "name": "session",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display current session information",
+            "usage": "  session [-h] "
+          },
+          "jobId": 35,
+          "type": "help"
+        },
+        {
+          "jobId": 35,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "4e0540a5-c77e-4e50-ae89-dd95cab8e421",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 117
+  },
+  "error": null
+}

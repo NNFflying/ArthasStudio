@@ -1,0 +1,44 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help cls"
+  },
+  "response": {
+    "body": {
+      "command": "help cls",
+      "jobId": 32,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "name": "cls",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Clear the screen",
+            "usage": "  cls [-h] "
+          },
+          "jobId": 32,
+          "type": "help"
+        },
+        {
+          "jobId": 32,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "ddc03f43-d7ea-4e44-866e-33cfbeab1e87",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 112
+  },
+  "error": null
+}

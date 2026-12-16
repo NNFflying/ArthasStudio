@@ -1,0 +1,57 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help dashboard"
+  },
+  "response": {
+    "body": {
+      "command": "help dashboard",
+      "jobId": 28,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "\nEXAMPLES:\n  dashboard\n  dashboard -n 10\n  dashboard -i 2000\n\nWIKI:\n  https://arthas.aliyun.com/doc/dashboard",
+            "name": "dashboard",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": true,
+                "description": "The interval (in ms) between two executions, default is 5000 ms.",
+                "longName": "interval",
+                "shortName": "i"
+              },
+              {
+                "acceptValue": true,
+                "description": "The number of times this command will be executed.",
+                "longName": "number-of-execution",
+                "shortName": "n"
+              }
+            ],
+            "summary": "Overview of target jvm's thread, memory, gc, vm, tomcat info.",
+            "usage": "  dashboard [-h] [-i <value>] [-n <value>] "
+          },
+          "jobId": 28,
+          "type": "help"
+        },
+        {
+          "jobId": 28,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "4664b374-4c6a-4021-9c01-dad0349ba654",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 111
+  },
+  "error": null
+}

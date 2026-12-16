@@ -1,0 +1,153 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help line"
+  },
+  "response": {
+    "body": {
+      "command": "help line",
+      "jobId": 19,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [],
+            "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nExamples:\n  line --class demo.MathGame --line 51\n  line --class demo.MathGame --line 51,56 --express '{params, localVarMap}'\n  line --class demo.MathGame --method primeFactors --line 51 --condition 'localVarMap[\"i\"] > 10'\n  line --class demo.MathGame --method primeFactors --desc '(I)Ljava/util/List;' --line 51\n  line --list-lines --class demo.MathGame\n",
+            "name": "line",
+            "options": [
+              {
+                "acceptValue": true,
+                "description": "The full qualified class name you want to watch",
+                "longName": "class"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": true,
+                "description": "Conditional expression in ognl style, for example:\n  TRUE  : 1==1\n  TRUE  : true\n  FALSE : false\n  TRUE  : 'params.length>=0'\n  FALSE : 1==2\n  '#cost>100'\n",
+                "longName": "condition"
+              },
+              {
+                "acceptValue": true,
+                "description": "The JVM method descriptor, optional",
+                "longName": "desc"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude class name pattern, use either '.' or '/' as separator",
+                "longName": "exclude-class-pattern"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default), the max value is 4",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": true,
+                "description": "The content you want to watch, written by ognl. Default value is '{params, localVarMap}'",
+                "longName": "express"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+                "longName": "lazy",
+                "shortName": "L"
+              },
+              {
+                "acceptValue": true,
+                "description": "Threshold of execution times",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "Source line numbers, supports comma separated values and repeated options",
+                "longName": "line"
+              },
+              {
+                "acceptValue": false,
+                "description": "List available line numbers from LineNumberTable without enhancing classes",
+                "longName": "list-lines"
+              },
+              {
+                "acceptValue": true,
+                "description": "The special listenerId",
+                "longName": "listenerId"
+              },
+              {
+                "acceptValue": true,
+                "description": "The maximum of matched class.",
+                "longName": "maxMatch",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": true,
+                "description": "The method name you want to watch, optional",
+                "longName": "method"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+                "longName": "sizeLimit",
+                "shortName": "M"
+              },
+              {
+                "acceptValue": false,
+                "description": "Print current stack trace when line probe hits",
+                "longName": "stack"
+              },
+              {
+                "acceptValue": true,
+                "description": "Stack trace depth when --stack is enabled",
+                "longName": "stack-depth"
+              },
+              {
+                "acceptValue": true,
+                "description": "Timeout value in seconds for the command to exit automatically.",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enables print verbose information, default value false.",
+                "longName": "verbose",
+                "shortName": "v"
+              }
+            ],
+            "summary": "Watch local variables and expression result at specified source line numbers",
+            "usage": "  line [--class <value>] [-c <value>] [--condition <value>] [--desc <value>] [--exclude-class-pattern <value>] [-x <value>] [--express <value>] [-h] [-L] [-n <value>] [--line <value>] [--list-lines] [--listenerId <value>] [-m <value>] [--method <value>] [-E] [-M <value>] [--stack] [--stack-depth <value>] [--timeout <value>] [-v] "
+          },
+          "jobId": 19,
+          "type": "help"
+        },
+        {
+          "jobId": 19,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "61282339-bbf0-4c79-b955-dfb369b47f31",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 119
+  },
+  "error": null
+}

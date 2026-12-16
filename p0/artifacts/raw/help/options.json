@@ -1,0 +1,56 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help options"
+  },
+  "response": {
+    "body": {
+      "command": "help options",
+      "jobId": 31,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "options-name",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "options-value",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\noptions       # list all options\noptions json-format true\noptions dump true\noptions unsafe true\n\nWIKI:\n  https://arthas.aliyun.com/doc/options",
+            "name": "options",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "View and change various Arthas options",
+            "usage": "  options [-h] [options-name] [options-value] "
+          },
+          "jobId": 31,
+          "type": "help"
+        },
+        {
+          "jobId": 31,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "dec9fa44-7460-4c54-851e-4e0d6e9a9e01",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 113
+  },
+  "error": null
+}

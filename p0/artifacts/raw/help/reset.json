@@ -1,0 +1,57 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help reset"
+  },
+  "response": {
+    "body": {
+      "command": "help reset",
+      "jobId": 33,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n  reset\n  reset *List\n  reset -E .*List\n",
+            "name": "reset",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              }
+            ],
+            "summary": "Reset all the enhanced classes",
+            "usage": "  reset [-h] [-E] [class-pattern] "
+          },
+          "jobId": 33,
+          "type": "help"
+        },
+        {
+          "jobId": 33,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "81e40844-024c-4d94-a480-c706800f550f",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 111
+  },
+  "error": null
+}

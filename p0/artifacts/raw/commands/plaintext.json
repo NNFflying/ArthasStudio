@@ -1,0 +1,57 @@
+{
+  "command": "plaintext",
+  "probes": [
+    {
+      "label": "pipe-echo",
+      "request": {
+        "action": "exec",
+        "command": "echo hello-arthas | plaintext",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "echo hello-arthas | plaintext",
+          "jobId": 77,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "content": "hello-arthas",
+              "jobId": 77,
+              "type": "echo"
+            },
+            {
+              "jobId": 77,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "e3519971-2b28-42da-824a-72b09b5072b7",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 111
+      },
+      "error": null
+    },
+    {
+      "label": "direct",
+      "request": {
+        "action": "exec",
+        "command": "plaintext",
+        "execTimeout": 5000
+      },
+      "response": {
+        "body": {
+          "command": "plaintext"
+        },
+        "message": "Exec command failed:java.lang.IllegalArgumentException: plaintext: command not found",
+        "sessionId": "8a1c5fbb-16e1-4198-97b3-e0d7c39a2ae5",
+        "state": "FAILED",
+        "_httpStatus": 200,
+        "_elapsedMs": 5
+      },
+      "error": null
+    }
+  ]
+}

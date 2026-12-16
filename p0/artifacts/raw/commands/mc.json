@@ -1,0 +1,45 @@
+{
+  "command": "mc",
+  "probes": [
+    {
+      "label": "compile",
+      "request": {
+        "action": "exec",
+        "command": "mc -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/CompileProbe.java -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/mc",
+        "execTimeout": 20000
+      },
+      "response": {
+        "body": {
+          "command": "mc -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/CompileProbe.java -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/mc",
+          "jobId": 92,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "files": [
+                "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\artifacts\\tmp\\mc\\CompileProbe.class"
+              ],
+              "jobId": 92,
+              "type": "mc"
+            },
+            {
+              "jobId": 92,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 92,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "62571138-a6c2-43dd-b21a-6eddee675219",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 723
+      },
+      "error": null
+    }
+  ]
+}

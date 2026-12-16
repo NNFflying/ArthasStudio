@@ -1,0 +1,43 @@
+{
+  "command": "reset",
+  "probes": [
+    {
+      "label": "reset-all",
+      "request": {
+        "action": "exec",
+        "command": "reset",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "reset",
+          "jobId": 124,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "affect": {
+                "classCount": 1,
+                "cost": 35,
+                "listenerId": 0,
+                "methodCount": 0
+              },
+              "jobId": 124,
+              "type": "reset"
+            },
+            {
+              "jobId": 124,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "35ea09c2-eb5d-426b-9a39-1b43d6c134aa",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 107
+      },
+      "error": null
+    }
+  ]
+}

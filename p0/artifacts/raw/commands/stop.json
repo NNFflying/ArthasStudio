@@ -1,0 +1,18 @@
+{
+  "command": "stop",
+  "probes": [
+    {
+      "label": "stop-server",
+      "request": {
+        "action": "exec",
+        "command": "stop",
+        "execTimeout": 8000
+      },
+      "response": null,
+      "error": {
+        "name": "TypeError",
+        "message": "fetch failed"
+      }
+    }
+  ]
+}

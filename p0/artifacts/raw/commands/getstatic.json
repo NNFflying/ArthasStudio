@@ -1,0 +1,44 @@
+{
+  "command": "getstatic",
+  "probes": [
+    {
+      "label": "service-version",
+      "request": {
+        "action": "exec",
+        "command": "getstatic com.acme.demo.OrderService SERVICE_VERSION",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "getstatic com.acme.demo.OrderService SERVICE_VERSION",
+          "jobId": 91,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "field": "@String[1.0.0]",
+              "fieldName": "SERVICE_VERSION",
+              "jobId": 91,
+              "type": "getstatic"
+            },
+            {
+              "jobId": 91,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 91,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "29c80ef1-09f0-4fdb-8c9d-4c49c0c95fe3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 119
+      },
+      "error": null
+    }
+  ]
+}

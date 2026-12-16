@@ -1,0 +1,2290 @@
+{
+  "generatedAt": "2026-12-16T03:52:43.207Z",
+  "baseUrl": "http://127.0.0.1:8563",
+  "probeHost": {
+    "platform": "win32",
+    "node": "v24.19.0",
+    "java": "java"
+  },
+  "arthasVersion": "4.3.6",
+  "apiActions": {
+    "allOk": true,
+    "checks": [
+      {
+        "action": "exec",
+        "ok": true,
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "init_session",
+        "ok": true,
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "join_session",
+        "ok": true,
+        "state": "SUCCEEDED",
+        "sameSession": true,
+        "consumerChanged": true
+      },
+      {
+        "action": "async_exec",
+        "ok": true,
+        "state": "SCHEDULED"
+      },
+      {
+        "action": "pull_results",
+        "ok": true,
+        "gotDashboard": true,
+        "viaJoinedConsumer": true
+      },
+      {
+        "action": "interrupt_job",
+        "ok": true,
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "close_session",
+        "ok": true,
+        "state": "SUCCEEDED"
+      }
+    ]
+  },
+  "help": {
+    "listedCount": 47,
+    "listedNames": [
+      "help",
+      "auth",
+      "keymap",
+      "sc",
+      "sm",
+      "classloader",
+      "jad",
+      "getstatic",
+      "monitor",
+      "stack",
+      "thread",
+      "trace",
+      "watch",
+      "line",
+      "tt",
+      "jvm",
+      "memory",
+      "perfcounter",
+      "ognl",
+      "mc",
+      "redefine",
+      "retransform",
+      "dashboard",
+      "dump",
+      "heapdump",
+      "options",
+      "cls",
+      "reset",
+      "version",
+      "session",
+      "sysprop",
+      "sysenv",
+      "vmoption",
+      "logger",
+      "history",
+      "cat",
+      "base64",
+      "echo",
+      "pwd",
+      "mbean",
+      "grep",
+      "tee",
+      "profiler",
+      "vmtool",
+      "stop",
+      "classloader-metaspace",
+      "jfr"
+    ],
+    "missingFromHelp": [
+      "quit",
+      "plaintext",
+      "wc",
+      "jobs",
+      "kill",
+      "fg",
+      "bg"
+    ]
+  },
+  "jsonFormatExperiment": {
+    "enabled": true,
+    "optionSetOutcome": "ok",
+    "command": "watch com.acme.demo.OrderService createOrder '#{ \"params\": params, \"returnObj\": returnObj }' -f -x 2 -n 1",
+    "watchEventCount": 1,
+    "valueType": "string",
+    "valueKeys": null,
+    "sample": "{\"accessPoint\":\"AtExit\",\"className\":\"com.acme.demo.OrderService\",\"cost\":27.2468,\"jobId\":108,\"methodName\":\"createOrder\",\"ts\":\"2026-12-16 11:52:37.795659100\",\"type\":\"watch\",\"value\":\"{\\\"params\\\":[{}],\\\"returnObj\\\":{}}\"}",
+    "error": null
+  },
+  "environment": {
+    "demoPid": 33756,
+    "attachLauncherExit": 0,
+    "serverReachableAfterStop": false,
+    "heapdumpBytes": 52005734,
+    "profilerOutputExists": false,
+    "jfrDumpExists": true,
+    "jfrRecordingId": "2",
+    "teeFileBytes": 0
+  },
+  "hotswap": {
+    "classFile": "E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump/jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054/com/acme/demo/HotfixTarget.class",
+    "classloaderHash": "6bc7c054",
+    "orderClassloaderHash": "6bc7c054"
+  },
+  "commands": [
+    {
+      "name": "dashboard",
+      "probes": [
+        {
+          "label": "snapshot",
+          "transport": "exec",
+          "command": "dashboard -n 1 -i 1000",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 1018,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": "Process ends after 1 time(s).",
+          "enhancer": null,
+          "resultTypes": [
+            "dashboard",
+            "status"
+          ],
+          "contentTypes": [
+            "dashboard"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "jvm",
+      "probes": [
+        {
+          "label": "read",
+          "transport": "exec",
+          "command": "jvm",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 115,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jvm",
+            "status"
+          ],
+          "contentTypes": [
+            "jvm"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "memory",
+      "probes": [
+        {
+          "label": "read",
+          "transport": "exec",
+          "command": "memory",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 112,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "memory",
+            "status"
+          ],
+          "contentTypes": [
+            "memory"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "thread",
+      "probes": [
+        {
+          "label": "top-2",
+          "transport": "exec",
+          "command": "thread -n 2",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 233,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "thread",
+            "status"
+          ],
+          "contentTypes": [
+            "thread"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "heapdump",
+      "probes": [
+        {
+          "label": "live",
+          "transport": "exec",
+          "command": "heapdump --live arthas-output/heapdump-probe.hprof",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 280,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "message",
+            "heapdump",
+            "status"
+          ],
+          "contentTypes": [
+            "heapdump"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "perfcounter",
+      "probes": [
+        {
+          "label": "details",
+          "transport": "exec",
+          "command": "perfcounter -d",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 106,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "please check arthas log. if java version >=9 , try to add jvm options when start your process: --add-opens java.base/jdk.internal.perf=ALL-UNNAMED --add-exports java.base/jdk.internal.perf=ALL-UNNAMED --add-opens java.management/sun.management.counter.perf=ALL-UNNAMED --add-opens java.management/sun.management.counter=ALL-UNNAMED",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "sysprop",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "sysprop",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sysprop",
+            "status"
+          ],
+          "contentTypes": [
+            "sysprop"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "sysenv",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "sysenv",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 114,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sysenv",
+            "status"
+          ],
+          "contentTypes": [
+            "sysenv"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "vmoption",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "vmoption",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 112,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "vmoption",
+            "status"
+          ],
+          "contentTypes": [
+            "vmoption"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "logger",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "logger",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 111,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "logger",
+            "status"
+          ],
+          "contentTypes": [
+            "logger"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "mbean",
+      "probes": [
+        {
+          "label": "custom-mbean",
+          "transport": "exec",
+          "command": "mbean com.acme:type=OrderStats",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 120,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "mbean",
+            "status"
+          ],
+          "contentTypes": [
+            "mbean"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "vmtool",
+      "probes": [
+        {
+          "label": "getInstances",
+          "transport": "exec",
+          "command": "vmtool --action getInstances --className com.acme.demo.OrderService --limit 2",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 117,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "vmtool",
+            "status"
+          ],
+          "contentTypes": [
+            "vmtool"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "getstatic",
+      "probes": [
+        {
+          "label": "service-version",
+          "transport": "exec",
+          "command": "getstatic com.acme.demo.OrderService SERVICE_VERSION",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 119,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "getstatic",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "getstatic"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "ognl",
+      "probes": [
+        {
+          "label": "system-property",
+          "transport": "exec",
+          "command": "ognl '@java.lang.System@getProperty(\"java.version\")'",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 113,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "ognl",
+            "status"
+          ],
+          "contentTypes": [
+            "ognl"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "classloader",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "classloader -l",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 130,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "classloader",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "classloader"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "tree",
+          "transport": "exec",
+          "command": "classloader -t",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "classloader",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "classloader"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "urls",
+          "transport": "exec",
+          "command": "classloader -c 6bc7c054",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "classloader",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "classloader"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "classloader-metaspace",
+      "probes": [
+        {
+          "label": "sample",
+          "transport": "exec",
+          "command": "classloader-metaspace --duration 1s --period 300ms --limit 5",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 1616,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "classloader-metaspace",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "classloader-metaspace"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "sc",
+      "probes": [
+        {
+          "label": "order-details",
+          "transport": "exec",
+          "command": "sc -d -f com.acme.demo.OrderService",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 125,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sc",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "sc"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "hotfix-details",
+          "transport": "exec",
+          "command": "sc -d com.acme.demo.HotfixTarget",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sc",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "sc"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "sm",
+      "probes": [
+        {
+          "label": "order-methods",
+          "transport": "exec",
+          "command": "sm -d com.acme.demo.OrderService",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 133,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sm",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "sm"
+          ],
+          "contentEventCount": 6,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "jad",
+      "probes": [
+        {
+          "label": "order-source",
+          "transport": "exec",
+          "command": "jad --source-only com.acme.demo.OrderService",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 623,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jad",
+            "status"
+          ],
+          "contentTypes": [
+            "jad"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "dump",
+      "probes": [
+        {
+          "label": "hotfix-class",
+          "transport": "exec",
+          "command": "dump -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump com.acme.demo.HotfixTarget",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 116,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "dump",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "dump"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "mc",
+      "probes": [
+        {
+          "label": "compile",
+          "transport": "exec",
+          "command": "mc -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/CompileProbe.java -d E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/mc",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 723,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "mc",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "mc"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "redefine",
+      "probes": [
+        {
+          "label": "apply",
+          "transport": "exec",
+          "command": "redefine -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump/jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054/com/acme/demo/HotfixTarget.class",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "redefine",
+            "status"
+          ],
+          "contentTypes": [
+            "redefine"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "retransform",
+      "probes": [
+        {
+          "label": "apply",
+          "transport": "exec",
+          "command": "retransform -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump/jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054/com/acme/demo/HotfixTarget.class",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 113,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "retransform",
+            "status"
+          ],
+          "contentTypes": [
+            "retransform"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "retransform -l",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "retransform",
+            "status"
+          ],
+          "contentTypes": [
+            "retransform"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "delete-entry",
+          "transport": "exec",
+          "command": "retransform -d 1",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "trigger",
+          "transport": "exec",
+          "command": "retransform --classPattern com.acme.demo.HotfixTarget",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 104,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "retransform",
+            "status"
+          ],
+          "contentTypes": [
+            "retransform"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "delete-all",
+          "transport": "exec",
+          "command": "retransform --deleteAll",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "retransform",
+            "status"
+          ],
+          "contentTypes": [
+            "retransform"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "watch",
+      "probes": [
+        {
+          "label": "live",
+          "transport": "async_session",
+          "command": "watch com.acme.demo.OrderService createOrder '{params, returnObj, throwExp}' -f -x 2 -n 3",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 535,
+          "jobId": 95,
+          "jobStatus": "READY",
+          "pullsCount": 4,
+          "interrupted": false,
+          "timedOut": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 100,
+              "listenerId": 1,
+              "methodCount": 2
+            },
+            "jobId": 95,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "watch",
+            "status"
+          ],
+          "contentTypes": [
+            "watch"
+          ],
+          "contentEventCount": 3,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "probes": [
+        {
+          "label": "two-invocations",
+          "transport": "async_session",
+          "command": "trace -n 2 com.acme.demo.OrderService createOrder",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 268,
+          "jobId": 96,
+          "jobStatus": "READY",
+          "pullsCount": 1,
+          "interrupted": false,
+          "timedOut": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 101,
+              "listenerId": 2,
+              "methodCount": 2
+            },
+            "jobId": 96,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "trace",
+            "status"
+          ],
+          "contentTypes": [
+            "trace"
+          ],
+          "contentEventCount": 2,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "probes": [
+        {
+          "label": "two-callers",
+          "transport": "async_session",
+          "command": "stack -n 2 com.acme.demo.OrderService createOrder",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 198,
+          "jobId": 97,
+          "jobStatus": "READY",
+          "pullsCount": 1,
+          "interrupted": false,
+          "timedOut": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 50,
+              "listenerId": 3,
+              "methodCount": 2
+            },
+            "jobId": 97,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "stack",
+            "status"
+          ],
+          "contentTypes": [
+            "stack"
+          ],
+          "contentEventCount": 2,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "monitor",
+      "probes": [
+        {
+          "label": "two-cycles",
+          "transport": "async_session",
+          "command": "monitor -c 1 com.acme.demo.OrderService createOrder",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 2115,
+          "jobId": 98,
+          "jobStatus": "READY",
+          "pullsCount": 3,
+          "interrupted": true,
+          "timedOut": false,
+          "statusCode": null,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 54,
+              "listenerId": 4,
+              "methodCount": 2
+            },
+            "jobId": 98,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "monitor"
+          ],
+          "contentTypes": [
+            "monitor"
+          ],
+          "contentEventCount": 2,
+          "outcome": "stopped-after-capture",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "tt",
+      "probes": [
+        {
+          "label": "record-3",
+          "transport": "async_session",
+          "command": "tt -t -n 3 com.acme.demo.OrderService createOrder",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 423,
+          "jobId": 99,
+          "jobStatus": "READY",
+          "pullsCount": 2,
+          "interrupted": false,
+          "timedOut": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 45,
+              "listenerId": 5,
+              "methodCount": 2
+            },
+            "jobId": 99,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "tt",
+            "status"
+          ],
+          "contentTypes": [
+            "tt"
+          ],
+          "contentEventCount": 3,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "tt -l",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 109,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "tt",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "tt"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "inspect",
+          "transport": "exec",
+          "command": "tt -i 1002",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "tt",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "tt"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "watch-expression",
+          "transport": "exec",
+          "command": "tt -w 'params.length' -x 1 -i 1002",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "tt",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [
+            "tt"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "delete-one",
+          "transport": "exec",
+          "command": "tt -d -i 1002",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 104,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "message",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "delete-all",
+          "transport": "exec",
+          "command": "tt --delete-all",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "message",
+            "row_affect",
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "line",
+      "probes": [
+        {
+          "label": "list-lines",
+          "transport": "exec",
+          "command": "line --list-lines --class com.acme.demo.OrderService --method createOrder",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "line-list",
+            "status"
+          ],
+          "contentTypes": [
+            "line-list"
+          ],
+          "contentEventCount": 2,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "probe-line",
+          "transport": "async_session",
+          "command": "line --class com.acme.demo.OrderService --method createOrder --line 34 --express '{params, localVarMap}' -n 2 -x 2",
+          "state": "SCHEDULED",
+          "httpStatus": 200,
+          "elapsedMs": 237,
+          "jobId": 106,
+          "jobStatus": "READY",
+          "pullsCount": 1,
+          "interrupted": false,
+          "timedOut": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": {
+            "effect": {
+              "classCount": 1,
+              "cost": 78,
+              "listenerId": 6,
+              "methodCount": 1
+            },
+            "jobId": 106,
+            "success": true,
+            "type": "enhancer"
+          },
+          "resultTypes": [
+            "message",
+            "welcome",
+            "input_status",
+            "command",
+            "enhancer",
+            "line",
+            "status"
+          ],
+          "contentTypes": [
+            "line"
+          ],
+          "contentEventCount": 2,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "profiler",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "profiler list",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 106,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        },
+        {
+          "label": "start",
+          "transport": "exec",
+          "command": "profiler start -e cpu",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        },
+        {
+          "label": "status",
+          "transport": "exec",
+          "command": "profiler status",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        },
+        {
+          "label": "stop",
+          "transport": "exec",
+          "command": "profiler stop --format collapsed --file E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/profiler-probe.collapsed",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "AsyncProfiler error: Current OS do not support AsyncProfiler, Only support Linux/Mac.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "jfr",
+      "probes": [
+        {
+          "label": "start",
+          "transport": "exec",
+          "command": "jfr start -n probe-rec --duration 3s -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-rec.jfr",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 208,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jfr",
+            "status"
+          ],
+          "contentTypes": [
+            "jfr"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "status",
+          "transport": "exec",
+          "command": "jfr status",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jfr",
+            "status"
+          ],
+          "contentTypes": [
+            "jfr"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "dump",
+          "transport": "exec",
+          "command": "jfr dump -r 2 -f E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-dump.jfr",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 712,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jfr",
+            "status"
+          ],
+          "contentTypes": [
+            "jfr"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "stop",
+          "transport": "exec",
+          "command": "jfr stop -r 2",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 106,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "jfr",
+            "status"
+          ],
+          "contentTypes": [
+            "jfr"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "probes": [
+        {
+          "label": "no-arg",
+          "transport": "exec",
+          "command": "auth",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 118,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": "Authentication result: false, Need authentication: false",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "wrong-password",
+          "transport": "exec",
+          "command": "auth not-a-real-password",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 1,
+          "statusMessage": "Authentication result: false, username: arthas",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "options",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 112,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "options",
+            "status"
+          ],
+          "contentTypes": [
+            "options"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "set-json-format-true",
+          "transport": "exec",
+          "command": "options json-format true",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "options",
+            "status"
+          ],
+          "contentTypes": [
+            "options"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "set-json-format-false",
+          "transport": "exec",
+          "command": "options json-format false",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 106,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "options",
+            "status"
+          ],
+          "contentTypes": [
+            "options"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "session",
+      "probes": [
+        {
+          "label": "read",
+          "transport": "exec",
+          "command": "session",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 115,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "session",
+            "status"
+          ],
+          "contentTypes": [
+            "session"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "probes": [
+        {
+          "label": "read",
+          "transport": "exec",
+          "command": "version",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 109,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "version",
+            "status"
+          ],
+          "contentTypes": [
+            "version"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "after-redefine",
+          "transport": "exec",
+          "command": "version",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "version",
+            "status"
+          ],
+          "contentTypes": [
+            "version"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "reset",
+      "probes": [
+        {
+          "label": "reset-all",
+          "transport": "exec",
+          "command": "reset",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 107,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "reset",
+            "status"
+          ],
+          "contentTypes": [
+            "reset"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "stop",
+      "probes": [
+        {
+          "label": "stop-server",
+          "transport": "exec",
+          "command": "stop",
+          "state": null,
+          "httpStatus": null,
+          "elapsedMs": 19,
+          "jobStatus": null,
+          "timeExpired": null,
+          "statusCode": null,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "transport-error",
+          "error": {
+            "name": "TypeError",
+            "message": "fetch failed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "quit",
+      "probes": [
+        {
+          "label": "quit-temp-session",
+          "transport": "exec",
+          "command": "quit",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 4,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: quit: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "grep",
+      "probes": [
+        {
+          "label": "pipe-sysprop",
+          "transport": "exec",
+          "command": "sysprop java.version | grep java",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 108,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sysprop",
+            "status"
+          ],
+          "contentTypes": [
+            "sysprop"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "plaintext",
+      "probes": [
+        {
+          "label": "pipe-echo",
+          "transport": "exec",
+          "command": "echo hello-arthas | plaintext",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 111,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "echo",
+            "status"
+          ],
+          "contentTypes": [
+            "echo"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "direct",
+          "transport": "exec",
+          "command": "plaintext",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 5,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: plaintext: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "wc",
+      "probes": [
+        {
+          "label": "pipe-count",
+          "transport": "exec",
+          "command": "sysprop | wc -l",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 111,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "sysprop",
+            "status"
+          ],
+          "contentTypes": [
+            "sysprop"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "direct",
+          "transport": "exec",
+          "command": "wc -l",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 5,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: wc: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "jobs",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "jobs",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 4,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: jobs: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "kill",
+      "probes": [
+        {
+          "label": "no-such-job",
+          "transport": "exec",
+          "command": "kill 99999",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 5,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: kill: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "fg",
+      "probes": [
+        {
+          "label": "no-such-job",
+          "transport": "exec",
+          "command": "fg 99999",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 3,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: fg: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "bg",
+      "probes": [
+        {
+          "label": "no-such-job",
+          "transport": "exec",
+          "command": "bg 99999",
+          "state": "FAILED",
+          "httpStatus": 200,
+          "elapsedMs": 5,
+          "statusCode": null,
+          "statusMessage": "Exec command failed:java.lang.IllegalArgumentException: bg: command not found",
+          "enhancer": null,
+          "resultTypes": [],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "base64",
+      "probes": [
+        {
+          "label": "encode-file",
+          "transport": "exec",
+          "command": "base64 -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt -o E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 111,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "base64",
+            "status"
+          ],
+          "contentTypes": [
+            "base64"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        },
+        {
+          "label": "decode-file",
+          "transport": "exec",
+          "command": "base64 -d -i E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.b64",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 105,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "base64",
+            "status"
+          ],
+          "contentTypes": [
+            "base64"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "cat",
+      "probes": [
+        {
+          "label": "probe-file",
+          "transport": "exec",
+          "command": "cat E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/probe-file.txt",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 112,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "cat",
+            "status"
+          ],
+          "contentTypes": [
+            "cat"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "cls",
+      "probes": [
+        {
+          "label": "clear",
+          "transport": "exec",
+          "command": "cls",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 117,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": -1,
+          "statusMessage": "Command 'cls' is only support tty session.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "echo",
+      "probes": [
+        {
+          "label": "hello",
+          "transport": "exec",
+          "command": "echo hello-arthas",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 118,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "echo",
+            "status"
+          ],
+          "contentTypes": [
+            "echo"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "probes": [
+        {
+          "label": "index",
+          "transport": "exec",
+          "command": "help",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 120,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "help",
+            "status"
+          ],
+          "contentTypes": [
+            "help"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "history",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "history",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 121,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "history",
+            "status"
+          ],
+          "contentTypes": [
+            "history"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "keymap",
+      "probes": [
+        {
+          "label": "list",
+          "transport": "exec",
+          "command": "keymap",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 113,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": -1,
+          "statusMessage": "Command 'keymap' is only support tty session.",
+          "enhancer": null,
+          "resultTypes": [
+            "status"
+          ],
+          "contentTypes": [],
+          "contentEventCount": 0,
+          "outcome": "command-error",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "pwd",
+      "probes": [
+        {
+          "label": "pwd",
+          "transport": "exec",
+          "command": "pwd",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 110,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "pwd",
+            "status"
+          ],
+          "contentTypes": [
+            "pwd"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "tee",
+      "probes": [
+        {
+          "label": "pipe-tee",
+          "transport": "exec",
+          "command": "echo hello-tee | tee E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/tee-output.txt",
+          "state": "SUCCEEDED",
+          "httpStatus": 200,
+          "elapsedMs": 120,
+          "jobStatus": "TERMINATED",
+          "timeExpired": false,
+          "statusCode": 0,
+          "statusMessage": null,
+          "enhancer": null,
+          "resultTypes": [
+            "echo",
+            "status"
+          ],
+          "contentTypes": [
+            "echo"
+          ],
+          "contentEventCount": 1,
+          "outcome": "ok",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "runError": null
+}

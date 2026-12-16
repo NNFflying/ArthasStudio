@@ -1,0 +1,41 @@
+{
+  "command": "redefine",
+  "probes": [
+    {
+      "label": "apply",
+      "request": {
+        "action": "exec",
+        "command": "redefine -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump/jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054/com/acme/demo/HotfixTarget.class",
+        "execTimeout": 20000
+      },
+      "response": {
+        "body": {
+          "command": "redefine -c 6bc7c054 E:/User/.minimax/.minimax/sessions/mvs_dfb51c8a73de4ecba90f1c76cec7acf2/workspace/p0/artifacts/tmp/dump/jdk.internal.loader.ClassLoaders$AppClassLoader-6bc7c054/com/acme/demo/HotfixTarget.class",
+          "jobId": 125,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 125,
+              "redefinedClasses": [
+                "com.acme.demo.HotfixTarget"
+              ],
+              "redefinitionCount": 1,
+              "type": "redefine"
+            },
+            {
+              "jobId": 125,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "eb72994d-1bc2-40c6-8368-16825c51ead3",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 107
+      },
+      "error": null
+    }
+  ]
+}

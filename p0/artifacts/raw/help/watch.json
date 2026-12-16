@@ -1,0 +1,153 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help watch"
+  },
+  "response": {
+    "body": {
+      "command": "help watch",
+      "jobId": 18,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "class-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "method-pattern",
+                "multiValued": false,
+                "required": true
+              },
+              {
+                "argName": "express",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "condition-express",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nExamples:\n  watch org.apache.commons.lang.StringUtils isBlank\n  watch org.apache.commons.lang.StringUtils isBlank '{params, target, returnObj, throwExp}' -x 2\n  watch *StringUtils isBlank params[0] params[0].length==1\n  watch *StringUtils isBlank params '#cost>100'\n  watch -f *StringUtils isBlank params\n  watch *StringUtils isBlank params[0]\n  watch -E -b org\\.apache\\.commons\\.lang\\.StringUtils isBlank params[0]\n  watch javax.servlet.Filter * --exclude-class-pattern com.demo.TestFilter\n  watch OuterClass$InnerClass\n\nWIKI:\n  https://arthas.aliyun.com/doc/watch",
+            "name": "watch",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "Watch before invocation",
+                "longName": "before",
+                "shortName": "b"
+              },
+              {
+                "acceptValue": true,
+                "description": "The hash code of the special class's classLoader",
+                "longName": "classloader",
+                "shortName": "c"
+              },
+              {
+                "acceptValue": false,
+                "description": "Watch after throw exception",
+                "longName": "exception",
+                "shortName": "e"
+              },
+              {
+                "acceptValue": true,
+                "description": "exclude class name pattern, use either '.' or '/' as separator",
+                "longName": "exclude-class-pattern"
+              },
+              {
+                "acceptValue": true,
+                "description": "Expand level of object (1 by default), the max value is 4",
+                "longName": "expand",
+                "shortName": "x"
+              },
+              {
+                "acceptValue": false,
+                "description": "Watch after invocation, enable by default",
+                "longName": "finish",
+                "shortName": "f"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+                "longName": "lazy",
+                "shortName": "L"
+              },
+              {
+                "acceptValue": true,
+                "description": "Threshold of execution times",
+                "longName": "limits",
+                "shortName": "n"
+              },
+              {
+                "acceptValue": true,
+                "description": "The special listenerId",
+                "longName": "listenerId"
+              },
+              {
+                "acceptValue": true,
+                "description": "The maximum of matched class.",
+                "longName": "maxMatch",
+                "shortName": "m"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enable regular expression to match (wildcard matching by default)",
+                "longName": "regex",
+                "shortName": "E"
+              },
+              {
+                "acceptValue": true,
+                "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+                "longName": "sizeLimit",
+                "shortName": "M"
+              },
+              {
+                "acceptValue": false,
+                "description": "Watch after successful invocation",
+                "longName": "success",
+                "shortName": "s"
+              },
+              {
+                "acceptValue": true,
+                "description": "Timeout value in seconds for the command to exit automatically.",
+                "longName": "timeout"
+              },
+              {
+                "acceptValue": false,
+                "description": "Enables print verbose information, default value false.",
+                "longName": "verbose",
+                "shortName": "v"
+              }
+            ],
+            "summary": "Display the input/output parameter, return object, and thrown exception of specified method invocation",
+            "usage": "  watch [-b] [-c <value>] [-e] [--exclude-class-pattern <value>] [-x <value>] [-f] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-E] [-M <value>] [-s] [--timeout <value>] [-v] class-pattern method-pattern [express] [condition-express] "
+          },
+          "jobId": 18,
+          "type": "help"
+        },
+        {
+          "jobId": 18,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "f84734c3-8f0c-4373-87f7-db5b90545f0d",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 110
+  },
+  "error": null
+}

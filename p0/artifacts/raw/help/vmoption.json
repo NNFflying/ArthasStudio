@@ -1,0 +1,56 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help vmoption"
+  },
+  "response": {
+    "body": {
+      "command": "help vmoption",
+      "jobId": 38,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "name",
+                "multiValued": false,
+                "required": false
+              },
+              {
+                "argName": "value",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nExamples:\n  vmoption\n  vmoption PrintGC\n  vmoption PrintGC true\n  vmoption PrintGCDetails true\n\nWIKI:\n  https://arthas.aliyun.com/doc/vmoption",
+            "name": "vmoption",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "Display, and update the vm diagnostic options.",
+            "usage": "  vmoption [-h] [name] [value] "
+          },
+          "jobId": 38,
+          "type": "help"
+        },
+        {
+          "jobId": 38,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "5dc4e821-cce2-4fa1-bdb7-a35c04a08c91",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 119
+  },
+  "error": null
+}

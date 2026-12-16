@@ -1,0 +1,468 @@
+{
+  "command": "tt",
+  "probes": [
+    {
+      "label": "record-3",
+      "request": {
+        "action": "async_session",
+        "command": "tt -t -n 3 com.acme.demo.OrderService createOrder"
+      },
+      "response": {
+        "init": {
+          "state": "SUCCEEDED",
+          "sessionIdTail": "9a082e",
+          "consumerIdTail": "16_1"
+        },
+        "asyncExec": {
+          "body": {
+            "command": "tt -t -n 3 com.acme.demo.OrderService createOrder",
+            "jobId": 99,
+            "jobStatus": "READY"
+          },
+          "sessionId": "d687a42c-c44f-49c0-b959-9e3df29a082e",
+          "state": "SCHEDULED",
+          "_httpStatus": 200,
+          "_elapsedMs": 5
+        },
+        "pulls": [
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "jobId": 0,
+                "message": "Welcome to arthas!",
+                "type": "message"
+              },
+              {
+                "jobId": 0,
+                "mainClass": "E:\\User\\.minimax\\.minimax\\sessions\\mvs_dfb51c8a73de4ecba90f1c76cec7acf2\\workspace\\p0\\demo-app\\target\\demo-app.jar",
+                "pid": "33756",
+                "time": "2026-12-16 11:52:36.192",
+                "type": "welcome",
+                "version": "4.3.6",
+                "wiki": "https://arthas.aliyun.com/doc"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "command": "tt -t -n 3 com.acme.demo.OrderService createOrder",
+                "jobId": 99,
+                "state": "SCHEDULED",
+                "type": "command"
+              },
+              {
+                "inputStatus": "ALLOW_INTERRUPT",
+                "jobId": 0,
+                "type": "input_status"
+              },
+              {
+                "effect": {
+                  "classCount": 1,
+                  "cost": 45,
+                  "listenerId": 5,
+                  "methodCount": 2
+                },
+                "jobId": 99,
+                "success": true,
+                "type": "enhancer"
+              },
+              {
+                "first": true,
+                "jobId": 99,
+                "timeFragmentList": [
+                  {
+                    "className": "com.acme.demo.OrderService",
+                    "cost": 27.897,
+                    "index": 1000,
+                    "methodName": "createOrder",
+                    "object": "0xfd3e5df",
+                    "params": [
+                      {
+                        "expand": 1,
+                        "object": {
+                          "orderNo": "SO-1193",
+                          "quantity": 2,
+                          "skuId": "SKU-1013"
+                        }
+                      }
+                    ],
+                    "return": true,
+                    "returnObj": "@OrderResult[\n    orderNo=@String[SO-1193],\n    amount=@Double[59.8],\n    status=@String[CREATED],\n]",
+                    "throw": false,
+                    "throwExp": "null",
+                    "timestamp": "2026-12-16 11:52:36.300202300"
+                  }
+                ],
+                "type": "tt"
+              },
+              {
+                "first": false,
+                "jobId": 99,
+                "timeFragmentList": [
+                  {
+                    "className": "com.acme.demo.OrderService",
+                    "cost": 27.3229,
+                    "index": 1001,
+                    "methodName": "createOrder",
+                    "object": "0xfd3e5df",
+                    "params": [
+                      {
+                        "expand": 1,
+                        "object": {
+                          "orderNo": "SO-1194",
+                          "quantity": 3,
+                          "skuId": "SKU-1014"
+                        }
+                      }
+                    ],
+                    "return": true,
+                    "returnObj": "@OrderResult[\n    orderNo=@String[SO-1194],\n    amount=@Double[89.7],\n    status=@String[CREATED],\n]",
+                    "throw": false,
+                    "throwExp": "null",
+                    "timestamp": "2026-12-16 11:52:36.306742600"
+                  }
+                ],
+                "type": "tt"
+              }
+            ]
+          },
+          {
+            "state": "SUCCEEDED",
+            "results": [
+              {
+                "first": false,
+                "jobId": 99,
+                "timeFragmentList": [
+                  {
+                    "className": "com.acme.demo.OrderService",
+                    "cost": 26.8003,
+                    "index": 1002,
+                    "methodName": "createOrder",
+                    "object": "0xfd3e5df",
+                    "params": [
+                      {
+                        "expand": 1,
+                        "object": {
+                          "orderNo": "SO-1195",
+                          "quantity": 4,
+                          "skuId": "SKU-1015"
+                        }
+                      }
+                    ],
+                    "return": true,
+                    "returnObj": "@OrderResult[\n    orderNo=@String[SO-1195],\n    amount=@Double[119.6],\n    status=@String[CREATED],\n]",
+                    "throw": false,
+                    "throwExp": "null",
+                    "timestamp": "2026-12-16 11:52:36.509170200"
+                  }
+                ],
+                "type": "tt"
+              },
+              {
+                "jobId": 99,
+                "statusCode": 0,
+                "type": "status"
+              },
+              {
+                "inputStatus": "ALLOW_INPUT",
+                "jobId": 0,
+                "type": "input_status"
+              }
+            ]
+          }
+        ],
+        "interrupt": null,
+        "close": {
+          "state": "SUCCEEDED",
+          "_httpStatus": 200,
+          "_elapsedMs": 5
+        }
+      },
+      "error": null
+    },
+    {
+      "label": "list",
+      "request": {
+        "action": "exec",
+        "command": "tt -l",
+        "execTimeout": 12000
+      },
+      "response": {
+        "body": {
+          "command": "tt -l",
+          "jobId": 100,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "first": true,
+              "jobId": 100,
+              "timeFragmentList": [
+                {
+                  "className": "com.acme.demo.OrderService",
+                  "cost": 27.897,
+                  "index": 1000,
+                  "methodName": "createOrder",
+                  "object": "0xfd3e5df",
+                  "params": [
+                    {
+                      "expand": 1,
+                      "object": {
+                        "orderNo": "SO-1193",
+                        "quantity": 2,
+                        "skuId": "SKU-1013"
+                      }
+                    }
+                  ],
+                  "return": true,
+                  "returnObj": "@OrderResult[\n    orderNo=@String[SO-1193],\n    amount=@Double[59.8],\n    status=@String[CREATED],\n]",
+                  "throw": false,
+                  "throwExp": "null",
+                  "timestamp": "2026-12-16 11:52:36.300202300"
+                },
+                {
+                  "className": "com.acme.demo.OrderService",
+                  "cost": 27.3229,
+                  "index": 1001,
+                  "methodName": "createOrder",
+                  "object": "0xfd3e5df",
+                  "params": [
+                    {
+                      "expand": 1,
+                      "object": {
+                        "orderNo": "SO-1194",
+                        "quantity": 3,
+                        "skuId": "SKU-1014"
+                      }
+                    }
+                  ],
+                  "return": true,
+                  "returnObj": "@OrderResult[\n    orderNo=@String[SO-1194],\n    amount=@Double[89.7],\n    status=@String[CREATED],\n]",
+                  "throw": false,
+                  "throwExp": "null",
+                  "timestamp": "2026-12-16 11:52:36.306742600"
+                },
+                {
+                  "className": "com.acme.demo.OrderService",
+                  "cost": 26.8003,
+                  "index": 1002,
+                  "methodName": "createOrder",
+                  "object": "0xfd3e5df",
+                  "params": [
+                    {
+                      "expand": 1,
+                      "object": {
+                        "orderNo": "SO-1195",
+                        "quantity": 4,
+                        "skuId": "SKU-1015"
+                      }
+                    }
+                  ],
+                  "return": true,
+                  "returnObj": "@OrderResult[\n    orderNo=@String[SO-1195],\n    amount=@Double[119.6],\n    status=@String[CREATED],\n]",
+                  "throw": false,
+                  "throwExp": "null",
+                  "timestamp": "2026-12-16 11:52:36.509170200"
+                }
+              ],
+              "type": "tt"
+            },
+            {
+              "jobId": 100,
+              "rowCount": 3,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 100,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "aa434d1e-776e-4cda-aa3f-552750382944",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 109
+      },
+      "error": null
+    },
+    {
+      "label": "inspect",
+      "request": {
+        "action": "exec",
+        "command": "tt -i 1002",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "tt -i 1002",
+          "jobId": 101,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "expand": 1,
+              "jobId": 101,
+              "timeFragment": {
+                "className": "com.acme.demo.OrderService",
+                "cost": 26.8003,
+                "index": 1002,
+                "methodName": "createOrder",
+                "object": "0xfd3e5df",
+                "params": [
+                  {
+                    "expand": 1,
+                    "object": {
+                      "orderNo": "SO-1195",
+                      "quantity": 4,
+                      "skuId": "SKU-1015"
+                    }
+                  }
+                ],
+                "return": true,
+                "returnObj": "@OrderResult[\n    orderNo=@String[SO-1195],\n    amount=@Double[119.6],\n    status=@String[CREATED],\n]",
+                "throw": false,
+                "throwExp": "null",
+                "timestamp": "2026-12-16 11:52:36.509170200"
+              },
+              "type": "tt"
+            },
+            {
+              "jobId": 101,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 101,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "56b059b6-c2e9-4f6d-ae85-e812cedce5f7",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 107
+      },
+      "error": null
+    },
+    {
+      "label": "watch-expression",
+      "request": {
+        "action": "exec",
+        "command": "tt -w 'params.length' -x 1 -i 1002",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "tt -w 'params.length' -x 1 -i 1002",
+          "jobId": 102,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "expand": 1,
+              "jobId": 102,
+              "type": "tt",
+              "watchValue": "@Integer[1]"
+            },
+            {
+              "jobId": 102,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 102,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "cb71e5dd-b5b6-4646-b5de-6dcc248e3297",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 108
+      },
+      "error": null
+    },
+    {
+      "label": "delete-one",
+      "request": {
+        "action": "exec",
+        "command": "tt -d -i 1002",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "tt -d -i 1002",
+          "jobId": 103,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 103,
+              "message": "Time fragment[1002] successfully deleted.",
+              "type": "message"
+            },
+            {
+              "jobId": 103,
+              "rowCount": 1,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 103,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "b431ac08-8e4f-4fa8-b1b7-34aadfdd1e63",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 104
+      },
+      "error": null
+    },
+    {
+      "label": "delete-all",
+      "request": {
+        "action": "exec",
+        "command": "tt --delete-all",
+        "execTimeout": 10000
+      },
+      "response": {
+        "body": {
+          "command": "tt --delete-all",
+          "jobId": 104,
+          "jobStatus": "TERMINATED",
+          "results": [
+            {
+              "jobId": 104,
+              "message": "Time fragments are cleaned.",
+              "type": "message"
+            },
+            {
+              "jobId": 104,
+              "rowCount": 2,
+              "type": "row_affect"
+            },
+            {
+              "jobId": 104,
+              "statusCode": 0,
+              "type": "status"
+            }
+          ],
+          "timeExpired": false
+        },
+        "sessionId": "d3263a59-e852-425d-8ff0-510f45d22a96",
+        "state": "SUCCEEDED",
+        "_httpStatus": 200,
+        "_elapsedMs": 105
+      },
+      "error": null
+    }
+  ]
+}

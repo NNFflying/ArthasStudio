@@ -1,0 +1,57 @@
+{
+  "request": {
+    "action": "exec",
+    "command": "help tee"
+  },
+  "response": {
+    "body": {
+      "command": "help tee",
+      "jobId": 47,
+      "jobStatus": "TERMINATED",
+      "results": [
+        {
+          "detailCommand": {
+            "arguments": [
+              {
+                "argName": "file",
+                "multiValued": false,
+                "required": false
+              }
+            ],
+            "description": "\nEXAMPLES:\n sysprop | tee /path/to/logfile | grep java \n sysprop | tee -a /path/to/logfile | grep java \n\nWIKI:\n  https://arthas.aliyun.com/doc/tee",
+            "name": "tee",
+            "options": [
+              {
+                "acceptValue": false,
+                "description": "Append to file",
+                "longName": "append",
+                "shortName": "a"
+              },
+              {
+                "acceptValue": false,
+                "description": "this help",
+                "longName": "help",
+                "shortName": "h"
+              }
+            ],
+            "summary": "tee command for pipes.",
+            "usage": "  tee [-a] [-h] [file] "
+          },
+          "jobId": 47,
+          "type": "help"
+        },
+        {
+          "jobId": 47,
+          "statusCode": 0,
+          "type": "status"
+        }
+      ],
+      "timeExpired": false
+    },
+    "sessionId": "6a6d55b4-3342-4f95-833e-22a818d8622b",
+    "state": "SUCCEEDED",
+    "_httpStatus": 200,
+    "_elapsedMs": 107
+  },
+  "error": null
+}

@@ -1,0 +1,2637 @@
+[
+  {
+    "name": "help",
+    "summary": "Display Arthas Help",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "cmd",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  help [-h] [cmd] ",
+    "description": "Examples:\n help\n help sc\n help sm\n help watch",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "auth",
+    "summary": "Authenticates the current session",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "password",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "username, default value 'arthas'",
+        "longName": "username",
+        "shortName": "n"
+      }
+    ],
+    "usage": "  auth [-h] [-n <value>] [password] ",
+    "description": "\nEXAMPLES:\n  auth\n  auth <password>\n  auth --username <username> <password>\n\nWIKI:\n  https://arthas.aliyun.com/doc/auth",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "keymap",
+    "summary": "Display all the available keymap for the specified connection.",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  keymap [-h] ",
+    "description": "\nWIKI:\n  https://arthas.aliyun.com/doc/keymap",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "sc",
+    "summary": "Search all the classes loaded by JVM",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "The return value of the special class's ClassLoader#toString().",
+        "longName": "classLoaderStr",
+        "shortName": "cs"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display the details of class",
+        "longName": "details",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (0 by default)",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display all the member variables",
+        "longName": "field",
+        "shortName": "f"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum number of matching classes with details (100 by default)",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  sc [-c <value>] [--classLoaderClass <value>] [-cs <value>] [-d] [-x <value>] [-f] [-h] [-n <value>] [-E] class-pattern ",
+    "description": "\nEXAMPLES:\n  sc -d org.apache.commons.lang.StringUtils\n  sc -d org/apache/commons/lang/StringUtils\n  sc -d *StringUtils\n  sc -d -f org.apache.commons.lang.StringUtils\n  sc -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/sc",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "sm",
+    "summary": "Search the method of classes loaded by JVM",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display the details of method",
+        "longName": "details",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum number of matching classes (100 by default)",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  sm [-c <value>] [--classLoaderClass <value>] [-d] [-h] [-n <value>] [-E] class-pattern [method-pattern] ",
+    "description": "\nEXAMPLES:\n  sm java.lang.String\n  sm -d org.apache.commons.lang.StringUtils\n  sm -d org/apache/commons/lang/StringUtils\n  sm *StringUtils *\n  sm -Ed org\\\\.apache\\\\.commons\\\\.lang\\.StringUtils .*\n\nWIKI:\n  https://arthas.aliyun.com/doc/sm",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "classloader",
+    "summary": "Show classloader info",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "Display all classes loaded by ClassLoader",
+        "longName": "all",
+        "shortName": "a"
+      },
+      {
+        "acceptValue": true,
+        "description": "Filter classes by keyword/package (or regex with -E), only works with --url-classes",
+        "longName": "class"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special ClassLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display class list for each jar(URL), only works with --url-classes",
+        "longName": "details",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Include sun.reflect.DelegatingClassLoader",
+        "longName": "include-reflection-classloader",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": true,
+        "description": "Filter jar(URL) by keyword (or regex with -E), only works with --url-classes",
+        "longName": "jar"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum number of classes to display per jar(URL) in details mode (100 by default), only works with --url-classes -d",
+        "longName": "limit",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display statistics info by classloader instance",
+        "longName": "list-classloader",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": true,
+        "description": "Use ClassLoader to load class, won't work without -c specified",
+        "longName": "load"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match for --jar/--class, only works with --url-classes",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "Use ClassLoader to find resources, won't work without -c specified",
+        "longName": "resource",
+        "shortName": "r"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display ClassLoader tree",
+        "longName": "tree",
+        "shortName": "t"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display relationship between jar(URL) and loaded classes in the specified ClassLoader",
+        "longName": "url-classes"
+      },
+      {
+        "acceptValue": false,
+        "description": "Display classloader url statistics",
+        "longName": "url-stat",
+        "shortName": "u"
+      }
+    ],
+    "usage": "  classloader [-a] [--class <value>] [-c <value>] [--classLoaderClass <value>] [-d] [-h] [-i] [--jar <value>] [-n <value>] [-l] [--load <value>] [-E] [-r <value>] [-t] [--url-classes] [-u] ",
+    "description": "\nEXAMPLES:\n  classloader\n  classloader -t\n  classloader -l\n  classloader -c 327a647b\n  classloader -c 327a647b -r META-INF/MANIFEST.MF\n  classloader -a\n  classloader -a -c 327a647b\n  classloader -c 659e0bfd --load demo.MathGame\n  classloader -u      # url statistics\n  classloader -c 659e0bfd --url-classes\n  classloader -c 659e0bfd --url-classes -d\n  classloader -c 659e0bfd --url-classes --jar spring-core --class org.springframework\n\nWIKI:\n  https://arthas.aliyun.com/doc/classloader",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "jad",
+    "summary": "Decompile class",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-name",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "code",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "Sets the destination directory for dumped class files required by cfr decompiler",
+        "longName": "directory",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Hide unicode, default value false",
+        "longName": "hideUnicode"
+      },
+      {
+        "acceptValue": true,
+        "description": "Output source code contains line number, default value true",
+        "longName": "lineNumber"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": false,
+        "description": "Output source code only",
+        "longName": "source-only"
+      }
+    ],
+    "usage": "  jad [--classLoaderClass <value>] [-c <value>] [-d <value>] [-h] [--hideUnicode] [--lineNumber <value>] [-E] [--source-only] class-pattern [method-name] ",
+    "description": "\nEXAMPLES:\n  jad java.lang.String\n  jad java.lang.String toString\n  jad java.lang.String -d /tmp/jad/dump\n  jad --source-only java.lang.String\n  jad -c 39eb305e org/apache/log4j/Logger\n  jad -c 39eb305e -E org\\\\.apache\\\\.*\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/jad",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "getstatic",
+    "summary": "Show the static field of a class",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "field-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default)",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  getstatic [-c <value>] [--classLoaderClass <value>] [-x <value>] [-h] [-E] class-pattern field-pattern [express] ",
+    "description": "\nEXAMPLES:\n  getstatic demo.MathGame random\n  getstatic -c 39eb305e org.apache.log4j.LogManager DEFAULT_CONFIGURATION_FILE\n\nWIKI:\n  https://arthas.aliyun.com/doc/getstatic",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "monitor",
+    "summary": "Monitor method execution statistics, e.g. total/success/failure count, average rt, fail rate, etc. ",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "condition-express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "Evaluate the condition-express before method invoke",
+        "longName": "before",
+        "shortName": "b"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader"
+      },
+      {
+        "acceptValue": true,
+        "description": "The monitor interval (in seconds), 60 seconds by default",
+        "longName": "cycle",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  monitor [-b] [--classloader <value>] [-c <value>] [--exclude-class-pattern <value>] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-E] [--timeout <value>] [-v] class-pattern method-pattern [condition-express] ",
+    "description": "\nExamples:\n  monitor org.apache.commons.lang.StringUtils isBlank\n  monitor org.apache.commons.lang.StringUtils isBlank -c 5\n  monitor org.apache.commons.lang.StringUtils isBlank params[0]!=null\n  monitor -b org.apache.commons.lang.StringUtils isBlank params[0]!=null\n  monitor -E org\\.apache\\.commons\\.lang\\.StringUtils isBlank\n\nWIKI:\n  https://arthas.aliyun.com/doc/monitor",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "stack",
+    "summary": "Display the stack trace for the specified class and method",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "condition-express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  stack [-c <value>] [--exclude-class-pattern <value>] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-E] [--timeout <value>] [-v] class-pattern [method-pattern] [condition-express] ",
+    "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nEXAMPLES:\n  stack org.apache.commons.lang.StringUtils isBlank\n  stack *StringUtils isBlank\n  stack *StringUtils isBlank params[0].length==1\n  stack *StringUtils isBlank '#cost>100'\n  stack -E org\\.apache\\.commons\\.lang\\.StringUtils isBlank\n\nWIKI:\n  https://arthas.aliyun.com/doc/stack",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "thread",
+    "summary": "Display thread info, thread stack",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "id",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "Display all thread results instead of the first page",
+        "longName": "all"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Find the thread who is holding a lock that blocks the most number of threads.",
+        "longName": "include-blocking-thread",
+        "shortName": "b"
+      },
+      {
+        "acceptValue": false,
+        "description": "Find the thread info with lockedMonitors flag, default value is false.",
+        "longName": "lockedMonitors"
+      },
+      {
+        "acceptValue": false,
+        "description": "Find the thread info with lockedSynchronizers flag, default value is false.",
+        "longName": "lockedSynchronizers"
+      },
+      {
+        "acceptValue": true,
+        "description": "Specify the sampling interval (in ms) when calculating cpu usage.",
+        "longName": "sample-interval",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": true,
+        "description": "Display the thread filter by the state. NEW, RUNNABLE, TIMED_WAITING, WAITING, BLOCKED, TERMINATED is optional.",
+        "longName": "state"
+      },
+      {
+        "acceptValue": true,
+        "description": "The number of thread(s) to show, ordered by cpu utilization, -1 to show all.",
+        "longName": "top-n-threads",
+        "shortName": "n"
+      }
+    ],
+    "usage": "  thread [--all] [-h] [-b] [--lockedMonitors] [--lockedSynchronizers] [-i <value>] [--state <value>] [-n <value>] [id] ",
+    "description": "\nEXAMPLES:\n  thread\n  thread 51\n  thread -n -1\n  thread -n 5\n  thread -b\n  thread -i 2000\n  thread --state BLOCKED\n\nWIKI:\n  https://arthas.aliyun.com/doc/thread",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "trace",
+    "summary": "Trace the execution time of specified method invocation.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "condition-express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": true,
+        "description": "path tracing pattern",
+        "longName": "path",
+        "shortName": "p"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "skip jdk method trace, default value true.",
+        "longName": "skipJDKMethod"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  trace [-c <value>] [--exclude-class-pattern <value>] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-p <value>] [-E] [--skipJDKMethod <value>] [--timeout <value>] [-v] class-pattern method-pattern [condition-express] ",
+    "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nEXAMPLES:\n  trace org.apache.commons.lang.StringUtils isBlank\n  trace *StringUtils isBlank\n  trace *StringUtils isBlank params[0].length==1\n  trace *StringUtils isBlank '#cost>100'\n  trace -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils isBlank\n  trace -E com.test.ClassA|org.test.ClassB method1|method2|method3\n  trace demo.MathGame run -n 5\n  trace demo.MathGame run --skipJDKMethod false\n  trace javax.servlet.Filter * --exclude-class-pattern com.demo.TestFilter\n  trace OuterClass$InnerClass *\n\nWIKI:\n  https://arthas.aliyun.com/doc/trace",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "watch",
+    "summary": "Display the input/output parameter, return object, and thrown exception of specified method invocation",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "express",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "condition-express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "Watch before invocation",
+        "longName": "before",
+        "shortName": "b"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": false,
+        "description": "Watch after throw exception",
+        "longName": "exception",
+        "shortName": "e"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default), the max value is 4",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": false,
+        "description": "Watch after invocation, enable by default",
+        "longName": "finish",
+        "shortName": "f"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+        "longName": "sizeLimit",
+        "shortName": "M"
+      },
+      {
+        "acceptValue": false,
+        "description": "Watch after successful invocation",
+        "longName": "success",
+        "shortName": "s"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  watch [-b] [-c <value>] [-e] [--exclude-class-pattern <value>] [-x <value>] [-f] [-h] [-L] [-n <value>] [--listenerId <value>] [-m <value>] [-E] [-M <value>] [-s] [--timeout <value>] [-v] class-pattern method-pattern [express] [condition-express] ",
+    "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nExamples:\n  watch org.apache.commons.lang.StringUtils isBlank\n  watch org.apache.commons.lang.StringUtils isBlank '{params, target, returnObj, throwExp}' -x 2\n  watch *StringUtils isBlank params[0] params[0].length==1\n  watch *StringUtils isBlank params '#cost>100'\n  watch -f *StringUtils isBlank params\n  watch *StringUtils isBlank params[0]\n  watch -E -b org\\.apache\\.commons\\.lang\\.StringUtils isBlank params[0]\n  watch javax.servlet.Filter * --exclude-class-pattern com.demo.TestFilter\n  watch OuterClass$InnerClass\n\nWIKI:\n  https://arthas.aliyun.com/doc/watch",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "line",
+    "summary": "Watch local variables and expression result at specified source line numbers",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The full qualified class name you want to watch",
+        "longName": "class"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "Conditional expression in ognl style, for example:\n  TRUE  : 1==1\n  TRUE  : true\n  FALSE : false\n  TRUE  : 'params.length>=0'\n  FALSE : 1==2\n  '#cost>100'\n",
+        "longName": "condition"
+      },
+      {
+        "acceptValue": true,
+        "description": "The JVM method descriptor, optional",
+        "longName": "desc"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default), the max value is 4",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": true,
+        "description": "The content you want to watch, written by ognl. Default value is '{params, localVarMap}'",
+        "longName": "express"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "Source line numbers, supports comma separated values and repeated options",
+        "longName": "line"
+      },
+      {
+        "acceptValue": false,
+        "description": "List available line numbers from LineNumberTable without enhancing classes",
+        "longName": "list-lines"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": true,
+        "description": "The method name you want to watch, optional",
+        "longName": "method"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+        "longName": "sizeLimit",
+        "shortName": "M"
+      },
+      {
+        "acceptValue": false,
+        "description": "Print current stack trace when line probe hits",
+        "longName": "stack"
+      },
+      {
+        "acceptValue": true,
+        "description": "Stack trace depth when --stack is enabled",
+        "longName": "stack-depth"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  line [--class <value>] [-c <value>] [--condition <value>] [--desc <value>] [--exclude-class-pattern <value>] [-x <value>] [--express <value>] [-h] [-L] [-n <value>] [--line <value>] [--list-lines] [--listenerId <value>] [-m <value>] [--method <value>] [-E] [-M <value>] [--stack] [--stack-depth <value>] [--timeout <value>] [-v] ",
+    "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nExamples:\n  line --class demo.MathGame --line 51\n  line --class demo.MathGame --line 51,56 --express '{params, localVarMap}'\n  line --class demo.MathGame --method primeFactors --line 51 --condition 'localVarMap[\"i\"] > 10'\n  line --class demo.MathGame --method primeFactors --desc '(I)Ljava/util/List;' --line 51\n  line --list-lines --class demo.MathGame\n",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "tt",
+    "summary": "Time Tunnel",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "method-pattern",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "condition-express",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": false,
+        "description": "Delete time fragment specified by index",
+        "longName": "delete",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "Delete all the time fragments",
+        "longName": "delete-all"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude class name pattern, use either '.' or '/' as separator",
+        "longName": "exclude-class-pattern"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default)",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Display the detailed information from specified time fragment",
+        "longName": "index",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable lazy mode to enhance classes when they are loaded. Useful when the class is not loaded yet.",
+        "longName": "lazy",
+        "shortName": "L"
+      },
+      {
+        "acceptValue": true,
+        "description": "Threshold of execution times, default value 100",
+        "longName": "limits",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": false,
+        "description": "List all the time fragments",
+        "longName": "list",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": true,
+        "description": "The special listenerId",
+        "longName": "listenerId"
+      },
+      {
+        "acceptValue": true,
+        "description": "The maximum of matched class.",
+        "longName": "maxMatch",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": false,
+        "description": "Replay the time fragment specified by index",
+        "longName": "play",
+        "shortName": "p"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      },
+      {
+        "acceptValue": true,
+        "description": "replay interval  for  play tt with option r greater than 1",
+        "longName": "replay-interval"
+      },
+      {
+        "acceptValue": true,
+        "description": "execution times when play tt",
+        "longName": "replay-times"
+      },
+      {
+        "acceptValue": true,
+        "description": "Search-expression, to search the time fragments by ognl express.\nThe structure of 'advice' like conditional expression",
+        "longName": "search-express",
+        "shortName": "s"
+      },
+      {
+        "acceptValue": true,
+        "description": "Upper size limit in bytes for the result (must be greater than 0, default value comes from options object-size-limit)",
+        "longName": "sizeLimit",
+        "shortName": "M"
+      },
+      {
+        "acceptValue": false,
+        "description": "Record the method invocation within time fragments",
+        "longName": "time-tunnel",
+        "shortName": "t"
+      },
+      {
+        "acceptValue": true,
+        "description": "Timeout value in seconds for the command to exit automatically.",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enables print verbose information, default value false.",
+        "longName": "verbose",
+        "shortName": "v"
+      },
+      {
+        "acceptValue": true,
+        "description": "watch the time fragment by ognl express.\nExamples:\n  params\n  params[0]\n  'params[0]+params[1]'\n  '{params[0], target, returnObj}'\n  returnObj\n  throwExp\n  target\n  clazz\n  method\n",
+        "longName": "watch-express",
+        "shortName": "w"
+      }
+    ],
+    "usage": "  tt [-c <value>] [-d] [--delete-all] [--exclude-class-pattern <value>] [-x <value>] [-h] [-i <value>] [-L] [-n <value>] [-l] [--listenerId <value>] [-m <value>] [-p] [-E] [--replay-interval <value>] [--replay-times <value>] [-s <value>] [-M <value>] [-t] [--timeout <value>] [-v] [-w <value>] [class-pattern] [method-pattern] [condition-express] ",
+    "description": "  The express may be one of the following expression (evaluated dynamically):\n          target : the object\n           clazz : the object's class\n          method : the constructor or method\n          params : the parameters array of method\n    params[0..n] : the element of parameters array\n       returnObj : the returned object of method\n        throwExp : the throw exception of method\n        isReturn : the method ended by return\n         isThrow : the method ended by throwing exception\n           #cost : the execution time in ms of method invocation\nEXAMPLES:\n  tt -t *StringUtils isEmpty\n  tt -t *StringUtils isEmpty params[0].length==1\n  tt -l\n  tt -i 1000\n  tt -i 1000 -w params[0]\n  tt -i 1000 -p \n  tt -i 1000 -p --replay-times 3 --replay-interval 3000\n  tt -s '{params[0] > 1}' -w '{params}' \n  tt --delete-all\n\nWIKI:\n  https://arthas.aliyun.com/doc/tt",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "jvm",
+    "summary": "Display the target JVM information",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  jvm [-h] ",
+    "description": "\nWIKI:\n  https://arthas.aliyun.com/doc/jvm",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "memory",
+    "summary": "Display jvm memory info.",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  memory [-h] ",
+    "description": "\nEXAMPLES:\n  memory\n\nWIKI:\n  https://arthas.aliyun.com/doc/memory",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "perfcounter",
+    "summary": "Display the perf counter information.",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "print all perf counter details",
+        "longName": "details",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  perfcounter [-d] [-h] ",
+    "description": "\nExamples:\n  perfcounter\n  perfcounter -d\n\nWIKI:\n  https://arthas.aliyun.com/doc/perfcounter",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "ognl",
+    "summary": "Execute ognl expression.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "express",
+        "multiValued": false,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader, default classLoader is SystemClassLoader.",
+        "longName": "classLoader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default).",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  ognl [-c <value>] [--classLoaderClass <value>] [-x <value>] [-h] express ",
+    "description": "\nEXAMPLES:\n  ognl '@java.lang.System@out.println(\"hello \\u4e2d\\u6587\")' \n  ognl -x 2 '@Singleton@getInstance()' \n  ognl '@Demo@staticFiled' \n  ognl '#value1=@System@getProperty(\"java.home\"), #value2=@System@getProperty(\"java.runtime.name\"), {#value1, #value2}'\n  ognl -c 5d113a51 '@com.taobao.arthas.core.GlobalOptions@isDump' \n\nWIKI:\n  https://arthas.aliyun.com/doc/ognl\n  https://commons.apache.org/dormant/commons-ognl/language-guide.html",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "mc",
+    "summary": "Memory compiler, compiles java files into bytecode and class files in memory.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "sourcefiles",
+        "multiValued": true,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special ClassLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "Sets the destination directory for class files",
+        "longName": "directory",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": true,
+        "description": "Source file encoding",
+        "longName": "encoding"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  mc [-c <value>] [--classLoaderClass <value>] [-d <value>] [--encoding <value>] [-h] sourcefiles... ",
+    "description": "\nEXAMPLES:\n  mc /tmp/Test.java\n  mc -c 327a647b /tmp/Test.java\n  mc -d /tmp/output /tmp/ClassA.java /tmp/ClassB.java\n\nWIKI:\n  https://arthas.aliyun.com/doc/mc",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "redefine",
+    "summary": "Redefine classes. @see Instrumentation#redefineClasses(ClassDefinition...)",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "classfilePaths",
+        "multiValued": true,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "classLoader hashcode",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  redefine [-c <value>] [--classLoaderClass <value>] [-h] classfilePaths... ",
+    "description": "\nEXAMPLES:\n  redefine /tmp/Test.class\n  redefine -c 327a647b /tmp/Test.class /tmp/Test\\$Inner.class \n  redefine --classLoaderClass 'sun.misc.Launcher$AppClassLoader' /tmp/Test.class \n\nWIKI:\n  https://arthas.aliyun.com/doc/redefine",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "retransform",
+    "summary": "Retransform classes. @see Instrumentation#retransformClasses(Class...)",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "classfilePaths",
+        "multiValued": true,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "classLoader hashcode",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "trigger retransform matched classes by class pattern.",
+        "longName": "classPattern"
+      },
+      {
+        "acceptValue": true,
+        "description": "delete retransform entry by id.",
+        "longName": "delete",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "delete all retransform entries.",
+        "longName": "deleteAll"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "The limit of dump classes size, default value is 50",
+        "longName": "limit"
+      },
+      {
+        "acceptValue": false,
+        "description": "list all retransform entry.",
+        "longName": "list",
+        "shortName": "l"
+      }
+    ],
+    "usage": "  retransform [-c <value>] [--classLoaderClass <value>] [--classPattern <value>] [-d <value>] [--deleteAll] [-h] [--limit <value>] [-l] [classfilePaths...] ",
+    "description": "\nEXAMPLES:\n  retransform /tmp/Test.class\n  retransform -l \n  retransform -d 1                    # delete retransform entry\n  retransform --deleteAll             # delete all retransform entries\n  retransform --classPattern demo.*   # triger retransform classes\n  retransform -c 327a647b /tmp/Test.class /tmp/Test\\$Inner.class \n  retransform --classLoaderClass 'sun.misc.Launcher$AppClassLoader' /tmp/Test.class\n\nWIKI:\n  https://arthas.aliyun.com/doc/retransform",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "dashboard",
+    "summary": "Overview of target jvm's thread, memory, gc, vm, tomcat info.",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "The interval (in ms) between two executions, default is 5000 ms.",
+        "longName": "interval",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": true,
+        "description": "The number of times this command will be executed.",
+        "longName": "number-of-execution",
+        "shortName": "n"
+      }
+    ],
+    "usage": "  dashboard [-h] [-i <value>] [-n <value>] ",
+    "description": "\nEXAMPLES:\n  dashboard\n  dashboard -n 10\n  dashboard -i 2000\n\nWIKI:\n  https://arthas.aliyun.com/doc/dashboard",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "dump",
+    "summary": "Dump class byte array from JVM",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "code",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "Sets the destination directory for class files",
+        "longName": "directory",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "The limit of dump classes size, default value is 50",
+        "longName": "limit",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  dump [--classLoaderClass <value>] [-c <value>] [-d <value>] [-h] [-l <value>] [-E] class-pattern ",
+    "description": "\nEXAMPLES:\n  dump java.lang.String\n  dump -d /tmp/output java.lang.String\n  dump org/apache/commons/lang/StringUtils\n  dump *StringUtils\n  dump -E org\\\\.apache\\\\.commons\\\\.lang\\\\.StringUtils\n\nWIKI:\n  https://arthas.aliyun.com/doc/dump",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "heapdump",
+    "summary": "Heap dump",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "file",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Dump only live objects; if not specified, all objects in the heap are dumped.",
+        "longName": "live",
+        "shortName": "l"
+      }
+    ],
+    "usage": "  heapdump [-h] [-l] [file] ",
+    "description": "\nExamples:\n  heapdump\n  heapdump --live\n  heapdump --live /tmp/dump.hprof\n\nWIKI:\n  https://arthas.aliyun.com/doc/heapdump",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "options",
+    "summary": "View and change various Arthas options",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "options-name",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "options-value",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  options [-h] [options-name] [options-value] ",
+    "description": "\nEXAMPLES:\noptions       # list all options\noptions json-format true\noptions dump true\noptions unsafe true\n\nWIKI:\n  https://arthas.aliyun.com/doc/options",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "cls",
+    "summary": "Clear the screen",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  cls [-h] ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "reset",
+    "summary": "Reset all the enhanced classes",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "class-pattern",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match (wildcard matching by default)",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  reset [-h] [-E] [class-pattern] ",
+    "description": "\nEXAMPLES:\n  reset\n  reset *List\n  reset -E .*List\n",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "version",
+    "summary": "Display Arthas version",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  version [-h] ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "session",
+    "summary": "Display current session information",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  session [-h] ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "sysprop",
+    "summary": "Display and change the system properties.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "property-name",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "property-value",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  sysprop [-h] [property-name] [property-value] ",
+    "description": "\nEXAMPLES:\n  sysprop\n  sysprop file.encoding\n  sysprop production.mode true\n\nWIKI:\n  https://arthas.aliyun.com/doc/sysprop",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "sysenv",
+    "summary": "Display the system env.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "env-name",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  sysenv [-h] [env-name] ",
+    "description": "\nEXAMPLES:\n  sysenv\n  sysenv USER\n\nWIKI:\n  https://arthas.aliyun.com/doc/sysenv",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "vmoption",
+    "summary": "Display, and update the vm diagnostic options.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "name",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "value",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  vmoption [-h] [name] [value] ",
+    "description": "\nExamples:\n  vmoption\n  vmoption PrintGC\n  vmoption PrintGC true\n  vmoption PrintGCDetails true\n\nWIKI:\n  https://arthas.aliyun.com/doc/vmoption",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "logger",
+    "summary": "Print logger info, and update the logger level",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "classLoader hashcode, if no value is set, default value is SystemClassLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "include the loggers which don't have appenders, default value false",
+        "longName": "include-no-appender"
+      },
+      {
+        "acceptValue": true,
+        "description": "set logger level",
+        "longName": "level",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": true,
+        "description": "logger name",
+        "longName": "name",
+        "shortName": "n"
+      }
+    ],
+    "usage": "  logger [-c <value>] [--classLoaderClass <value>] [-h] [--include-no-appender] [-l <value>] [-n <value>] ",
+    "description": "\nExamples:\n  logger\n  logger -c 327a647b\n  logger -c 327a647b --name ROOT --level debug\n  logger --include-no-appender\n\nWIKI:\n  https://arthas.aliyun.com/doc/logger",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "history",
+    "summary": "Display command history",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "n",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "clear history",
+        "longName": "clear",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  history [-c] [-h] [n] ",
+    "description": "\nEXAMPLES:\n  history\n  history -c\n  history 5\n",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "cat",
+    "summary": "Concatenate and print files",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "files",
+        "multiValued": true,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "File encoding",
+        "longName": "encoding"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Upper size limit in bytes for the result (128 * 1024 by default, the maximum value is 8 * 1024 * 1024)",
+        "longName": "sizeLimit",
+        "shortName": "M"
+      }
+    ],
+    "usage": "  cat [--encoding <value>] [-h] [-M <value>] files... ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "base64",
+    "summary": "Encode and decode using Base64 representation",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "file",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "decodes input",
+        "longName": "decode",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "input file",
+        "longName": "input",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": true,
+        "description": "output file",
+        "longName": "output",
+        "shortName": "o"
+      },
+      {
+        "acceptValue": true,
+        "description": "Upper size limit in bytes for the result (128 * 1024 by default, the maximum value is 8 * 1024 * 1024)",
+        "longName": "sizeLimit",
+        "shortName": "M"
+      }
+    ],
+    "usage": "  base64 [-d] [-h] [-i <value>] [-o <value>] [-M <value>] [file] ",
+    "description": "\nEXAMPLES:\n  base64 /tmp/test.txt\n  base64 --input /tmp/test.txt --output /tmp/result.txt\n  base64 -d /tmp/result.txt\n\nWIKI:\n  https://arthas.aliyun.com/doc/base64",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "echo",
+    "summary": "write arguments to the standard output",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "message",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  echo [-h] [message] ",
+    "description": "\nExamples:\n  echo 'abc'\n\nWIKI:\n  https://arthas.aliyun.com/doc/echo",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "pwd",
+    "summary": "Return working directory name",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  pwd [-h] ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "mbean",
+    "summary": "Display the mbean information",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "name-pattern",
+        "multiValued": false,
+        "required": false
+      },
+      {
+        "argName": "attribute-pattern",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "The interval (in ms) between two executions.",
+        "longName": "interval",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": false,
+        "description": "Show metadata of mbean.",
+        "longName": "metadata",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": true,
+        "description": "The number of times this command will be executed.",
+        "longName": "number-of-execution",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match attribute name (wildcard matching by default).",
+        "longName": "regex",
+        "shortName": "E"
+      }
+    ],
+    "usage": "  mbean [-h] [-i <value>] [-m] [-n <value>] [-E] [name-pattern] [attribute-pattern] ",
+    "description": "\nExamples:\n  mbean\n  mbean -m java.lang:type=Threading\n  mbean java.lang:type=Threading\n  mbean java.lang:type=Threading *Count\n  mbean java.lang:type=MemoryPool,name=PS\\ Old\\ Gen\n  mbean java.lang:type=MemoryPool,name=*\n  mbean java.lang:type=MemoryPool,name=* Usage\n  mbean -E java.lang:type=Threading PeakThreadCount|ThreadCount|DaemonThreadCount\n  mbean -i 1000 java.lang:type=Threading *Count\n\nWIKI:\n  https://arthas.aliyun.com/doc/mbean",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "grep",
+    "summary": "grep command for pipes.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "pattern",
+        "multiValued": false,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "Print NUM lines of trailing context)",
+        "longName": "after-context",
+        "shortName": "A"
+      },
+      {
+        "acceptValue": true,
+        "description": "Print NUM lines of leading context)",
+        "longName": "before-context",
+        "shortName": "B"
+      },
+      {
+        "acceptValue": true,
+        "description": "Print NUM lines of output context)",
+        "longName": "context",
+        "shortName": "C"
+      },
+      {
+        "acceptValue": false,
+        "description": "Print only a count of selected lines",
+        "longName": "count",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": false,
+        "description": "Perform case insensitive matching.  By default, grep is case sensitive.",
+        "longName": "ignore-case",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": false,
+        "description": "Select non-matching lines",
+        "longName": "invert-match",
+        "shortName": "v"
+      },
+      {
+        "acceptValue": false,
+        "description": "Print line number with output lines",
+        "longName": "line-number",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "stop after NUM selected lines)",
+        "longName": "max-count",
+        "shortName": "m"
+      },
+      {
+        "acceptValue": false,
+        "description": "Enable regular expression to match",
+        "longName": "regex",
+        "shortName": "e"
+      },
+      {
+        "acceptValue": true,
+        "description": "Remove whitespaces at the end of the line, default value true",
+        "longName": "trim-end"
+      }
+    ],
+    "usage": "  grep [-A <value>] [-B <value>] [-C <value>] [-c] [-h] [-i] [-v] [-n] [-m <value>] [-e] [--trim-end <value>] pattern ",
+    "description": "\nEXAMPLES:\n sysprop | grep java \n sysprop | grep java -n\n sysenv | grep -v JAVA\n sysenv | grep -e \"(?i)(JAVA|sun)\" -m 3  -C 2\n sysenv | grep JAVA -A2 -B3\n thread --all | grep -c HttpClient\n thread | grep -m 10 -e  \"TIMED_WAITING|WAITING\"\n\nWIKI:\n  https://arthas.aliyun.com/doc/grep",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "tee",
+    "summary": "tee command for pipes.",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "file",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "Append to file",
+        "longName": "append",
+        "shortName": "a"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  tee [-a] [-h] [file] ",
+    "description": "\nEXAMPLES:\n sysprop | tee /path/to/logfile | grep java \n sysprop | tee -a /path/to/logfile | grep java \n\nWIKI:\n  https://arthas.aliyun.com/doc/tee",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "profiler",
+    "summary": "Async Profiler. https://github.com/jvm-profiling-tools/async-profiler",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "action",
+        "multiValued": false,
+        "required": true
+      },
+      {
+        "argName": "actionArg",
+        "multiValued": false,
+        "required": false
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "annotate Java methods",
+        "shortName": "a"
+      },
+      {
+        "acceptValue": false,
+        "description": "include only user-mode events",
+        "longName": "all-user"
+      },
+      {
+        "acceptValue": true,
+        "description": "allocation profiling interval in bytes",
+        "longName": "alloc"
+      },
+      {
+        "acceptValue": true,
+        "description": "automatically start profiling when the specified native function is executed",
+        "longName": "begin"
+      },
+      {
+        "acceptValue": true,
+        "description": "approximate size limits for a single JFR chunk in bytes (default: 100 MB) or other units",
+        "longName": "chunksize"
+      },
+      {
+        "acceptValue": true,
+        "description": "approximate time limits for a single JFR chunk in second (default: 1 hour) or other units",
+        "longName": "chunktime"
+      },
+      {
+        "acceptValue": true,
+        "description": "Clock source for sampling timestamps: monotonic or tsc",
+        "longName": "clock"
+      },
+      {
+        "acceptValue": true,
+        "description": "how to traverse C stack: fp|dwarf|vm|vmx|no",
+        "longName": "cstack"
+      },
+      {
+        "acceptValue": true,
+        "description": "run profiling for <duration> seconds",
+        "longName": "duration",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": true,
+        "description": "automatically stop profiling when the specified native function is executed",
+        "longName": "end"
+      },
+      {
+        "acceptValue": true,
+        "description": "which event to trace (cpu, alloc, lock, cache-misses etc.), default value is cpu",
+        "longName": "event",
+        "shortName": "e"
+      },
+      {
+        "acceptValue": true,
+        "description": "exclude stack traces containing PATTERN, for example: '*Unsafe.park*'",
+        "longName": "exclude",
+        "shortName": "X"
+      },
+      {
+        "acceptValue": true,
+        "description": "Features enabled for profiling",
+        "longName": "features",
+        "shortName": "F"
+      },
+      {
+        "acceptValue": true,
+        "description": "dump output to <filename>, if ends with html or jfr, content format can be infered",
+        "longName": "file",
+        "shortName": "f"
+      },
+      {
+        "acceptValue": true,
+        "description": "dump output content format(flat[=N]|traces[=N]|collapsed|flamegraph|tree|jfr|md[=N])",
+        "longName": "format",
+        "shortName": "o"
+      },
+      {
+        "acceptValue": false,
+        "description": "print method signatures",
+        "shortName": "g"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "include stack traces containing PATTERN, for example: 'java/*'",
+        "longName": "include",
+        "shortName": "I"
+      },
+      {
+        "acceptValue": true,
+        "description": "sampling interval in ns (default: 10'000'000, i.e. 10 ms)",
+        "longName": "interval",
+        "shortName": "i"
+      },
+      {
+        "acceptValue": true,
+        "description": "Start Java Flight Recording with the given config along with the profiler. Accepts a predefined profile name, a path to a .jfc file, or a list of JFR events starting with '+'. ",
+        "longName": "jfrsync"
+      },
+      {
+        "acceptValue": true,
+        "description": "maximum Java stack depth (default: 2048)",
+        "longName": "jstackdepth",
+        "shortName": "j"
+      },
+      {
+        "acceptValue": false,
+        "description": "prepend library names",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": false,
+        "description": "build allocation profile from live objects only",
+        "longName": "live"
+      },
+      {
+        "acceptValue": true,
+        "description": "lock profiling threshold in nanoseconds",
+        "longName": "lock"
+      },
+      {
+        "acceptValue": true,
+        "description": "run profiler in a loop (continuous profiling)",
+        "longName": "loop"
+      },
+      {
+        "acceptValue": true,
+        "description": "FlameGraph minimum frame width in percent",
+        "longName": "minwidth"
+      },
+      {
+        "acceptValue": false,
+        "description": "Normalize method names by removing unique numerical suffixes from lambda classes.",
+        "longName": "norm"
+      },
+      {
+        "acceptValue": false,
+        "description": "generate stack-reversed FlameGraph / Call tree",
+        "longName": "reverse"
+      },
+      {
+        "acceptValue": false,
+        "description": "use simple class names instead of FQN",
+        "shortName": "s"
+      },
+      {
+        "acceptValue": false,
+        "description": "group threads by scheduling policy",
+        "longName": "sched"
+      },
+      {
+        "acceptValue": true,
+        "description": "Set the profiling signal to use",
+        "longName": "signal"
+      },
+      {
+        "acceptValue": false,
+        "description": "profile different threads separately",
+        "longName": "threads",
+        "shortName": "t"
+      },
+      {
+        "acceptValue": true,
+        "description": "automatically stop profiler at TIME (absolute or relative)",
+        "longName": "timeout"
+      },
+      {
+        "acceptValue": true,
+        "description": "FlameGraph title",
+        "longName": "title"
+      },
+      {
+        "acceptValue": false,
+        "description": "count the total value (time, bytes, etc.) instead of samples",
+        "longName": "total"
+      },
+      {
+        "acceptValue": false,
+        "description": "time-to-safepoint profiling. An alias for --begin SafepointSynchronize::begin --end RuntimeService::record_safepoint_synchronized",
+        "longName": "ttsp"
+      },
+      {
+        "acceptValue": true,
+        "description": "wall clock profiling interval in milliseconds(recommended: 200)",
+        "longName": "wall"
+      }
+    ],
+    "usage": "  profiler [-a] [--all-user] [--alloc <value>] [--begin <value>] [--chunksize <value>] [--chunktime <value>] [--clock <value>] [--cstack <value>] [-d <value>] [--end <value>] [-e <value>] [-X <value>] [-F <value>] [-f <value>] [-o <value>] [-g] [-h] [-I <value>] [-i <value>] [--jfrsync <value>] [-j <value>] [-l] [--live] [--lock <value>] [--loop <value>] [--minwidth <value>] [--norm] [--reverse] [-s] [--sched] [--signal <value>] [-t] [--timeout <value>] [--title <value>] [--total] [--ttsp] [--wall <value>] action [actionArg] ",
+    "description": "\nEXAMPLES:\n  profiler start\n  profiler stop\n  profiler list                # list all supported events\n  profiler actions             # list all supported actions\n  profiler start --event alloc\n  profiler start --timeout 300s  profiler start --loop 300s -f /tmp/result-%t.html  profiler start --duration 300  profiler stop --format html   # output file format, support flat[=N]|traces[=N]|collapsed|flamegraph|tree|jfr\n  profiler stop --format md     # output Markdown report (LLM friendly), support md[=N]\n  profiler stop --file /tmp/result.html\n  profiler stop --threads \n  profiler stop --include 'java/*' --include 'com/demo/*' --exclude '*Unsafe.park*'\n  profiler status\n  profiler resume              # Start or resume profiling without resetting collected data.\n  profiler getSamples          # Get the number of samples collected during the profiling session\n  profiler dumpFlat            # Dump flat profile, i.e. the histogram of the hottest methods\n  profiler dumpCollapsed       # Dump profile in 'collapsed stacktraces' format\n  profiler dumpTraces          # Dump collected stack traces\n  profiler execute 'stop,file=/tmp/result.html'   # Execute an agent-compatible profiling command\n\nWIKI:\n  https://arthas.aliyun.com/doc/profiler",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "vmtool",
+    "summary": "jvm tool",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "Action to execute",
+        "longName": "action",
+        "shortName": "a"
+      },
+      {
+        "acceptValue": true,
+        "description": "The steps of backtrace by reference.",
+        "longName": "backtraceNum"
+      },
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special class's classLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special class's classLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name",
+        "longName": "className"
+      },
+      {
+        "acceptValue": true,
+        "description": "The number of classes to be shown.",
+        "longName": "classNum"
+      },
+      {
+        "acceptValue": true,
+        "description": "Expand level of object (1 by default)",
+        "longName": "expand",
+        "shortName": "x"
+      },
+      {
+        "acceptValue": true,
+        "description": "The ognl expression, default value is `instances`.",
+        "longName": "express"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "The specify lib path.",
+        "longName": "libPath"
+      },
+      {
+        "acceptValue": true,
+        "description": "Set the limit value of the getInstances action, default value is 10, set to -1 is unlimited",
+        "longName": "limit",
+        "shortName": "l"
+      },
+      {
+        "acceptValue": true,
+        "description": "The number of objects to be shown.",
+        "longName": "objectNum"
+      },
+      {
+        "acceptValue": true,
+        "description": "The id of the thread to be interrupted",
+        "longName": "threadId",
+        "shortName": "t"
+      }
+    ],
+    "usage": "  vmtool -a {forceGc, getInstances, heapAnalyze, interruptThread, mallocStats, mallocTrim, referenceAnalyze} [--backtraceNum <value>] [-c <value>] [--classLoaderClass <value>] [--className <value>] [--classNum <value>] [-x <value>] [--express <value>] [-h] [--libPath <value>] [-l <value>] [--objectNum <value>] [-t <value>] ",
+    "description": "\nEXAMPLES:\n  vmtool --action getInstances --className demo.MathGame\n  vmtool --action getInstances --className demo.MathGame --express 'instances.length'\n  vmtool --action getInstances --className demo.MathGame --express 'instances[0]'\n  vmtool --action getInstances --className demo.MathGame -x 2\n  vmtool --action getInstances --className java.lang.String --limit 10\n  vmtool --action getInstances --classLoaderClass org.springframework.boot.loader.LaunchedURLClassLoader --className org.springframework.context.ApplicationContext\n  vmtool --action forceGc\n  vmtool --action heapAnalyze --classNum 20 --objectNum 20\n  vmtool --action referenceAnalyze --className java.lang.String --objectNum 20 --backtraceNum 2\n  vmtool --action interruptThread -t 1\n  vmtool --action mallocTrim\n  vmtool --action mallocStats\n\nWIKI:\n  https://arthas.aliyun.com/doc/vmtool",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "stop",
+    "summary": "Stop/Shutdown Arthas server and exit the console.",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      }
+    ],
+    "usage": "  stop [-h] ",
+    "description": null,
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "classloader-metaspace",
+    "summary": "Show ClassLoader metaspace statistics",
+    "available": true,
+    "arguments": [],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "The hash code of the special ClassLoader",
+        "longName": "classloader",
+        "shortName": "c"
+      },
+      {
+        "acceptValue": true,
+        "description": "The class name of the special ClassLoader.",
+        "longName": "classLoaderClass"
+      },
+      {
+        "acceptValue": true,
+        "description": "JFR sample duration, support ms/s/m, 2500ms by default.",
+        "longName": "duration"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum rows to display, unlimited by default.",
+        "longName": "limit"
+      },
+      {
+        "acceptValue": true,
+        "description": "JFR ClassLoaderStatistics period, support ms/s/m, 500ms by default.",
+        "longName": "period"
+      },
+      {
+        "acceptValue": false,
+        "description": "Show verbose columns, including classLoaderData, hiddenBlockSize and type.",
+        "longName": "verbose",
+        "shortName": "v"
+      }
+    ],
+    "usage": "  classloader-metaspace [-c <value>] [--classLoaderClass <value>] [--duration <value>] [-h] [--limit <value>] [--period <value>] [-v] ",
+    "description": "\nEXAMPLES:\n  classloader-metaspace\n  classloader-metaspace --classLoaderClass com.example.ModuleClassLoader\n  classloader-metaspace -c 1a2b3c4d --duration 3s\n  classloader-metaspace --limit 20\n  classloader-metaspace --verbose\n\nWIKI:\n  https://arthas.aliyun.com/doc/classloader-metaspace",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  },
+  {
+    "name": "jfr",
+    "summary": "Java Flight Recorder Command",
+    "available": true,
+    "arguments": [
+      {
+        "argName": "cmd",
+        "multiValued": false,
+        "required": true
+      }
+    ],
+    "options": [
+      {
+        "acceptValue": true,
+        "description": "Delay recording start with (s)econds, (m)inutes), (h)ours), or (d)ays, e.g. 5h. (NANOTIME, 0)",
+        "longName": "delay",
+        "shortName": "d"
+      },
+      {
+        "acceptValue": true,
+        "description": "Dump running recording when JVM shuts down (BOOLEAN, false)",
+        "longName": "dumponexit"
+      },
+      {
+        "acceptValue": true,
+        "description": "Duration of recording in (s)econds, (m)inutes, (h)ours, or (d)ays, e.g. 300s. (NANOTIME, 0)",
+        "longName": "duration"
+      },
+      {
+        "acceptValue": true,
+        "description": "Resulting recording filename, e.g. /tmp/MyRecording.jfr.",
+        "longName": "filename",
+        "shortName": "f"
+      },
+      {
+        "acceptValue": false,
+        "description": "this help",
+        "longName": "help",
+        "shortName": "h"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum time to keep recorded data (on disk) in (s)econds, (m)inutes, (h)ours, or (d)ays, e.g. 60m, or default for no limit (NANOTIME, 0)",
+        "longName": "maxage"
+      },
+      {
+        "acceptValue": true,
+        "description": "Maximum amount of bytes to keep (on disk) in (k)B, (M)B or (G)B, e.g. 500M, 0 for no limit (MEMORY SIZE, 250MB)",
+        "longName": "maxsize"
+      },
+      {
+        "acceptValue": true,
+        "description": "Name that can be used to identify recording, e.g. \"My Recording\"",
+        "longName": "name",
+        "shortName": "n"
+      },
+      {
+        "acceptValue": true,
+        "description": "Recording number, or omit to see all recordings (LONG, -1)",
+        "longName": "recording",
+        "shortName": "r"
+      },
+      {
+        "acceptValue": true,
+        "description": "Settings file(s), e.g. profile or default. See JRE_HOME/lib/jfr (STRING , default)",
+        "longName": "settings",
+        "shortName": "s"
+      },
+      {
+        "acceptValue": true,
+        "description": "Query recordings by sate (new, delay, running, stopped, closed)",
+        "longName": "state"
+      }
+    ],
+    "usage": "  jfr [-d <value>] [--dumponexit <value>] [--duration <value>] [-f <value>] [-h] [--maxage <value>] [--maxsize <value>] [-n <value>] [-r <value>] [-s <value>] [--state <value>] cmd ",
+    "description": "\nEXAMPLES:\n  jfr start  # start a new JFR recording\n  jfr start -n myRecording --duration 60s -f /tmp/myRecording.jfr \n  jfr status                   # list all recordings\n  jfr status -r 1              # list recording id = 1 \n  jfr status --state running   # list recordings state = running\n  jfr stop -r 1               # stop a JFR recording to default file\n  jfr stop -r 1 -f /tmp/myRecording.jfr\n  jfr dump -r 1               # copy contents of a JFR recording to default file\n  jfr dump -r 1 -f /tmp/myRecording.jfr\n\nWIKI:\n  https://arthas.aliyun.com/doc/jfr",
+    "rawTypes": [
+      "help",
+      "status"
+    ]
+  }
+]
