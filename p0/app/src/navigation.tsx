@@ -3,6 +3,9 @@ import {
   Activity,
   BookOpen,
   Cpu,
+  Wrench,
+  Settings2,
+  Layers,
   Flame,
   Gauge,
   History,
@@ -28,6 +31,9 @@ export type PageId =
   | 'hotswap'
   | 'runtime'
   | 'profiler'
+  | 'config'
+  | 'classloader'
+  | 'toolbox'
   | 'tasks';
 
 export interface PlaceholderConfig {
@@ -64,6 +70,9 @@ export const PAGES: Record<PageId, PageMeta> = {
   hotswap: { id: 'hotswap', label: '热更新工作台', navLabel: '热更新工作台', en: 'retransform · mc', phase: 'P3', icon: Zap },
   runtime: { id: 'runtime', label: '线程与内存', navLabel: '线程与内存', en: 'thread · memory · heapdump · vmoption', phase: 'P3', icon: Cpu },
   profiler: { id: 'profiler', label: '性能分析', navLabel: '性能分析', en: 'jfr · profiler', phase: 'P4', icon: Flame },
+  config: { id: 'config', label: '运行时配置', navLabel: '运行时配置', en: 'sysprop · logger · options · mbean', phase: 'P6', icon: Settings2 },
+  classloader: { id: 'classloader', label: '类加载器与表达式', navLabel: '类加载器与表达式', en: 'classloader · vmtool · ognl · getstatic', phase: 'P6', icon: Layers },
+  toolbox: { id: 'toolbox', label: '工具箱', navLabel: '工具箱', en: 'base64 · cat · tee · grep · pwd', phase: 'P6', icon: Wrench },
   tasks: { id: 'tasks', label: '任务中心', navLabel: '任务中心', en: 'session pool · interrupt_job', phase: 'P2', icon: ListTodo }
 };
 
@@ -75,7 +84,8 @@ export interface NavSection {
 export const NAV_SECTIONS: NavSection[] = [
   { label: '工作台', items: ['live', 'console'] },
   { label: '在线诊断', items: ['watch', 'trace', 'tt', 'line'] },
-  { label: '工作区', items: ['tasks'] },
+  { label: '工作区', items: ['tasks', 'toolbox'] },
   { label: '基线与目录', items: ['overview', 'catalog'] },
-  { label: '类与运行时', items: ['classes', 'hotswap', 'runtime', 'profiler'] }
+  { label: '类与运行时', items: ['classes', 'hotswap', 'runtime', 'profiler'] },
+  { label: '配置与扩展', items: ['config', 'classloader'] }
 ];

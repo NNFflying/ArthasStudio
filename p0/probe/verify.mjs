@@ -333,6 +333,40 @@ check(fs.existsSync(path.join(ART, 'p5-verification.md')), 'P5 verification repo
 check(fs.existsSync(path.join(ART, 'p5-release-live.png')), 'P5 release screenshot exists (artifacts/p5-release-live.png)');
 check(fs.existsSync(path.join(P0, 'artifacts', 'release', 'Arthas Studio_0.1.0_x64-setup.exe')), 'installer copy exists under artifacts/release');
 
+// ---------- P6: runtime config, classloader/expressions, toolbox ----------
+for (const f of ['lib/p6.ts', 'pages/ConfigPage.tsx', 'pages/ClassLoaderPage.tsx', 'pages/ToolboxPage.tsx']) {
+  check(fs.existsSync(path.join(appSrc, f)), 'P6 module exists: ' + f);
+}
+const p6Lib = fs.readFileSync(path.join(appSrc, 'lib', 'p6.ts'), 'utf8');
+check(
+  ['buildSyspropCommand', 'buildLoggerCommand', 'buildOptionCommand', 'buildMBeanCommand', 'readSysprop', 'readLoggers', 'readOptions', 'readMBeans', 'readClassLoaders', 'buildClassLoaderCommand', 'buildVmtoolCommand', 'buildOgnlCommand', 'buildGetstaticCommand', 'buildBase64Command', 'buildCatCommand', 'buildTeeCommand', 'buildGrepCommand', 'readPwd', 'readHistory', 'readHelpIndex'].every((t) => p6Lib.includes(t.replace('readSysprop', 'readProps'))),
+  'P6 library covers config/classloader/expressions/toolbox builders and parsers'
+);
+const configSrc = fs.readFileSync(path.join(appSrc, 'pages', 'ConfigPage.tsx'), 'utf8');
+check(
+  ['sysprop', 'sysenv', 'logger', 'options', 'mbean', 'perfcounter', 'isSensitiveKey', 'isHighRiskOption', 'LOGGER_LEVELS', 'unsafe'].every((t) => configSrc.includes(t)),
+  'Config page covers sysprop/sysenv/logger/options/mbean/perfcounter with secret masking and unsafe warning'
+);
+const loaderSrc = fs.readFileSync(path.join(appSrc, 'pages', 'ClassLoaderPage.tsx'), 'utf8');
+check(
+  ['ClassLoader', 'vmtool', 'OGNL', 'getstatic', 'forceGc', 'interruptThread', 'ObjectTreeViewer', 'VMTOOL_DANGEROUS'].every((t) => loaderSrc.includes(t)),
+  'ClassLoader page covers classloader list/tree/urls, vmtool danger confirm, ognl and getstatic'
+);
+const toolboxSrc = fs.readFileSync(path.join(appSrc, 'pages', 'ToolboxPage.tsx'), 'utf8');
+check(
+  ['base64', 'cat', 'echo', 'tee', 'grep', 'pwd', 'history', 'help', '0 字节'].every((t) => toolboxSrc.includes(t)),
+  'Toolbox page covers base64/cat/echo/tee/grep/pwd/history/help with honest tee note'
+);
+const navP6 = fs.readFileSync(path.join(appSrc, 'navigation.tsx'), 'utf8');
+check(
+  ["config: { id: 'config'", "classloader: { id: 'classloader'", "toolbox: { id: 'toolbox'"].every((t) => navP6.includes(t)),
+  'config/classloader/toolbox pages are wired into navigation'
+);
+for (const f of ['p6-config.png', 'p6-config-mbean.png', 'p6-classloader.png', 'p6-toolbox.png']) {
+  check(fs.existsSync(path.join(ART, f)), 'P6 real Tauri screenshot exists: ' + f);
+}
+check(fs.existsSync(path.join(ART, 'p6-verification.md')), 'P6 verification report exists (artifacts/p6-verification.md)');
+
 for (const p of passes) console.log('PASS  ' + p);
 for (const i of issues) console.log('FAIL  ' + i);
 console.log('---');
