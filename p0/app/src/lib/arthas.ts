@@ -275,6 +275,25 @@ export async function attachJvm(pid: number): Promise<AttachResult> {
   }
 }
 
+export interface ArthasArtifact {
+  status: number;
+  size: number;
+  contentType: string;
+  dataBase64: string;
+}
+
+/** Fetch a flat file under arthas-output/ through the Rust backend (webview fetch to :8563 is blocked by CSP/CORS). */
+export async function getArthasArtifact(baseUrl: string, path: string): Promise<ArthasArtifact> {
+  if (!isTauriRuntime()) {
+    throw new Error('仅 Tauri 桌面端支持下载 arthas-output 文件。');
+  }
+  try {
+    return await invoke<ArthasArtifact>('arthas_get_artifact', { baseUrl: normalizeBaseUrl(baseUrl), path });
+  } catch (err) {
+    throw new Error(errorMessage(err));
+  }
+}
+
 export async function shutdownApp(baseUrl: string | null): Promise<void> {
   if (!isTauriRuntime()) {
     throw new Error('仅 Tauri 桌面端支持关闭程序。');

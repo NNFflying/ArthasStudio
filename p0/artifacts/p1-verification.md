@@ -12,7 +12,7 @@
 | 前端 `tsc --noEmit && vite build` | 通过；`dist/assets/index-*.js` 约 433 KB（gzip 108 KB），CSS 约 75 KB |
 | Tauri 调试构建 `tauri build --debug --no-bundle` | 退出码 0；产物 `app/src-tauri/target/debug/arthas-studio.exe` 约 **205.3 MB**（debug，GNU 链接） |
 | @tauri-apps/api | ^2.13.0，与 Rust `tauri` 2.13.1 对齐（此前 2.1.0 会被 Tauri CLI 版本检查拒绝） |
-| 全量验收脚本 `node probe/verify.mjs` | **87 PASS / 0 FAIL**（P0 37 项 + P1 29 项 + P1.5 11 项 + P1.6 10 项） |
+| 全量验收脚本 `node probe/verify.mjs`（P1.6 阶段） | **87 PASS / 0 FAIL**（P0 37 项 + P1 29 项 + P1.5 11 项 + P1.6 10 项）；P4 完成后累计 136 PASS |
 
 ## 2. 实时监控（dashboard）真机验证
 

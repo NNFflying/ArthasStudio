@@ -10,6 +10,10 @@ import ConsolePage from './pages/ConsolePage';
 import WatchPage from './pages/WatchPage';
 import TracePage from './pages/TracePage';
 import TtPage from './pages/TtPage';
+import ClassesPage from './pages/ClassesPage';
+import HotswapPage from './pages/HotswapPage';
+import RuntimePage from './pages/RuntimePage';
+import ProfilerPage from './pages/ProfilerPage';
 import LinePage from './pages/LinePage';
 import TasksPage from './pages/TasksPage';
 import CommandDrawer from './components/CommandDrawer';
@@ -121,7 +125,7 @@ function AppShell() {
   const closeDrawer = useCallback(() => setSelectedCommand(null), []);
   const selected = selectedCommand ? commandByName.get(selectedCommand) ?? null : null;
   const pageMeta = PAGES[page];
-  const implemented = new Set<PageId>(['live', 'console', 'watch', 'trace', 'tt', 'line', 'tasks', 'overview', 'catalog']);
+  const implemented = new Set<PageId>(['live', 'console', 'watch', 'trace', 'tt', 'line', 'tasks', 'classes', 'hotswap', 'runtime', 'profiler', 'overview', 'catalog']);
   const isPlaceholder = !implemented.has(page);
 
   return (
@@ -155,6 +159,10 @@ function AppShell() {
           </div>
           {page === 'tt' ? <TtPage /> : null}
           {page === 'line' ? <LinePage /> : null}
+          {page === 'classes' ? <ClassesPage /> : null}
+          {page === 'hotswap' ? <HotswapPage /> : null}
+          {page === 'runtime' ? <RuntimePage /> : null}
+          {page === 'profiler' ? <ProfilerPage /> : null}
           {page === 'tasks' ? <TasksPage onNavigate={navigate} /> : null}
         </main>
       </div>

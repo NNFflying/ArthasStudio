@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, Cpu, History, ListTodo, RefreshCw, Square, Trash2, Waypoints, ScanLine, Gauge, Terminal } from 'lucide-react';
+import { Activity, Cpu, Flame, History, ListTodo, RefreshCw, Square, Trash2, Waypoints, ScanLine, Gauge, Terminal } from 'lucide-react';
 import { useConnection } from '../state/ConnectionContext';
 import { isCountableEvent, normalizeTaskStatus, useTasks, type ObsTask } from '../state/TaskContext';
 import { formatClock, formatDurationMs } from '../lib/format';
@@ -16,7 +16,8 @@ const KIND_META: Record<string, { label: string; icon: typeof Activity; page: Pa
   tt: { label: '时空隧道', icon: History, page: 'tt' },
   line: { label: '源码行探针', icon: ScanLine, page: 'line' },
   dashboard: { label: '实时监控', icon: Gauge, page: 'live' },
-  console: { label: 'Arthas 终端', icon: Terminal, page: 'console' }
+  console: { label: 'Arthas 终端', icon: Terminal, page: 'console' },
+  profiler: { label: '性能分析', icon: Flame, page: 'profiler' }
 };
 
 function kindMeta(kind: string) {

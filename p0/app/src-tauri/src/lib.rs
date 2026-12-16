@@ -22,6 +22,206 @@ pub struct ArthasHttpResponse {
     body: String,
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ArthasArtifact {
+    status: u16,
+    size: usize,
+    content_type: String,
+    data_base64: String,
+}
+
+fn base64_encode(bytes: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(((bytes.len() + 2) / 3) * 4);
+    let mut i = 0;
+    while i + 3 <= bytes.len() {
+        let n = ((bytes[i] as u32) << 16) | ((bytes[i + 1] as u32) << 8) | bytes[i + 2] as u32;
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push(TABLE[((n >> 6) & 63) as usize] as char);
+        out.push(TABLE[(n & 63) as usize] as char);
+        i += 3;
+    }
+    let rem = bytes.len() - i;
+    if rem == 1 {
+        let n = (bytes[i] as u32) << 16;
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push('=');
+        out.push('=');
+    } else if rem == 2 {
+        let n = ((bytes[i] as u32) << 16) | ((bytes[i + 1] as u32) << 8);
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push(TABLE[((n >> 6) & 63) as usize] as char);
+        out.push('=');
+    }
+    out
+}
+
+fn encode_url_path_segment(segment: &str) -> String {
+    let mut out = String::new();
+    for b in segment.as_bytes() {
+        let c = *b as char;
+        if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.' | '~') {
+            out.push(c);
+        } else {
+            out.push_str(&format!("%{:02X}", b));
+        }
+    }
+    out
+}
+
+/// Validate that an artifact path is a flat file under arthas-output/ (no traversal, no nested dirs).
+fn validate_artifact_path(path: &str) -> Result<String, String> {
+    let normalized = path.trim().replace('\\', "/");
+    let trimmed = normalized.trim_start_matches('/');
+    let rest = trimmed
+        .strip_prefix("arthas-output/")
+        .ok_or_else(|| "仅支持下载 arthas-output/ 目录下的文件；其他路径请复制后在目标主机获取".to_string())?;
+    if rest.is_empty() || rest.contains('/') || rest.contains("..") || rest.contains(':') {
+        return Err("仅支持 arthas-output/ 下的单层文件（不支持子目录或路径穿越）".to_string());
+    }
+    Ok(rest.to_string())
+}
+
+fn read_http_response_with_headers<R: BufRead>(reader: &mut R) -> Result<(u16, String, Vec<u8>), String> {
+    let mut status_line = Vec::new();
+    let read = reader.read_until(b'\n', &mut status_line).map_err(map_read_error)?;
+    if read == 0 {
+        return Err("Arthas 返回了空响应".to_string());
+    }
+    let status_text = String::from_utf8_lossy(&status_line);
+    let mut parts = status_text.split_whitespace();
+    let protocol = parts.next().unwrap_or("");
+    if !protocol.starts_with("HTTP/") {
+        return Err(format!("无效的 HTTP 响应：{}", status_text.trim()));
+    }
+    let status: u16 = parts
+        .next()
+        .ok_or_else(|| format!("无效的 HTTP 状态行：{}", status_text.trim()))?
+        .parse()
+        .map_err(|_| format!("无效的 HTTP 状态行：{}", status_text.trim()))?;
+
+    let mut content_length: Option<usize> = None;
+    let mut chunked = false;
+    let mut content_type = String::new();
+    let mut header_bytes = status_line.len();
+    loop {
+        let mut line = Vec::new();
+        let read = reader.read_until(b'\n', &mut line).map_err(map_read_error)?;
+        if read == 0 {
+            break;
+        }
+        header_bytes += read;
+        if header_bytes > MAX_HEADER_BYTES {
+            return Err("Arthas 响应头过大".to_string());
+        }
+        let text = String::from_utf8_lossy(&line);
+        let trimmed = text.trim_end_matches(['\r', '\n']);
+        if trimmed.is_empty() {
+            break;
+        }
+        if let Some((name, value)) = trimmed.split_once(':') {
+            let name_lower = name.trim().to_ascii_lowercase();
+            let value_trimmed = value.trim();
+            match name_lower.as_str() {
+                "content-length" => content_length = value_trimmed.parse::<usize>().ok(),
+                "transfer-encoding" => {
+                    chunked = value_trimmed.to_ascii_lowercase().split(',').any(|part| part.trim() == "chunked");
+                }
+                "content-type" => content_type = value_trimmed.to_string(),
+                _ => {}
+            }
+        }
+    }
+
+    let body = if chunked {
+        read_chunked(reader)?
+    } else if let Some(length) = content_length {
+        if length > MAX_BODY_BYTES {
+            return Err("响应超过 16 MiB 上限".to_string());
+        }
+        let mut buf = vec![0u8; length];
+        reader.read_exact(&mut buf).map_err(|e| {
+            if e.kind() == ErrorKind::UnexpectedEof {
+                "响应不完整：连接提前关闭".to_string()
+            } else {
+                map_read_error(e)
+            }
+        })?;
+        buf
+    } else {
+        let mut buf = Vec::new();
+        let mut limited = reader.take((MAX_BODY_BYTES + 1) as u64);
+        limited.read_to_end(&mut buf).map_err(map_read_error)?;
+        if buf.len() > MAX_BODY_BYTES {
+            return Err("响应超过 16 MiB 上限".to_string());
+        }
+        buf
+    };
+    Ok((status, content_type, body))
+}
+
+fn http_get_bytes(base_url: &str, path: &str, timeout_ms: u64) -> Result<(u16, String, Vec<u8>), String> {
+    let parsed = parse_base_url(base_url)?;
+    let deadline = Instant::now() + Duration::from_millis(timeout_ms);
+    let addrs: Vec<_> = parsed
+        .address
+        .to_socket_addrs()
+        .map_err(|e| format!("无法解析地址 {}：{e}", parsed.address))?
+        .collect();
+    let mut stream: Option<TcpStream> = None;
+    let mut last_err: Option<std::io::Error> = None;
+    for addr in addrs {
+        let remaining = remaining_timeout(&deadline)?;
+        match TcpStream::connect_timeout(&addr, remaining.min(Duration::from_millis(4000))) {
+            Ok(s) => { stream = Some(s); break; }
+            Err(e) => last_err = Some(e),
+        }
+    }
+    let mut stream = stream
+        .ok_or_else(|| map_connect_error(last_err, &parsed.address, base_url.trim()))?;
+    let request = format!(
+        "GET {} HTTP/1.1\r\nHost: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+        path, parsed.authority
+    );
+    stream
+        .set_write_timeout(Some(remaining_timeout(&deadline)?))
+        .map_err(map_read_error)?;
+    stream.write_all(request.as_bytes()).map_err(map_read_error)?;
+    stream.flush().map_err(map_read_error)?;
+    stream
+        .set_read_timeout(Some(remaining_timeout(&deadline)?))
+        .map_err(map_read_error)?;
+    let mut reader = BufReader::new(stream);
+    read_http_response_with_headers(&mut reader)
+}
+
+#[tauri::command]
+async fn arthas_get_artifact(base_url: String, path: String) -> Result<ArthasArtifact, String> {
+    let file = validate_artifact_path(&path)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let parsed = parse_base_url(&base_url)?;
+        let base_path = parsed.path.trim_end_matches("/api");
+        let url_path = if base_path.is_empty() {
+            format!("/arthas-output/{}", encode_url_path_segment(&file))
+        } else {
+            format!("{}/arthas-output/{}", base_path, encode_url_path_segment(&file))
+        };
+        let (status, content_type, bytes) = http_get_bytes(&base_url, &url_path, 30_000)?;
+        Ok(ArthasArtifact {
+            status,
+            size: bytes.len(),
+            content_type,
+            data_base64: base64_encode(&bytes),
+        })
+    })
+    .await
+    .map_err(|e| format!("内部任务失败：{e}"))?
+}
+
 #[tauri::command]
 async fn arthas_post(
     base_url: String,
@@ -423,6 +623,22 @@ fn find_jdk_tool(tool: &str) -> Option<PathBuf> {
     None
 }
 
+fn find_boot_jar_beside(exe_dir: &Path) -> Option<PathBuf> {
+    let candidates = [
+        exe_dir.join("resources").join("arthas-boot.jar"),
+        exe_dir.join("arthas-boot.jar"),
+        exe_dir.join("tools").join("arthas-boot.jar"),
+        exe_dir
+            .join("..")
+            .join("..")
+            .join("..")
+            .join("..")
+            .join("tools")
+            .join("arthas-boot.jar"),
+    ];
+    candidates.into_iter().find(|path| path.is_file())
+}
+
 fn find_boot_jar() -> Option<PathBuf> {
     if let Ok(value) = std::env::var("ARTHAS_STUDIO_BOOT_JAR") {
         let path = PathBuf::from(value.trim());
@@ -430,22 +646,19 @@ fn find_boot_jar() -> Option<PathBuf> {
             return Some(path);
         }
     }
-    let mut candidates: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            candidates.push(dir.join("tools").join("arthas-boot.jar"));
-            candidates.push(dir.join("arthas-boot.jar"));
-            // p0/app/src-tauri/target/debug -> p0/tools/arthas-boot.jar
-            candidates.push(
-                dir.join("..")
-                    .join("..")
-                    .join("..")
-                    .join("..")
-                    .join("tools")
-                    .join("arthas-boot.jar"),
-            );
+            if let Some(found) = find_boot_jar_beside(dir) {
+                return Some(found);
+            }
         }
     }
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    candidates.push(
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("resources")
+            .join("arthas-boot.jar"),
+    );
     candidates.push(
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("..")
@@ -455,6 +668,7 @@ fn find_boot_jar() -> Option<PathBuf> {
     );
     if let Ok(cwd) = std::env::current_dir() {
         candidates.push(cwd.join("tools").join("arthas-boot.jar"));
+        candidates.push(cwd.join("resources").join("arthas-boot.jar"));
         candidates.push(cwd.join("..").join("tools").join("arthas-boot.jar"));
     }
     candidates.into_iter().find(|path| path.is_file())
@@ -883,6 +1097,7 @@ pub fn run() {
         .manage(AttachManager::default())
         .invoke_handler(tauri::generate_handler![
             arthas_post,
+            arthas_get_artifact,
             list_java_processes,
             attach_jvm,
             shutdown_app
@@ -981,6 +1196,35 @@ mod tests {
         assert_eq!(list[3].args, "--server.port=9090 --flag");
         assert_eq!(list[4].pid, 999);
         assert_eq!(list[4].kind, "unknown");
+    }
+
+    #[test]
+    fn finds_boot_jar_in_resource_layout() {
+        let dir = std::env::temp_dir().join(format!("arthas-studio-test-{}", std::process::id()));
+        let resources = dir.join("resources");
+        std::fs::create_dir_all(&resources).unwrap();
+        let jar = resources.join("arthas-boot.jar");
+        std::fs::write(&jar, b"test").unwrap();
+        let found = find_boot_jar_beside(&dir);
+        assert_eq!(found.as_deref(), Some(jar.as_path()));
+        let _ = std::fs::remove_dir_all(&dir);
+        // Missing resource dir still looks at sibling tools/ (no panic)
+        assert!(find_boot_jar_beside(&dir).is_none());
+    }
+
+    #[test]
+    fn encodes_base64_and_artifact_paths() {
+        assert_eq!(base64_encode(b""), "");
+        assert_eq!(base64_encode(b"f"), "Zg==");
+        assert_eq!(base64_encode(b"fo"), "Zm8=");
+        assert_eq!(base64_encode(b"foo"), "Zm9v");
+        assert_eq!(base64_encode(b"hello world"), "aGVsbG8gd29ybGQ=");
+        assert_eq!(validate_artifact_path("arthas-output/a.jfr").unwrap(), "a.jfr");
+        assert_eq!(validate_artifact_path("arthas-output\\b.jfr").unwrap(), "b.jfr");
+        assert!(validate_artifact_path("../secret").is_err());
+        assert!(validate_artifact_path("arthas-output/sub/a.jfr").is_err());
+        assert!(validate_artifact_path("other/a.jfr").is_err());
+        assert_eq!(encode_url_path_segment("a b.jfr"), "a%20b.jfr");
     }
 
     #[test]

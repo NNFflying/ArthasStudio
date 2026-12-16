@@ -250,6 +250,89 @@ for (const f of ['p2-trace.png', 'p2-stack.png', 'p2-tt.png', 'p2-line.png', 'p2
 }
 check(fs.existsSync(path.join(ART, 'p2-verification.md')), 'P2 verification report exists (artifacts/p2-verification.md)');
 
+// ---------- P3: class browser, hotswap, runtime ----------
+for (const f of ['lib/p3.ts', 'pages/ClassesPage.tsx', 'pages/HotswapPage.tsx', 'pages/RuntimePage.tsx']) {
+  check(fs.existsSync(path.join(appSrc, f)), 'P3 module exists: ' + f);
+}
+const p3Lib = fs.readFileSync(path.join(appSrc, 'lib', 'p3.ts'), 'utf8');
+check(
+  ['buildScCommand', 'buildSmCommand', 'buildJadCommand', 'buildDumpCommand', 'buildMcCommand', 'buildRetransformApplyCommand', 'buildRedefineCommand', 'buildResetCommand', 'buildThreadCommand', 'buildMemoryCommand', 'buildHeapdumpCommand', 'buildVmoptionCommand'].every((t) => p3Lib.includes(t)),
+  'P3 command builders cover sc/sm/jad/dump/mc/retransform/redefine/reset/thread/memory/heapdump/vmoption'
+);
+check(
+  ['readScClasses', 'readSmMethods', 'readJad', 'readDumpFiles', 'readMc', 'readRetransform', 'readRedefine', 'readReset', 'readThreads', 'readMemory', 'readHeapdump', 'readVmOptions'].every((t) => p3Lib.includes(t)),
+  'P3 event parsers cover all runtime/class/hotswap events'
+);
+const classesSrc = fs.readFileSync(path.join(appSrc, 'pages', 'ClassesPage.tsx'), 'utf8');
+check(classesSrc.includes('runSc') && classesSrc.includes('runSm') && classesSrc.includes('runJad') && classesSrc.includes('jad-line'), 'Classes page renders sc list, sm methods and jad source with line numbers');
+const hotswapSrc = fs.readFileSync(path.join(appSrc, 'pages', 'HotswapPage.tsx'), 'utf8');
+check(
+  ['normalizePath', 'loadJad', 'runDump', 'runMc', 'doApply', 'deleteEntry', 'deleteAllEntries', 'triggerAgain', 'doReset', '请输入类简名', '不可恢复', 'reset 无效'].every((t) => hotswapSrc.includes(t)),
+  'Hotswap wizard covers jad/dump/mc/retransform/redefine/rollback/reset with class-name confirmation and path normalization'
+);
+const runtimeSrc = fs.readFileSync(path.join(appSrc, 'pages', 'RuntimePage.tsx'), 'utf8');
+check(
+  ['runThread', 'runMemory', 'runHeapdump', 'runOptions', 'saveOption', 'threadDetail', 'runtime-thread-detail', 'is-app-frame', 'initSession'].every((t) => runtimeSrc.includes(t)),
+  'Runtime page covers thread list/stack detail, memory pools, heapdump and vmoption edit with confirm'
+);
+const navP3 = fs.readFileSync(path.join(appSrc, 'navigation.tsx'), 'utf8');
+check(
+  ["classes: { id: 'classes'", "hotswap: { id: 'hotswap'", "runtime: { id: 'runtime'"].every((t) => navP3.includes(t)) && !/classes: \{[^}]*placeholder/.test(navP3) && !/hotswap: \{[^}]*placeholder/.test(navP3) && !/runtime: \{[^}]*placeholder/.test(navP3),
+  'classes/hotswap/runtime are no longer placeholders'
+);
+for (const f of ['p3-classes.png', 'p3-hotswap.png', 'p3-memory.png', 'p3-threads.png', 'p3-vmoptions.png']) {
+  check(fs.existsSync(path.join(ART, f)), 'P3 real Tauri screenshot exists: ' + f);
+}
+check(fs.existsSync(path.join(ART, 'p3-verification.md')), 'P3 verification report exists (artifacts/p3-verification.md)');
+
+// ---------- P4: JFR + Profiler ----------
+for (const f of ['lib/p4.ts', 'pages/ProfilerPage.tsx']) {
+  check(fs.existsSync(path.join(appSrc, f)), 'P4 module exists: ' + f);
+}
+const p4Lib = fs.readFileSync(path.join(appSrc, 'lib', 'p4.ts'), 'utf8');
+check(
+  ['buildJfrCommand', 'parseJfrOutput', 'readJfrEvents', 'buildProfilerStartCommand', 'buildProfilerStopCommand', 'buildProfilerStatusCommand', 'execFailureMessage', 'parseCollapsed', 'buildFlameTree', 'flattenFlameNodes', 'parseMarkdownHotspots'].every((t) => p4Lib.includes(t)),
+  'P4 library covers JFR command/output parsing and profiler command/report helpers'
+);
+const profilerSrc = fs.readFileSync(path.join(appSrc, 'pages', 'ProfilerPage.tsx'), 'utf8');
+check(
+  ['runJfrAction', 'refreshJfr', 'fetchJfrFile', 'getArthasArtifact', 'runProfilerCheck', 'runProfilerStart', 'runProfilerStop', 'p4-flame', 'Markdown 热点', '--all-user', '--dumponexit'].every((t) => profilerSrc.includes(t)),
+  'Profiler page covers JFR start/status/dump/stop, artifact download, profiler controls and built-in flame/md report'
+);
+check(
+  libRs.includes('fn arthas_get_artifact') && libRs.includes('validate_artifact_path') && /generate_handler!\[[\s\S]*?arthas_get_artifact[\s\S]*?\]/.test(libRs),
+  'Rust backend registers arthas_get_artifact with path validation'
+);
+check(arthasTs.includes("'arthas_get_artifact'") && arthasTs.includes('getArthasArtifact'), 'frontend transport exposes getArthasArtifact');
+const navP4 = fs.readFileSync(path.join(appSrc, 'navigation.tsx'), 'utf8');
+check(navP4.includes("profiler: { id: 'profiler'") && !/profiler: \{[^}]*placeholder/.test(navP4), 'profiler page is no longer a placeholder');
+for (const f of ['p4-jfr.png', 'p4-profiler.png']) {
+  check(fs.existsSync(path.join(ART, f)), 'P4 real Tauri screenshot exists: ' + f);
+}
+check(fs.existsSync(path.join(ART, 'p4-verification.md')), 'P4 verification report exists (artifacts/p4-verification.md)');
+
+// ---------- P5: packaging / release engineering ----------
+const confJson = readJson(path.join(srcTauri, 'tauri.conf.json'));
+check(
+  Array.isArray(confJson.bundle?.resources) && confJson.bundle.resources.includes('resources/arthas-boot.jar'),
+  'bundle includes resources/arthas-boot.jar'
+);
+check(
+  typeof confJson.bundle?.shortDescription === 'string' && confJson.bundle.shortDescription.length > 10 &&
+    typeof confJson.bundle?.longDescription === 'string' && confJson.bundle.longDescription.length > 30 &&
+    confJson.bundle?.publisher === 'Arthas Studio',
+  'bundle metadata (publisher/short/long description) is set'
+);
+check(fs.existsSync(path.join(srcTauri, 'resources', 'arthas-boot.jar')), 'bundled arthas-boot.jar resource file exists');
+check(libRs.includes('fn find_boot_jar_beside') && /exe_dir\s*\n?\s*\.join\("resources"\)/.test(libRs), 'Rust boot-jar lookup prefers the bundled resources/ dir');
+check(fs.existsSync(path.join(srcTauri, 'target', 'release', 'arthas-studio.exe')), 'release build exe exists (target/release/arthas-studio.exe)');
+check(fs.existsSync(path.join(srcTauri, 'target', 'release', 'resources', 'arthas-boot.jar')), 'release build copies arthas-boot.jar into target/release/resources');
+const installerPath = path.join(srcTauri, 'target', 'release', 'bundle', 'nsis', 'Arthas Studio_0.1.0_x64-setup.exe');
+check(fs.existsSync(installerPath), 'NSIS installer built (Arthas Studio_0.1.0_x64-setup.exe)');
+check(fs.existsSync(path.join(ART, 'p5-verification.md')), 'P5 verification report exists (artifacts/p5-verification.md)');
+check(fs.existsSync(path.join(ART, 'p5-release-live.png')), 'P5 release screenshot exists (artifacts/p5-release-live.png)');
+check(fs.existsSync(path.join(P0, 'artifacts', 'release', 'Arthas Studio_0.1.0_x64-setup.exe')), 'installer copy exists under artifacts/release');
+
 for (const p of passes) console.log('PASS  ' + p);
 for (const i of issues) console.log('FAIL  ' + i);
 console.log('---');

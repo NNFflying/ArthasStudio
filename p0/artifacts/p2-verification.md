@@ -52,7 +52,7 @@
 | 前端构建 `tsc --noEmit && vite build` | 通过；JS 约 515 KB（gzip 约 131 KB），CSS 约 102 KB |
 | Tauri 调试构建 `tauri build --debug --no-bundle` | 退出码 0；`app/src-tauri/target/debug/arthas-studio.exe` 约 **205.6 MB**（debug，GNU 链接） |
 | Rust 单测 `cargo test --lib` | **7 passed / 0 failed** |
-| 全量验收 `node probe/verify.mjs` | **110 PASS / 0 FAIL**（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23） |
+| 全量验收 `node probe/verify.mjs`（P2 阶段） | **110 PASS / 0 FAIL**（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23）；P4 完成后累计 136 PASS |
 | 演示 JAR | 本轮工作区 `demo-app/target/demo-app.jar` 曾被清理，已用 Maven 离线重建（1,004,881 字节）并用于真机验收 |
 
 ## 5. 实测发现与范围边界

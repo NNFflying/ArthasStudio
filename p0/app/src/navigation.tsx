@@ -60,34 +60,10 @@ export const PAGES: Record<PageId, PageMeta> = {
   trace: { id: 'trace', label: '链路分析', navLabel: '链路分析', en: 'trace · stack', phase: 'P2', icon: Waypoints },
   tt: { id: 'tt', label: '时空隧道', navLabel: '时空隧道', en: 'tt · record / replay', phase: 'P2', icon: History },
   line: { id: 'line', label: '源码行探针', navLabel: '源码行探针', en: 'line · list-lines', phase: 'P2', icon: ScanLine },
-  classes: {
-    id: 'classes', label: '类浏览器', navLabel: '类浏览器', en: 'sc · sm · jad', phase: 'P3', icon: BookOpen,
-    placeholder: {
-      description: future('P3') + ' 类浏览器将合并 sc 搜索、sm 方法列表、jad 反编译与快捷诊断入口。',
-      commands: ['sc', 'sm', 'jad', 'dump']
-    }
-  },
-  hotswap: {
-    id: 'hotswap', label: '热更新工作台', navLabel: '热更新工作台', en: 'retransform', phase: 'P3', icon: Zap,
-    placeholder: {
-      description: future('P3') + ' 6 步发布向导将覆盖反编译、编辑、mc 编译、校验、retransform/redefine 与条目回滚。',
-      commands: ['jad', 'mc', 'retransform', 'redefine', 'reset', 'dump']
-    }
-  },
-  runtime: {
-    id: 'runtime', label: '线程与内存', navLabel: '线程与内存', en: 'thread · memory · heapdump', phase: 'P3', icon: Cpu,
-    placeholder: {
-      description: future('P3') + ' 线程表、状态摘要、栈抽屉、内存池条带图与堆转储将在此呈现。',
-      commands: ['thread', 'memory', 'heapdump', 'jvm', 'vmoption']
-    }
-  },
-  profiler: {
-    id: 'profiler', label: '性能分析', navLabel: '性能分析', en: 'profiler · jfr', phase: 'P4', icon: Flame,
-    placeholder: {
-      description: future('P4') + ' Profiler 将内置火焰图/调用树/Markdown 报告，JFR 管理记录并下载 .jfr。',
-      commands: ['profiler', 'jfr']
-    }
-  },
+  classes: { id: 'classes', label: '类浏览器', navLabel: '类浏览器', en: 'sc · sm · jad', phase: 'P3', icon: BookOpen },
+  hotswap: { id: 'hotswap', label: '热更新工作台', navLabel: '热更新工作台', en: 'retransform · mc', phase: 'P3', icon: Zap },
+  runtime: { id: 'runtime', label: '线程与内存', navLabel: '线程与内存', en: 'thread · memory · heapdump · vmoption', phase: 'P3', icon: Cpu },
+  profiler: { id: 'profiler', label: '性能分析', navLabel: '性能分析', en: 'jfr · profiler', phase: 'P4', icon: Flame },
   tasks: { id: 'tasks', label: '任务中心', navLabel: '任务中心', en: 'session pool · interrupt_job', phase: 'P2', icon: ListTodo }
 };
 

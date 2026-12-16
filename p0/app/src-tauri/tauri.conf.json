@@ -29,6 +29,10 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "Arthas Studio",
+    "shortDescription": "Modern desktop workbench for Arthas: live JVM monitor, embedded terminal, watch/trace/tt/line, JFR/Profiler.",
+    "longDescription": "Arthas Studio wraps Arthas into a modern GUI: pick a running JVM at startup, auto-attach Arthas, watch live JVM charts, run commands in an embedded terminal, and use dedicated workbenches for watch, trace/stack, tt, line, classes, hotswap, runtime, JFR and profiler.",
+    "resources": ["resources/arthas-boot.jar"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

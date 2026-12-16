@@ -6,6 +6,9 @@
 > **P1.5 补充**：启动时图形化选择正在运行的 Java 进程并自动 Attach 后直接监控；进入工作台后可随时手动切换其他运行中的 JVM。
 > **P1.6 补充**：内存池固定顺序（Eden → Survivor → Old → Metaspace）并支持条形/柱状图切换；侧栏新增“关闭程序”按钮，确认后停止 Arthas 并退出软件。
 > **P2 交付**：watch / trace+stack / tt / line 专用观测工作台与多会话任务中心（每个任务独立 Arthas 会话，离开页面不中断）。
+> **P3 交付**：类浏览器（sc/sm/jad）、热更新工作台（jad/dump/mc 提交/retransform/redefine 确认/条目回滚/reset）、线程与内存（thread/memory/heapdump/vmoption）。
+> **P4 交付**：性能分析页——JFR 记录管理（start/status/dump/stop、活跃记录表、arthas-output 产物经 Rust 后端下载）与 Profiler（参数表单、状态、collapsed 内置火焰图 / Markdown 热点解析；Windows 平台限制如实展示）。
+> **P5 交付（发布工程化）**：`arthas-boot.jar` 打包为 Tauri 资源并由后端优先从 `resources/` 查找；release 构建（20.92 MB）与 NSIS 安装包（4.25 MB）构建、静默安装/卸载、已安装应用真机自动附加验证。
 
 ## P1 结果一览（本轮新增）
 
@@ -23,12 +26,18 @@
 | 时空隧道（P2） | tt -t 录制 → 记录表（INDEX/时间/耗时/RET/对象/方法）→ 详情（tt -i）→ 观察表达式（tt -w，对象树）→ 重放确认（ThreadLocal 提示、replay-times/interval）→ 删除单条 / 清空全部 |
 | 源码行探针（P2） | line --list-lines 发现可插桩行 → 方法签名分组与行号 Chips 多选 → 表达式/条件/展开层级/--stack → 命中流与对象树 |
 | 任务中心（P2） | 活动/历史页签、汇总卡、后台任务持续运行、查看结果、停止、全部停止、移除/清理历史；顶栏显示活动任务数 |
+| 类浏览器（P3） | `sc` 搜索（通配/完整类名、-d/-f/-E/-c/-n）→ 类概览（父类/接口/CodeSource/ClassLoader/字段）；`sm -d` 方法签名列表；`jad --source-only` 反编译按行号展示并高亮映射行、复制源码 |
+| 热更新工作台（P3） | 4 步向导：选目标 → 反编译 + dump 备份 → mc 编译/应用路径 → 校验确认（输入类简名）并应用 retransform/redefine；retransform 条目表支持删除、--deleteAll、--classPattern 重新触发；reset 二次确认；Windows 路径自动转正斜杠 |
+| 线程与内存（P3） | 线程（`thread -n/--state/-b/--all/id`、状态统计、列表筛选、栈详情应用帧高亮、后台持续采样）；内存池（memory 固定顺序）；堆转储 heapdump（独立会话、最长 90s、--live）；VM 选项 vmoption（列表/筛选/修改确认） |
+| 性能分析（P4） | JFR：start（名称/时长/输出/延迟/配置/maxage/maxsize/dumponexit）、dump、stop、活跃记录表与 jfr 输出解析、`arthas-output/` 文件经 Rust `arthas_get_artifact` 下载；Profiler：事件/间隔/时长/格式（8 种）/输出文件/-I/-X/-t/--all-user/--norm/-s/--total、启动/停止生成报告/检查状态、collapsed 内置火焰图（Total/Self/占比热力条）、md 热点表、平台不支持时的真实错误提示 |
+| 发布工程化（P5） | `arthas-boot.jar` 打入 `src-tauri/resources/` 并在 `bundle.resources` 声明；后端优先从 exe 同目录 `resources/` 查找 jar；release 构建 20.92 MB、NSIS 安装包 4.25 MB；已验证静默安装/卸载与安装后自动附加 JVM |
 | 内嵌 Arthas 终端 | 同步命令走 `exec` 并按事件类型结构化渲染（version/memory/jvm/dashboard/thread/trace/watch/stack/monitor/tt/jad/sc/sysprop…）；原始事件可展开 |
 | 流式观测会话 | `watch` / `trace` / `stack` / `monitor` / `tt -t` / 无 `-n` 的 `dashboard` 自动 `init_session → async_exec → pull_results`；可停止（实测约 0.3–0.4s 收敛）、异常时 interrupt + close 清理 |
 | 终端交互 | 命令历史（↑/↓）、快捷命令、watch/trace 示例、复制命令、Ctrl+L 清屏、本地 `clear/cls`、事件计数与耗时 |
 | 真机验证 | Tauri 2 调试窗口 + WebView2 CDP 实测：浅/深主题、1100×720 窄窗无横向溢出、启动选择/手动切换/关闭清理、0 console error；截图见 `artifacts/p1-*.png` |
-| 自动校验 | `node probe/verify.mjs` → **110 PASS / 0 FAIL** |
-| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（P1/P1.5/P1.6 逐项）+ [artifacts/p2-verification.md](artifacts/p2-verification.md)（P2 观测工作台与任务中心） |
+| 自动校验 | `node probe/verify.mjs` → **146 PASS / 0 FAIL** |
+| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（P1/P1.5/P1.6）+ [p2](artifacts/p2-verification.md)（P2）+ [p3](artifacts/p3-verification.md)（P3）+ [p4](artifacts/p4-verification.md)（P4）+ [p5](artifacts/p5-verification.md)（P5 发布工程化） |
+| 安装包 | [artifacts/release/Arthas Studio_0.1.0_x64-setup.exe](artifacts/release/Arthas%20Studio_0.1.0_x64-setup.exe)（4.25 MB，NSIS x64） |
 
 **如何运行 P1（在 `p0/` 目录执行）**
 
@@ -46,9 +55,23 @@ powershell -ExecutionPolicy Bypass -File app/scripts/run-debug.ps1
 - 手动连接已有 Arthas：选择器底部“手动连接已有 Arthas”或顶栏连接胶囊，默认地址 `http://127.0.0.1:8563`。
 - 进入“实时监控”查看真实 dashboard 图表；内存池卡右上角可在「条形 / 柱状图」之间切换（偏好保存在本地），顺序固定为 Eden → Survivor(S1/S2) → Old → Metaspace → Compressed Class Space → CodeHeap/CodeCache（G1 只返回一个 Survivor 池时显示一根 Survivor 柱）。进入“Arthas 终端”可直接输入任意命令，或点击“watch 示例 / trace 示例”。
 - 侧栏底部「关闭程序」：确认后发送 `stop` 断开并停止当前连接的 Arthas（包括手动外部 Attach）与本应用托管实例、清理附加进程并退出软件；不会结束目标 Java 进程。注意与窗口 X 的区别：窗口 X 只停止本应用托管的 Arthas，外部手动 Attach 会保留。
+- P4 性能分析：侧栏「性能分析」→「JFR 记录」可 start/dump/stop 录制并下载 `arthas-output/` 下的 .jfr（经 Rust `arthas_get_artifact`，仅支持该目录下单层文件）；「Profiler」在 Linux/macOS 目标可采集并在 collapsed 格式下渲染内置火焰图，Windows 目标会如实显示 AsyncProfiler 不支持提示。
 - P2 观测工作台：侧栏「方法观测 / 链路分析 / 时空隧道 / 源码行探针」均带默认 P0 演示示例（`com.acme.demo.OrderService.createOrder`），点击启动即可；每个任务使用独立 Arthas 会话（`init_session → async_exec → pull_results`），离开页面不中断，可在「任务中心」或顶栏“任务 N”查看/停止；无 `-n` 时由桌面端 TTL（约 5 分钟）自动停止。TT 的记录详情/观察/删除/清空使用同步 exec，重放为变更操作会二次确认；实测 Arthas 4.3.6 的 trace 不支持 `-x`，Trace 构建器已移除该字段。
-- 重建桌面端（E 盘工具链）：`npm --prefix app run tauri -- build --debug --no-bundle`（需先设置 `CARGO_HOME` / `RUSTUP_HOME` 与 PATH，见 4.3）。
-- **P1/P1.5 边界**：只验证 debug + `--no-bundle`（GNU 工具链）；JVM 发现依赖本机 JDK 的 `jps`/`java`（查找顺序：`ARTHAS_STUDIO_JAVA_HOME` → `JAVA_HOME` → `PATH` → `E:\MyDevelopTool\jdk\<版本>\bin`；`run-debug.ps1` 已自动设置；`jps` 仅能发现当前用户有权限读取的本机 JVM，G1 仅返回单个 Survivor 池），`arthas-boot.jar` 可用 `ARTHAS_STUDIO_BOOT_JAR` 覆盖或保留在 `p0/tools/`；「关闭程序」按钮会停止当前连接的 Arthas（含外部 Attach），而窗口 X 仅停止本应用托管实例；强制结束应用进程/崩溃不会触发退出清理，可能残留托管 Arthas（重新选择同一进程可复用，或手动 stop）；HTTP 终端不是 PTY/TTY（`cls/keymap/jobs/kill/fg/bg/quit/plaintext/wc` 等限制仍在）；Basic Auth / HTTPS 未实现；同一时刻只托管一个自动附加实例、只允许一个流式观测会话；采样历史保存在内存（最多 180 点）；`run-debug.ps1` 会把约 36 MB 的 WebView2 实际数据放在 E 盘，但 Tauri/WebView2 仍会在 `C:\Users\<用户>\AppData\Local\dev.arthasstudio.desktop` 创建一个 0 字节占位目录（本次测试后已清理）。完整列表见验收记录第 5、6 节。
+- 重建桌面端（E 盘工具链，debug）：`npm --prefix app run tauri -- build --debug --no-bundle`（需先设置 `CARGO_HOME` / `RUSTUP_HOME` 与 PATH，见 4.3）。
+- **发布构建（release + 安装包）**：
+
+  ```powershell
+  # release 可执行文件（约 20.9 MB，含 resources/arthas-boot.jar）
+  npm --prefix app run tauri -- build --no-bundle
+
+  # NSIS 安装包（约 4.25 MB）
+  npm --prefix app run tauri -- build --bundles nsis
+  # 产物：p0/app/src-tauri/target/release/bundle/nsis/Arthas Studio_0.1.0_x64-setup.exe
+  # 交付副本：p0/artifacts/release/
+  ```
+
+  安装包可静默安装验证：`"Arthas Studio_0.1.0_x64-setup.exe" /S /D=E:\path\Arthas Studio`；卸载 `uninstall.exe /S`。安装后无需手动放置 `arthas-boot.jar`（已随 `resources/` 打包），但仍需目标机安装 JDK（`jps`/`java`）与 WebView2 Runtime。
+- **P1/P1.5 边界**：只验证 debug + `--no-bundle`（GNU 工具链）；JVM 发现依赖本机 JDK 的 `jps`/`java`（查找顺序：`ARTHAS_STUDIO_JAVA_HOME` → `JAVA_HOME` → `PATH` → `E:\MyDevelopTool\jdk\<版本>\bin`；`run-debug.ps1` 已自动设置；`jps` 仅能发现当前用户有权限读取的本机 JVM，G1 仅返回单个 Survivor 池），`arthas-boot.jar` 可用 `ARTHAS_STUDIO_BOOT_JAR` 覆盖或保留在 `p0/tools/`；「关闭程序」按钮会停止当前连接的 Arthas（含外部 Attach），而窗口 X 仅停止本应用托管实例；Profiler 在当前 Windows 目标不可用（AsyncProfiler 仅支持 Linux/Mac），需在 Linux/macOS 目标复测真实采集与火焰图；JFR 录制到期后 dump/stop 会返回真实错误；强制结束应用进程/崩溃不会触发退出清理，可能残留托管 Arthas（重新选择同一进程可复用，或手动 stop）；HTTP 终端不是 PTY/TTY（`cls/keymap/jobs/kill/fg/bg/quit/plaintext/wc` 等限制仍在）；Basic Auth / HTTPS 未实现；同一时刻只托管一个自动附加实例、只允许一个流式观测会话；采样历史保存在内存（最多 180 点）；`run-debug.ps1` 会把约 36 MB 的 WebView2 实际数据放在 E 盘，但 Tauri/WebView2 仍会在 `C:\Users\<用户>\AppData\Local\dev.arthasstudio.desktop` 创建一个 0 字节占位目录（本次测试后已清理）。完整列表见验收记录第 5、6 节。
 
 ## 1. P0 结果一览
 
@@ -61,7 +84,7 @@ powershell -ExecutionPolicy Bypass -File app/scripts/run-debug.ps1
 | 原生结构化事件 | **40** 条命令直接返回 JSON 事件（不是纯文本） |
 | 需要后续处理 | **12** 项：HTTP 不可用/TTY 专用 **7**、需客户端实现 **3**、目标环境受限/待复测 **2** |
 | 探针环境 | Arthas **4.3.6** · JDK **21.0.12.1** · Windows 11 · 本地 Attach（`arthas-boot --attach-only --http-port 8563`） |
-| 自动校验（P0–P2） | `node probe/verify.mjs` → **110 PASS / 0 FAIL** |
+| 自动校验（P0–P5） | `node probe/verify.mjs` → **146 PASS / 0 FAIL** |
 | Tauri 桌面验证 | GNU debug 构建通过（rustc 1.100.1 + GCC 16.2.0），真实窗口已启动并渲染（[tauri-window.png](artifacts/tauri-window.png)） |
 | 前端构建 | `tsc --noEmit && vite build` 通过；产物 `app/dist/` 支持通过 `file://` 直接离线打开 |
 
@@ -96,7 +119,7 @@ p0/
 │  ├─ CompileProbe.java            ← 供 mc 命令编译的样例源码
 │  ├─ run-probe.mjs                ← 端到端探针（启动 demo → Attach → API 自检 → 54 命令 → stop → 清理）
 │  ├─ build-matrix.mjs             ← 由原始结果生成能力矩阵、摘要与前端数据副本
-│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 = 110 项）
+│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 + P3 16 + P4 10 + P5 10 = 146 项）
 ├─ artifacts/                      ← 探针证据（共约 1.3 MB / 124 个文件）
 │  ├─ capability-matrix.json       ← 权威能力矩阵
 │  ├─ capability-summary.md        ← 54 行对照表 + 发现
@@ -105,6 +128,10 @@ p0/
 │  ├─ run-summary.json             ← 环境/生命周期/逐命令摘要
 │  ├─ p1-verification.md           ← P1/P1.5/P1.6 真机验收记录
 │  ├─ p2-verification.md           ← P2 观测工作台与任务中心真机验收记录
+│  ├─ p3-verification.md           ← P3 类浏览器/热更新/线程与内存真机验收记录
+│  ├─ p4-verification.md           ← P4 JFR/Profiler 真机验收记录
+│  ├─ p5-verification.md           ← P5 发布工程化真机验收记录
+│  ├─ release/                     ← NSIS 安装包交付副本（Arthas Studio_0.1.0_x64-setup.exe）
 │  ├─ p1-*.png                     ← P1 真机截图（实时监控浅/深/窄窗、终端、trace、连接弹窗、断线引导）
 │  ├─ raw/commands/<cmd>.json      ← 54 份逐命令原始请求/响应夹具（含 async session pulls）
 │  ├─ raw/help/_schema.json 等     ← 47 条命令 help 元数据原样数据
@@ -120,15 +147,19 @@ p0/
    │  ├─ lib/matrix.ts             ← 数据助手、风险/结论样式映射
    │  ├─ lib/arthas.ts             ← Tauri IPC 传输层（exec + init/async/pull/interrupt/close）
    │  ├─ lib/format.ts             ← 容量/耗时/GC/内存池/线程状态格式化
+   │  ├─ lib/observation.ts        ← P2 观测命令构建、OGNL 解析、统计与导出
+   │  ├─ lib/p3.ts                 ← P3 sc/sm/jad/dump/mc/retransform/redefine/reset/thread/memory/heapdump/vmoption 解析
+   │  ├─ lib/p4.ts                 ← P4 JFR/Profiler 命令构建、输出解析、火焰树与 Markdown 热点
    │  ├─ state/ConnectionContext.tsx ← 连接状态、自动探测、重连、断线重探
    │  ├─ state/LiveContext.tsx     ← dashboard 轮询、采样历史与事件解析
    │  ├─ state/JvmPickerContext.tsx ← 启动/手动切换 JVM 选择器状态、自动 Attach 与刷新
    │  ├─ components/               ← Sidebar、Topbar、CommandDrawer、CommandPalette、ConnectionForm、ConnectionDialog、JvmPickerDialog、CloseAppDialog、TimeSeriesChart
-   │  ├─ pages/                    ← LivePage、ConsolePage、OverviewPage、CatalogPage、PlaceholderPage
+   │  ├─ pages/                    ← LivePage、ConsolePage、WatchPage、TracePage、TtPage、LinePage、TasksPage、ClassesPage、HotswapPage、RuntimePage、ProfilerPage、OverviewPage、CatalogPage、PlaceholderPage
    │  ├─ styles/tokens.css         ← 设计 Token（浅/深主题）
    │  ├─ styles/app.css            ← 布局与组件样式
    │  └─ data/capability-matrix.json ← 构建时数据副本（由 build-matrix 同步）
    ├─ dist/                        ← 已构建静态产物（可离线双击打开）
+   ├─ src-tauri/resources/arthas-boot.jar ← 打包进安装包的 Arthas launcher（后端优先从此处查找）
    ├─ scripts/gen_icon_source.py   ← 纯标准库生成 1024×1024 图标源图
    └─ src-tauri/                   ← Tauri 2 配置、capabilities、Cargo 工程与 icons/
 ```
@@ -214,9 +245,9 @@ npm --prefix app run tauri -- build --debug --no-bundle
 
 **未验证 / 限制**
 
-- 只验证了 debug + `--no-bundle`；**release 构建与 MSI/NSIS 安装包打包未执行**（Tauri bundler 的工具下载/缓存默认可能写用户目录，GNU 目标打包兼容性也需单独验证）。
+- debug 与 **release + NSIS** 均已验证（release 20.92 MB / 安装包 4.25 MB，静默安装与卸载通过）；**MSI（WiX）未构建**，安装器未做代码签名，SmartScreen 可能提示未知发布者。
 - GNU 工具链不是 Tauri Windows 官方首推（官方为 MSVC）；`tauri dev`、release 优化构建与移动端尚未验证。
-- 双击 exe 直接运行时，WebView2 运行数据默认会写入 `%LOCALAPPDATA%\dev.arthasstudio.desktop`（普通应用运行时数据，非安装）；P1 应在应用内提供数据目录设置。本次测试数据目录放在 E 盘，C 盘测试目录已删除。
+- 双击 exe 直接运行时，WebView2 运行数据默认会写入 `%LOCALAPPDATA%\dev.arthasstudio.desktop`（普通应用运行时数据，非安装）；本次测试数据目录放在 E 盘，C 盘占位目录已清理。Tauri bundler 首次构建 NSIS 会把工具解压到 `%LOCALAPPDATA%\tauri`（约 6.9 MB）；本轮已移动到 `E:\MyDevelopTool\cache\tauri` 并仅保留指向 E 盘的目录联接，后续构建不再新增 C 盘数据。
 
 ## 5. 能力矩阵怎么读
 
