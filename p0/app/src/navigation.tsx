@@ -56,34 +56,10 @@ export const PAGES: Record<PageId, PageMeta> = {
   },
   overview: { id: 'overview', label: '协议基线', navLabel: '协议基线', en: 'Phase 0', icon: LayoutDashboard },
   catalog: { id: 'catalog', label: '命令目录', navLabel: '命令目录', en: '54 commands', icon: LibraryBig },
-  watch: {
-    id: 'watch', label: '方法观测', navLabel: '方法观测', en: 'watch', phase: 'P2', icon: Activity,
-    placeholder: {
-      description: future('P2') + ' Watch 将提供查询构建器、实时命中流、对象树与耗时统计。',
-      commands: ['watch']
-    }
-  },
-  trace: {
-    id: 'trace', label: '链路分析', navLabel: '链路分析', en: 'trace · stack', phase: 'P2', icon: Waypoints,
-    placeholder: {
-      description: future('P2') + ' Trace 将渲染调用树与热点聚合，Stack 将按线程分组展示调用路径。',
-      commands: ['trace', 'stack']
-    }
-  },
-  tt: {
-    id: 'tt', label: '时空隧道', navLabel: '时空隧道', en: 'tt', phase: 'P2', icon: History,
-    placeholder: {
-      description: future('P2') + ' TT 将支持录制列表、详情抽屉、观察表达式、重放与记录清理。',
-      commands: ['tt']
-    }
-  },
-  line: {
-    id: 'line', label: '源码行探针', navLabel: '源码行探针', en: 'line', phase: 'P2', icon: ScanLine,
-    placeholder: {
-      description: future('P2') + ' Line 将提供可插桩行发现、行号选择、入参与局部变量查看。',
-      commands: ['line']
-    }
-  },
+  watch: { id: 'watch', label: '方法观测', navLabel: '方法观测', en: 'watch · async session', phase: 'P2', icon: Activity },
+  trace: { id: 'trace', label: '链路分析', navLabel: '链路分析', en: 'trace · stack', phase: 'P2', icon: Waypoints },
+  tt: { id: 'tt', label: '时空隧道', navLabel: '时空隧道', en: 'tt · record / replay', phase: 'P2', icon: History },
+  line: { id: 'line', label: '源码行探针', navLabel: '源码行探针', en: 'line · list-lines', phase: 'P2', icon: ScanLine },
   classes: {
     id: 'classes', label: '类浏览器', navLabel: '类浏览器', en: 'sc · sm · jad', phase: 'P3', icon: BookOpen,
     placeholder: {
@@ -112,13 +88,7 @@ export const PAGES: Record<PageId, PageMeta> = {
       commands: ['profiler', 'jfr']
     }
   },
-  tasks: {
-    id: 'tasks', label: '任务中心', navLabel: '任务中心', en: 'session pool · interrupt_job', phase: 'P2', icon: ListTodo,
-    placeholder: {
-      description: future('P2') + ' 每个观测任务将绑定独立会话（init_session → async_exec → pull_results），可独立停止与复位。',
-      commands: ['session', 'monitor', 'tt', 'jobs', 'kill']
-    }
-  }
+  tasks: { id: 'tasks', label: '任务中心', navLabel: '任务中心', en: 'session pool · interrupt_job', phase: 'P2', icon: ListTodo }
 };
 
 export interface NavSection {
@@ -127,8 +97,9 @@ export interface NavSection {
 }
 
 export const NAV_SECTIONS: NavSection[] = [
-  { label: '工作台', items: ['live', 'console', 'overview', 'catalog'] },
+  { label: '工作台', items: ['live', 'console'] },
   { label: '在线诊断', items: ['watch', 'trace', 'tt', 'line'] },
-  { label: '类与运行时', items: ['classes', 'hotswap', 'runtime', 'profiler'] },
-  { label: '工作区', items: ['tasks'] }
+  { label: '工作区', items: ['tasks'] },
+  { label: '基线与目录', items: ['overview', 'catalog'] },
+  { label: '类与运行时', items: ['classes', 'hotswap', 'runtime', 'profiler'] }
 ];

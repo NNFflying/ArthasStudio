@@ -13,6 +13,7 @@
 Arthas Studio 是一个开源桌面应用，用 **Tauri 2**（Rust + React/TS）把 Alibaba Arthas 的诊断能力封装为图形界面：
 
 - **高频命令有结构化界面**：实时监控 dashboard、内嵌 Arthas 终端、`watch / trace / stack / monitor / tt / jad / sc` 等按事件类型渲染
+- **专用观测工作台（P2）**：watch / trace+stack / tt / line 各自有查询构建器、调用树/对象树/记录表/重放确认、独立会话任务管理
 - **长尾能力有原生命令**：54 条官方命令全部可用，命令台兜底
 - **真实数据驱动**：所有图表来自 Arthas HTTP API 事件，不生成模拟数据
 - **JVM 图形化选择**：启动时自动发现本机 Java 进程，选中后自动 Attach 并直接监控；进入后可随时切换
@@ -46,11 +47,49 @@ Arthas Studio 是一个开源桌面应用，用 **Tauri 2**（Rust + React/TS）
 - 线程状态分布条带、最忙线程表
 - GC 收集器累计次数/耗时、运行时信息（Java 版本/OS/CPU 核/运行时长）
 
+### 方法观测工作台（P2）
+
+- **查询构建器**：类名/方法名/条件表达式/观察表达式/变量 Chips/事件点（AtExit/AtExceptionExit）/高级参数树
+- **实时调用流**：推送式事件块、异常/耗时/关键字筛选、JSON/CSV 导出
+- **对象树查看器**：watch 事件 `value` 的多级 OGNL 树展开
+- **耗时直方图**与 min/avg/P95/max 统计
+
+### 链路分析工作台（P2）
+
+- **Trace 模式**：调用树按耗时条树渲染（异常节点红色标记、throw 标记）、热点聚合 Top
+- **Stack 模式**：按线程分组展示、过滤、应用帧高亮、复制调用栈
+- **顶栏流式工具条**：脉冲状态 + 事件计数 + 已运行时间 + 自动停止倒计时 + 停止按钮
+
+### 时空隧道工作台（P2）
+
+- **录制**：`tt -t` 录制调用现场
+- **记录表**：INDEX / 异常 / 耗时 / RET / 对象 / 方法
+- **详情查看**（`tt -i`）→  objetos 树展开
+- **观察表达式**（`tt -w`）独立会话流式运行
+- **重放**（`tt -p`）二次确认（ThreadLocal 丢失提示、replay-times/interval）
+- **删除单条 / 清空全部**
+
+### 源码行探针工作台（P2）
+
+- **`-keys --list-lines`**：发现可插桩行
+- **方法签名分组**：行号 Chips 多选
+- **表达式 / 条件 / 展开层级 / `--stack`**
+- **命中流**：独立会话实时推送 + 对象树
+
+### 任务中心（P2）
+
+- **活动 / 历史**页签切换
+- **汇总卡**：运行中/异常/空闲/已停止计数
+- **后台任务持续运行**：离开页面不中断，可查看结果、停止、全部停止
+- **移除 / 清理**历史任务
+- **顶栏活动任务数**实时显示
+- **TTL 自动停止**：无 `-n` 的任务由桌面端约 5 分钟超时收敛
+
 ### 内嵌 Arthas 终端
 
 - 同步命令走 `exec`，按事件类型结构化渲染
   - `version / memory / jvm / dashboard / thread / trace / watch / stack / monitor / tt / jad / sc / sysprop / sysenv / options / vmoption / logger / classloader / getstatic / mbean / ignore...`
-  - `trace` 渲染调用树（按耗时条树），`watch` 渲染 OGNL 对象文本，`stack` 渲染调用帧，`monitor` 渲染统计表
+  - `trace` 渲染调用树，`watch` 渲染 OGNL 对象文本，`stack` 渲染调用帧，`monitor` 渲染统计表
   - 每条命令块可展开原始事件 JSON
 - 流式观测会话（`watch / trace / stack / monitor / tt -t / 无 -n 的 dashboard`）
   - 自动 `init_session → async_exec → pull_results`，可随时停止（实测约 0.3–0.4s 收敛）
@@ -84,19 +123,45 @@ ArthasStudio/
 ├─ README.md                        ← 本文件
 ├─ arthas-gui-plan.md               ← 完整产品规划（54 命令矩阵、架构、P0–P4 路线）
 ├─ arthas-gui-blueprint.html        ← 可视化蓝图（4 个可切换界面预览）
-└─ p0/                              ← P0/P1/P1.5/P1.6 实现
-   ├─ README.md                     ← P0/P1 详细说明（构建、验收、限制）
+└─ p0/                              ← P0/P1/P1.5/P1.6/P2 实现
+   ├─ README.md                     ← 全阶段详细说明（构建、验收、限制）
    ├─ demo-app/                     ← 演示 JVM 应用（Maven，JDK 21，shaded jar）
    ├─ tools/                        ← arthas-boot.jar（148 KB）
    ├─ probe/                        ← 协议探针与能力矩阵工具
-   ├─ artifacts/                    ← 探针证据（capability-matrix.json、p1-verification.md）
+   ├─ artifacts/                    ← 探针证据（capability-matrix.json、p1/p2-verification.md）
    └─ app/                          ← 前端 + Tauri 2
-      ├─ src/                       ← React 源码
+      ├─ src/
       │  ├─ App.tsx / navigation.mjs
-      │  ├─ pages/                  ← LivePage、ConsolePage、OverviewPage、CatalogPage、PlaceholderPage
-      │  ├─ components/             ← Sidebar、Topbar、JvmPickerDialog、ConnectionDialog、TimeSeriesChart、CloseAppDialog…
-      │  ├─ state/                  ← ConnectionContext、LiveContext、JvmPickerContext
-      │  ├─ lib/                    ← arthas.ts（IPC 传输层）、format.ts、matrix.ts
+      │  ├─ pages/
+      │  │  ├─ LivePage             ← 实时监控 dashboard
+      │  │  ├─ ConsolePage          ← 内嵌 Arthas 终端
+      │  │  ├─ WatchPage             ← 方法观测工作台（P2）
+      │  │  ├─ TracePage            ← 链路分析工作台（P2）
+      │  │  ├─ TtPage                ← 时空隧道工作台（P2）
+      │  │  ├─ LinePage             ← 源码行探针工作台（P2）
+      │  │  ├─ TasksPage            ← 任务中心（P2）
+      │  │  ├─ OverviewPage         ← 协议基线
+      │  │  ├─ CatalogPage           ← 54 命令目录
+      │  │  └─ PlaceholderPage       ← P3/P4 占位
+      │  ├─ components/
+      │  │  ├─ ObjectTreeViewer.tsx  ← watch/tt 对象树（P2）
+      │  │  ├─ StreamToolbar.tsx     ← 流式任务工具条（P2）
+      │  │  ├─ JvmPickerDialog.tsx   ← JVM 选择器
+      │  │  ├─ ConnectionDialog.tsx  ← 连接弹窗
+      │  │  ├─ TimeSeriesChart.tsx   ← 实时图表
+      │  │  ├─ CloseAppDialog.tsx   ← 关闭程序弹窗
+      │  │  ├─ Sidebar / Topbar / CommandDrawer / CommandPalette / ConnectionForm
+      │  │  └─ ...
+      │  ├─ state/
+      │  │  ├─ TaskContext.tsx      ← 任务中心状态管理（P2）
+      │  │  ├─ ConnectionContext.tsx
+      │  │  ├─ LiveContext.tsx
+      │  │  └─ JvmPickerContext.tsx
+      │  ├─ lib/
+      │  │  ├─ observation.ts       ← 观测命令构建器（P2）
+      │  │  ├─ arthas.ts             ← IPC 传输层
+      │  │  ├─ format.ts            ← 格式化工具
+      │  │  └─ matrix.ts            ← 能力矩阵助手
       │  └─ styles/                 ← tokens.css（浅/深主题）、app.css
       ├─ scripts/run-debug.ps1       ← E 盘工具链启动脚本
       └─ src-tauri/                  ← Rust 后端
@@ -159,7 +224,7 @@ npm --prefix p0/app run dev    # http://127.0.0.1:1420
 cd p0
 node probe/run-probe.mjs     # 端到端：54 命令 → stop → 清理
 node probe/build-matrix.mjs  # 生成 capability-matrix.json
-node probe/verify.mjs        # 87 PASS / 0 FAIL
+node probe/verify.mjs        # 110 PASS / 0 FAIL
 ```
 
 ---
@@ -168,18 +233,19 @@ node probe/verify.mjs        # 87 PASS / 0 FAIL
 
 Arthas 4.3.6 · JDK 21.0.12.1 · Windows 11 · 本地 Attach（`arthas-boot --attach-only --http-port 8563`）
 
-更多见 [`p0/README.md`](p0/README.md) 与 [`p0/artifacts/p1-verification.md`](p0/artifacts/p1-verification.md)。
+更多见 [`p0/README.md`](p0/README.md) 与 [`p0/artifacts/p1-verification.md`](p0/artifacts/p1-verification.md) + [`p0/artifacts/p2-verification.md`](p0/artifacts/p2-verification.md)。
 
 ---
 
 ## 已知限制
 
 - HTTP 终端不是 PTY/TTY：`cls / keymap / jobs / kill / fg / bg / quit / plaintext / wc` 等限制仍在
-- 同一时刻只允许一个流式观测会话；采样历史保存在内存（最多 180 点）
+- 同一时刻只允许一个来自终端的流式观测会话；P2 观测工作台各自独立会话，可多任务并行（受 Arthas 实例限制）
 - Basic Auth / HTTPS 未实现
 - `profiler` 在 Windows 目标报 AsyncProfiler 不支持；`perfcounter` 需 Linux/JDK 17 复测
 - 只验证 debug + `--no-bundle`（GNU 工具链），release 构建与 MSI 安装包未执行
 - 强制终止应用进程不会触发退出清理
+- Arthas 4.3.6 的 trace 不支持 `-x`；P2 Trace 构建器已移除该字段
 
 ---
 
@@ -191,7 +257,7 @@ Arthas 4.3.6 · JDK 21.0.12.1 · Windows 11 · 本地 Attach（`arthas-boot --at
 | **P1** | 真实连接、实时 JVM 监控图表、内嵌 Arthas 终端 | ✅ |
 | **P1.5** | 启动 JVM 图形化选择、自动 Attach、进入后切换 | ✅ |
 | **P1.6** | 内存池排序/柱状图切换、关闭程序按钮 | ✅ |
-| **P2** | watch / trace / tt / line 专用工作台；任务中心（多会话管理） | ⬜ |
+| **P2** | watch / trace+stack / tt / line 专用观测工作台；任务中心（多会话管理） | ✅ |
 | **P3** | 类浏览器、热更新工作台、线程与内存专用界面 | ⬜ |
 | **P4** | profiler 火焰图、JFR 管理、release 构建与安装包 | ⬜ |
 

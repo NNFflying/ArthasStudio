@@ -1,5 +1,7 @@
-import { ExternalLink, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
+import { ExternalLink, ListTodo, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
 import { useConnection } from '../state/ConnectionContext';
+import { useTasks } from '../state/TaskContext';
+import type { PageId } from '../navigation';
 
 interface TopbarProps {
   title: string;
@@ -8,10 +10,13 @@ interface TopbarProps {
   onOpenPalette: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalette, theme, onToggleTheme }: TopbarProps) {
+export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalette, theme, onToggleTheme, onNavigate }: TopbarProps) {
   const { connection, openDialog } = useConnection();
+  const { activeTasks } = useTasks();
+  const runningCount = activeTasks.filter((task) => task.status === 'starting' || task.status === 'running').length;
   const connected = connection.status === 'connected';
   const connecting = connection.status === 'connecting';
   const failed = connection.status === 'error';
@@ -54,6 +59,17 @@ export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalet
       </button>
 
       <div className="topbar-actions">
+        <button
+          type="button"
+          className={'topbar-tasks' + (runningCount > 0 ? ' is-active' : '')}
+          onClick={() => onNavigate('tasks')}
+          title={runningCount > 0 ? '活动任务 ' + runningCount + ' 个 · 点击打开任务中心' : '任务中心'}
+          aria-label="打开任务中心"
+        >
+          <ListTodo size={14} />
+          <span>任务</span>
+          {runningCount > 0 ? <b className="mono">{runningCount}</b> : null}
+        </button>
         <button
           type="button"
           className={'baseline-pill conn-pill ' + pillClass}

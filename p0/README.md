@@ -5,6 +5,7 @@
 > **P1 目标**：把桌面端从静态外壳升级为可用的 Arthas GUI——Rust 直连 HTTP API、真实连接管理、实时 JVM 监控图表（堆/非堆/内存池/线程/GC）与内嵌 Arthas 终端（同步 exec + 流式观测会话）。
 > **P1.5 补充**：启动时图形化选择正在运行的 Java 进程并自动 Attach 后直接监控；进入工作台后可随时手动切换其他运行中的 JVM。
 > **P1.6 补充**：内存池固定顺序（Eden → Survivor → Old → Metaspace）并支持条形/柱状图切换；侧栏新增“关闭程序”按钮，确认后停止 Arthas 并退出软件。
+> **P2 交付**：watch / trace+stack / tt / line 专用观测工作台与多会话任务中心（每个任务独立 Arthas 会话，离开页面不中断）。
 
 ## P1 结果一览（本轮新增）
 
@@ -17,12 +18,17 @@
 | 实时监控 | 默认 1s 轮询 `dashboard -n 1 -i 500`（可切 1/2/3s、暂停/继续/立即采样）；堆/已提交面积图、线程趋势图、内存池条带、线程状态分布、最忙线程表、GC 与运行时信息 |
 | 内存池视图（P1.6） | 顺序固定 Eden → Survivor(S1/S2) → Old → Metaspace → Compressed Class Space → CodeHeap/CodeCache；支持「条形 / 柱状图」切换并记住偏好；柱状图显示使用率、已用 MiB 与悬停完整信息 |
 | 关闭程序（P1.6） | 侧栏底部「关闭程序」按钮 → 确认后断开并停止当前连接的 Arthas（含外部手动 Attach）及本应用托管实例、清理附加进程并退出软件；不结束目标 Java 进程 |
+| 方法观测（P2） | 查询构建器（类/方法/条件/观察表达式/变量 Chips/事件点/高级参数）→ 独立会话运行 watch；实时调用流、对象树、耗时直方图与 min/avg/P95/max、异常/耗时/关键字筛选、JSON/CSV 导出 |
+| 链路分析（P2） | Trace 模式调用树（异常节点红色标记、throw 标记）+ 热点聚合 Top；Stack 模式按线程分组、应用帧高亮、复制调用栈与 JSON 导出 |
+| 时空隧道（P2） | tt -t 录制 → 记录表（INDEX/时间/耗时/RET/对象/方法）→ 详情（tt -i）→ 观察表达式（tt -w，对象树）→ 重放确认（ThreadLocal 提示、replay-times/interval）→ 删除单条 / 清空全部 |
+| 源码行探针（P2） | line --list-lines 发现可插桩行 → 方法签名分组与行号 Chips 多选 → 表达式/条件/展开层级/--stack → 命中流与对象树 |
+| 任务中心（P2） | 活动/历史页签、汇总卡、后台任务持续运行、查看结果、停止、全部停止、移除/清理历史；顶栏显示活动任务数 |
 | 内嵌 Arthas 终端 | 同步命令走 `exec` 并按事件类型结构化渲染（version/memory/jvm/dashboard/thread/trace/watch/stack/monitor/tt/jad/sc/sysprop…）；原始事件可展开 |
 | 流式观测会话 | `watch` / `trace` / `stack` / `monitor` / `tt -t` / 无 `-n` 的 `dashboard` 自动 `init_session → async_exec → pull_results`；可停止（实测约 0.3–0.4s 收敛）、异常时 interrupt + close 清理 |
 | 终端交互 | 命令历史（↑/↓）、快捷命令、watch/trace 示例、复制命令、Ctrl+L 清屏、本地 `clear/cls`、事件计数与耗时 |
 | 真机验证 | Tauri 2 调试窗口 + WebView2 CDP 实测：浅/深主题、1100×720 窄窗无横向溢出、启动选择/手动切换/关闭清理、0 console error；截图见 `artifacts/p1-*.png` |
-| 自动校验 | `node probe/verify.mjs` → **87 PASS / 0 FAIL** |
-| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（逐项用例、结论、已知限制，含第 6 节 P1.5 启动选择/切换与第 7 节 P1.6 内存池视图/关闭程序验收） |
+| 自动校验 | `node probe/verify.mjs` → **110 PASS / 0 FAIL** |
+| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（P1/P1.5/P1.6 逐项）+ [artifacts/p2-verification.md](artifacts/p2-verification.md)（P2 观测工作台与任务中心） |
 
 **如何运行 P1（在 `p0/` 目录执行）**
 
@@ -40,6 +46,7 @@ powershell -ExecutionPolicy Bypass -File app/scripts/run-debug.ps1
 - 手动连接已有 Arthas：选择器底部“手动连接已有 Arthas”或顶栏连接胶囊，默认地址 `http://127.0.0.1:8563`。
 - 进入“实时监控”查看真实 dashboard 图表；内存池卡右上角可在「条形 / 柱状图」之间切换（偏好保存在本地），顺序固定为 Eden → Survivor(S1/S2) → Old → Metaspace → Compressed Class Space → CodeHeap/CodeCache（G1 只返回一个 Survivor 池时显示一根 Survivor 柱）。进入“Arthas 终端”可直接输入任意命令，或点击“watch 示例 / trace 示例”。
 - 侧栏底部「关闭程序」：确认后发送 `stop` 断开并停止当前连接的 Arthas（包括手动外部 Attach）与本应用托管实例、清理附加进程并退出软件；不会结束目标 Java 进程。注意与窗口 X 的区别：窗口 X 只停止本应用托管的 Arthas，外部手动 Attach 会保留。
+- P2 观测工作台：侧栏「方法观测 / 链路分析 / 时空隧道 / 源码行探针」均带默认 P0 演示示例（`com.acme.demo.OrderService.createOrder`），点击启动即可；每个任务使用独立 Arthas 会话（`init_session → async_exec → pull_results`），离开页面不中断，可在「任务中心」或顶栏“任务 N”查看/停止；无 `-n` 时由桌面端 TTL（约 5 分钟）自动停止。TT 的记录详情/观察/删除/清空使用同步 exec，重放为变更操作会二次确认；实测 Arthas 4.3.6 的 trace 不支持 `-x`，Trace 构建器已移除该字段。
 - 重建桌面端（E 盘工具链）：`npm --prefix app run tauri -- build --debug --no-bundle`（需先设置 `CARGO_HOME` / `RUSTUP_HOME` 与 PATH，见 4.3）。
 - **P1/P1.5 边界**：只验证 debug + `--no-bundle`（GNU 工具链）；JVM 发现依赖本机 JDK 的 `jps`/`java`（查找顺序：`ARTHAS_STUDIO_JAVA_HOME` → `JAVA_HOME` → `PATH` → `E:\MyDevelopTool\jdk\<版本>\bin`；`run-debug.ps1` 已自动设置；`jps` 仅能发现当前用户有权限读取的本机 JVM，G1 仅返回单个 Survivor 池），`arthas-boot.jar` 可用 `ARTHAS_STUDIO_BOOT_JAR` 覆盖或保留在 `p0/tools/`；「关闭程序」按钮会停止当前连接的 Arthas（含外部 Attach），而窗口 X 仅停止本应用托管实例；强制结束应用进程/崩溃不会触发退出清理，可能残留托管 Arthas（重新选择同一进程可复用，或手动 stop）；HTTP 终端不是 PTY/TTY（`cls/keymap/jobs/kill/fg/bg/quit/plaintext/wc` 等限制仍在）；Basic Auth / HTTPS 未实现；同一时刻只托管一个自动附加实例、只允许一个流式观测会话；采样历史保存在内存（最多 180 点）；`run-debug.ps1` 会把约 36 MB 的 WebView2 实际数据放在 E 盘，但 Tauri/WebView2 仍会在 `C:\Users\<用户>\AppData\Local\dev.arthasstudio.desktop` 创建一个 0 字节占位目录（本次测试后已清理）。完整列表见验收记录第 5、6 节。
 
@@ -54,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File app/scripts/run-debug.ps1
 | 原生结构化事件 | **40** 条命令直接返回 JSON 事件（不是纯文本） |
 | 需要后续处理 | **12** 项：HTTP 不可用/TTY 专用 **7**、需客户端实现 **3**、目标环境受限/待复测 **2** |
 | 探针环境 | Arthas **4.3.6** · JDK **21.0.12.1** · Windows 11 · 本地 Attach（`arthas-boot --attach-only --http-port 8563`） |
-| 自动校验（P0 + P1 + P1.5 + P1.6） | `node probe/verify.mjs` → **87 PASS / 0 FAIL** |
+| 自动校验（P0–P2） | `node probe/verify.mjs` → **110 PASS / 0 FAIL** |
 | Tauri 桌面验证 | GNU debug 构建通过（rustc 1.100.1 + GCC 16.2.0），真实窗口已启动并渲染（[tauri-window.png](artifacts/tauri-window.png)） |
 | 前端构建 | `tsc --noEmit && vite build` 通过；产物 `app/dist/` 支持通过 `file://` 直接离线打开 |
 
@@ -89,14 +96,15 @@ p0/
 │  ├─ CompileProbe.java            ← 供 mc 命令编译的样例源码
 │  ├─ run-probe.mjs                ← 端到端探针（启动 demo → Attach → API 自检 → 54 命令 → stop → 清理）
 │  ├─ build-matrix.mjs             ← 由原始结果生成能力矩阵、摘要与前端数据副本
-│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 = 87 项）
+│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 = 110 项）
 ├─ artifacts/                      ← 探针证据（共约 1.3 MB / 124 个文件）
 │  ├─ capability-matrix.json       ← 权威能力矩阵
 │  ├─ capability-summary.md        ← 54 行对照表 + 发现
 │  ├─ api-actions.json             ← 7 个 HTTP API 动作实测记录
 │  ├─ json-format-experiment.json  ← watch value 在 json-format 开关下的形态
 │  ├─ run-summary.json             ← 环境/生命周期/逐命令摘要
-│  ├─ p1-verification.md           ← P1 真机验收记录（连接/实时监控/终端/限制）
+│  ├─ p1-verification.md           ← P1/P1.5/P1.6 真机验收记录
+│  ├─ p2-verification.md           ← P2 观测工作台与任务中心真机验收记录
 │  ├─ p1-*.png                     ← P1 真机截图（实时监控浅/深/窄窗、终端、trace、连接弹窗、断线引导）
 │  ├─ raw/commands/<cmd>.json      ← 54 份逐命令原始请求/响应夹具（含 async session pulls）
 │  ├─ raw/help/_schema.json 等     ← 47 条命令 help 元数据原样数据

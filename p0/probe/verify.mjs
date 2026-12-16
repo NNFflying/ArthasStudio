@@ -211,6 +211,45 @@ const p1Shots = [
 for (const f of p1Shots) check(fs.existsSync(path.join(ART, f)), 'P1 real Tauri screenshot exists: ' + f);
 check(fs.existsSync(path.join(ART, 'p1-verification.md')), 'P1 verification report exists (artifacts/p1-verification.md)');
 
+// ---------- P2: watch / trace+stack / tt / line / task center ----------
+const p2Modules = [
+  'lib/observation.ts',
+  'state/TaskContext.tsx',
+  'components/ObjectTreeViewer.tsx',
+  'components/StreamToolbar.tsx',
+  'pages/WatchPage.tsx',
+  'pages/TracePage.tsx',
+  'pages/TtPage.tsx',
+  'pages/LinePage.tsx',
+  'pages/TasksPage.tsx'
+];
+for (const f of p2Modules) check(fs.existsSync(path.join(appSrc, f)), 'P2 module exists: ' + f);
+
+const watchSrc = fs.readFileSync(path.join(appSrc, 'pages', 'WatchPage.tsx'), 'utf8');
+check(watchSrc.includes('buildWatchCommand') && watchSrc.includes('ObjectTreeViewer') && watchSrc.includes('durationStats') && watchSrc.includes('downloadText'), 'Watch workbench builds command, renders object tree, stats and exports');
+const traceSrc = fs.readFileSync(path.join(appSrc, 'pages', 'TracePage.tsx'), 'utf8');
+check(traceSrc.includes('flattenCalls') && traceSrc.includes('aggregateHotspots') && traceSrc.includes('TraceNodeRow') && traceSrc.includes('复制调用栈'), 'Trace/Stack workbench renders call trees, hotspots and grouped stacks');
+const ttSrc = fs.readFileSync(path.join(appSrc, 'pages', 'TtPage.tsx'), 'utf8');
+check(ttSrc.includes('tt -l') && ttSrc.includes('tt --delete-all') && ttSrc.includes('tt -w') && ttSrc.includes('--replay-times') && ttSrc.includes('ThreadLocal'), 'TT workbench supports record list, inspect, watch expression, replay confirm and cleanup');
+const lineSrc = fs.readFileSync(path.join(appSrc, 'pages', 'LinePage.tsx'), 'utf8');
+check(lineSrc.includes('buildLineListCommand') && lineSrc.includes('line-chip') && lineSrc.includes('localVarMap') && lineSrc.includes('--stack-depth'), 'Line workbench discovers lines, selects line chips and probes with expressions');
+const tasksSrc = fs.readFileSync(path.join(appSrc, 'pages', 'TasksPage.tsx'), 'utf8');
+check(tasksSrc.includes('activeTasks') && tasksSrc.includes('historyTasks') && tasksSrc.includes('全部停止') && tasksSrc.includes('查看结果'), 'Task center shows active/history tasks with stop/remove/open actions');
+const taskCtxSrc = fs.readFileSync(path.join(appSrc, 'state', 'TaskContext.tsx'), 'utf8');
+check(taskCtxSrc.includes('initSession') && taskCtxSrc.includes('asyncExec') && taskCtxSrc.includes('pullResults') && taskCtxSrc.includes('interruptJob') && taskCtxSrc.includes('closeSession') && taskCtxSrc.includes('stripAnsi'), 'Task orchestrator runs independent sessions, stops and closes them, strips ANSI');
+const topbarP2 = fs.readFileSync(path.join(appSrc, 'components', 'Topbar.tsx'), 'utf8');
+check(topbarP2.includes('topbar-tasks') && topbarP2.includes('useTasks'), 'Topbar exposes active task count entry');
+const navP2 = fs.readFileSync(path.join(appSrc, 'navigation.tsx'), 'utf8');
+check(
+  ["watch: { id: 'watch'", "trace: { id: 'trace'", "tt: { id: 'tt'", "line: { id: 'line'", "tasks: { id: 'tasks'"].every((token) => navP2.includes(token)) &&
+    !/watch: \{[^}]*placeholder/.test(navP2) && !/trace: \{[^}]*placeholder/.test(navP2) && !/tt: \{[^}]*placeholder/.test(navP2) && !/line: \{[^}]*placeholder/.test(navP2) && !/tasks: \{[^}]*placeholder/.test(navP2),
+  'watch/trace/tt/line/tasks are no longer placeholders'
+);
+for (const f of ['p2-trace.png', 'p2-stack.png', 'p2-tt.png', 'p2-line.png', 'p2-tasks.png']) {
+  check(fs.existsSync(path.join(ART, f)), 'P2 real Tauri screenshot exists: ' + f);
+}
+check(fs.existsSync(path.join(ART, 'p2-verification.md')), 'P2 verification report exists (artifacts/p2-verification.md)');
+
 for (const p of passes) console.log('PASS  ' + p);
 for (const i of issues) console.log('FAIL  ' + i);
 console.log('---');

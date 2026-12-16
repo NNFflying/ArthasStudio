@@ -7,6 +7,11 @@ import CatalogPage from './pages/CatalogPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import LivePage from './pages/LivePage';
 import ConsolePage from './pages/ConsolePage';
+import WatchPage from './pages/WatchPage';
+import TracePage from './pages/TracePage';
+import TtPage from './pages/TtPage';
+import LinePage from './pages/LinePage';
+import TasksPage from './pages/TasksPage';
 import CommandDrawer from './components/CommandDrawer';
 import CommandPalette from './components/CommandPalette';
 import ConnectionDialog from './components/ConnectionDialog';
@@ -14,6 +19,7 @@ import JvmPickerDialog from './components/JvmPickerDialog';
 import { ConnectionProvider, useConnection } from './state/ConnectionContext';
 import { JvmPickerProvider, useJvmPicker } from './state/JvmPickerContext';
 import { LiveProvider } from './state/LiveContext';
+import { TaskProvider } from './state/TaskContext';
 import { isTauriRuntime } from './lib/arthas';
 import { commandByName } from './lib/matrix';
 import { PAGES, type PageId } from './navigation';
@@ -115,7 +121,8 @@ function AppShell() {
   const closeDrawer = useCallback(() => setSelectedCommand(null), []);
   const selected = selectedCommand ? commandByName.get(selectedCommand) ?? null : null;
   const pageMeta = PAGES[page];
-  const isPlaceholder = page !== 'live' && page !== 'console' && page !== 'overview' && page !== 'catalog';
+  const implemented = new Set<PageId>(['live', 'console', 'watch', 'trace', 'tt', 'line', 'tasks', 'overview', 'catalog']);
+  const isPlaceholder = !implemented.has(page);
 
   return (
     <div className={'app-shell' + (collapsed ? ' is-collapsed' : '')}>
@@ -128,6 +135,7 @@ function AppShell() {
           onOpenPalette={() => setPaletteOpen(true)}
           theme={theme}
           onToggleTheme={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))}
+          onNavigate={navigate}
         />
         <main className="app-content">
           {page === 'live' ? <LivePage onNavigate={navigate} /> : null}
@@ -139,6 +147,15 @@ function AppShell() {
           <div className={'console-host' + (page === 'console' ? '' : ' is-hidden')}>
             <ConsolePage active={page === 'console'} onNavigate={navigate} onOpenConnection={openDialog} />
           </div>
+          <div className={'obs-host' + (page === 'watch' ? '' : ' is-hidden')}>
+            <WatchPage active={page === 'watch'} />
+          </div>
+          <div className={'obs-host' + (page === 'trace' ? '' : ' is-hidden')}>
+            <TracePage active={page === 'trace'} />
+          </div>
+          {page === 'tt' ? <TtPage /> : null}
+          {page === 'line' ? <LinePage /> : null}
+          {page === 'tasks' ? <TasksPage onNavigate={navigate} /> : null}
         </main>
       </div>
 
@@ -166,9 +183,11 @@ export default function App() {
   return (
     <ConnectionProvider>
       <JvmPickerProvider>
-        <LiveProvider>
-          <AppShell />
-        </LiveProvider>
+        <TaskProvider>
+          <LiveProvider>
+            <AppShell />
+          </LiveProvider>
+        </TaskProvider>
       </JvmPickerProvider>
     </ConnectionProvider>
   );
