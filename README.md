@@ -2,7 +2,7 @@
 
 > 一个现代化的 Alibaba Arthas 桌面 GUI —— 把 JVM 诊断的全部能力收进一个图形界面。
 
-[![Download](https://img.shields.io/badge/Download-NSIS%20Installer-blue?style=for-the-badge)](#-下载安装)
+[![Download](https://img.shields.io/badge/Download-NSIS%20Installer-blue?style=for-the-badge)](/releases/tag/release)
 [![Version](https://img.shields.io/badge/version-0.1.0-teal?style=for-the-badge)]()
 [![Platform](https://img.shields.io/badge/platform-Windows%2011-7dd3fc?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)]()
