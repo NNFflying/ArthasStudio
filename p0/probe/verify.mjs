@@ -367,6 +367,15 @@ for (const f of ['p6-config.png', 'p6-config-mbean.png', 'p6-classloader.png', '
 }
 check(fs.existsSync(path.join(ART, 'p6-verification.md')), 'P6 verification report exists (artifacts/p6-verification.md)');
 
+// ---------- P7: GC event markers on heap trend chart ----------
+const chartSrc = fs.readFileSync(path.join(appSrc, 'components', 'TimeSeriesChart.tsx'), 'utf8');
+check(chartSrc.includes('export interface ChartMarker') && chartSrc.includes('markers?: ChartMarker[]') && chartSrc.includes('chart-marker') && chartSrc.includes('--chart-gc'), 'heap chart supports GC event vertical markers');
+check(chartSrc.includes('hoverMarker') && chartSrc.includes('chart-tip-gc'), 'heap chart tooltip shows GC marker details on hover');
+const liveGcSrc = fs.readFileSync(path.join(appSrc, 'pages', 'LivePage.tsx'), 'utf8');
+check(liveGcSrc.includes('gcMarkers') && liveGcSrc.includes('gcCountTotal - prev.gcCountTotal') && liveGcSrc.includes('markers={gcMarkers}') && liveGcSrc.includes('橙色虚线'), 'live page derives GC markers from dashboard GC counter deltas and passes them to heap chart');
+check(fs.existsSync(path.join(ART, 'p7-verification.md')), 'P7 verification report exists (artifacts/p7-verification.md)');
+check(fs.existsSync(path.join(ART, 'p7-gc-marker.png')), 'P7 GC marker screenshot exists (artifacts/p7-gc-marker.png)');
+
 for (const p of passes) console.log('PASS  ' + p);
 for (const i of issues) console.log('FAIL  ' + i);
 console.log('---');

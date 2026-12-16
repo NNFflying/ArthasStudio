@@ -9,9 +9,19 @@ export interface ChartSeries {
   dashed?: boolean;
 }
 
+export interface ChartMarker {
+  /** Sample index (same indexing as timestamps/series values) where the event was observed. */
+  index: number;
+  label: string;
+  detail?: string;
+  count?: number;
+  timeMs?: number;
+}
+
 interface TimeSeriesChartProps {
   timestamps: number[];
   series: ChartSeries[];
+  markers?: ChartMarker[];
   height?: number;
   emptyText?: string;
   formatTick?: (value: number) => string;
@@ -37,6 +47,7 @@ function niceStep(raw: number): number {
 export default function TimeSeriesChart({
   timestamps,
   series,
+  markers = [],
   height = 200,
   emptyText = '等待采样数据…',
   formatTick,
@@ -123,6 +134,12 @@ export default function TimeSeriesChart({
     setHoverIndex(Math.max(0, Math.min(count - 1, index)));
   };
 
+  const visibleMarkers = useMemo(
+    () => markers.filter((m) => m.index >= 0 && m.index < count),
+    [markers, count]
+  );
+  const hoverMarker = hoverIndex != null ? visibleMarkers.find((m) => m.index === hoverIndex) ?? null : null;
+
   const hoverX = hoverIndex != null ? xFor(hoverIndex) : 0;
   const tooltipRows =
     hoverIndex != null
@@ -179,6 +196,43 @@ export default function TimeSeriesChart({
                     fill="var(--chart-axis)"
                   >
                     {tickText(tick)}
+                  </text>
+                </g>
+              );
+            })}
+
+            {visibleMarkers.map((marker, mi) => {
+              const mx = xFor(marker.index);
+              const label = marker.label || 'GC';
+              const showCount = marker.count != null && marker.count > 1;
+              const anchor = mx > MARGIN.left + innerW - 26 ? 'end' : mx < MARGIN.left + 18 ? 'start' : 'middle';
+              const labelX = anchor === 'end' ? mx - 4 : anchor === 'start' ? mx + 4 : mx;
+              return (
+                <g key={'marker-' + mi} className="chart-marker">
+                  <line
+                    x1={mx}
+                    x2={mx}
+                    y1={MARGIN.top + 2}
+                    y2={baselineY}
+                    stroke="var(--chart-gc)"
+                    strokeWidth={1.4}
+                    strokeDasharray="4 3"
+                    opacity={0.85}
+                  />
+                  <path
+                    d={'M ' + (mx - 4.2).toFixed(1) + ' ' + (MARGIN.top - 7) + ' L ' + (mx + 4.2).toFixed(1) + ' ' + (MARGIN.top - 7) + ' L ' + mx.toFixed(1) + ' ' + (MARGIN.top + 1) + ' Z'}
+                    fill="var(--chart-gc)"
+                  />
+                  <text
+                    x={labelX}
+                    y={MARGIN.top - 10}
+                    textAnchor={anchor}
+                    fontSize="9.5"
+                    fontFamily="var(--font-mono)"
+                    fontWeight="600"
+                    fill="var(--chart-gc)"
+                  >
+                    {showCount ? label + '×' + marker.count : label}
                   </text>
                 </g>
               );
@@ -302,6 +356,15 @@ export default function TimeSeriesChart({
                   <b>{row.value == null || !Number.isFinite(row.value) ? '—' : valueText(row.value)}</b>
                 </div>
               ))}
+              {hoverMarker ? (
+                <div className="chart-tip-gc">
+                  <i style={{ background: 'var(--chart-gc)' }} />
+                  <span>
+                    GC 事件{hoverMarker.count != null ? ' +' + hoverMarker.count + ' 次' : ''}{hoverMarker.timeMs != null ? ' · +' + hoverMarker.timeMs + ' ms' : ''}
+                  </span>
+                  {hoverMarker.detail ? <small>{hoverMarker.detail}</small> : null}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </>

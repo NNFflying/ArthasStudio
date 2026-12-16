@@ -10,6 +10,7 @@
 > **P4 交付**：性能分析页——JFR 记录管理（start/status/dump/stop、活跃记录表、arthas-output 产物经 Rust 后端下载）与 Profiler（参数表单、状态、collapsed 内置火焰图 / Markdown 热点解析；Windows 平台限制如实展示）。
 > **P5 交付（发布工程化）**：`arthas-boot.jar` 打包为 Tauri 资源并由后端优先从 `resources/` 查找；release 构建（20.92 MB）与 NSIS 安装包（4.25 MB）构建、静默安装/卸载、已安装应用真机自动附加验证。
 > **P6 交付（补齐剩余命令）**：运行时配置页（sysprop / sysenv / logger / options / mbean / perfcounter）、类加载器与表达式页（classloader / vmtool / ognl / getstatic）、工具箱页（base64 / cat / echo / tee / grep / pwd / history / help）。
+> **P7 补充**：堆内存趋势图叠加 GC 事件竖向标记（橙色虚线 + `GC` 标签，多次为 `GC×N`），悬停显示“GC 事件 +N 次 · +M ms”与收集器明细，图例显示“GC N 处”。
 
 ## P1 结果一览（本轮新增）
 
@@ -19,7 +20,7 @@
 | 连接管理 | 启动自动探测 `version` + `session`；顶栏/侧栏/页面同步状态；连接弹窗支持改地址、错误提示、断开/重连；采样连续失败自动重探 |
 | 启动 JVM 选择器（P1.5） | 启动自动弹出图形化进程列表（本机 `jps -lm`，过滤 `Jps` 与 `arthas-boot` 自身）；选中后自动启动 `arthas-boot --attach-only`（或复用同一 PID 已有 Arthas）、等待 HTTP 就绪、建立连接并直接进入实时监控 |
 | 进入后手动切换（P1.5） | 侧栏目标卡 / 实时监控“选择 JVM” / 终端顶栏“选择 JVM” / 连接弹窗“选择运行中的 JVM”均可打开选择器；当前目标置顶标记“当前连接”，其他进程“切换并监控”；切换时先在新空闲端口附加新目标，成功后才停止本应用托管的旧附加（如 8563 → 8564），失败时保留当前连接；不结束目标 Java 进程；正常关窗自动停止托管附加 |
-| 实时监控 | 默认 1s 轮询 `dashboard -n 1 -i 500`（可切 1/2/3s、暂停/继续/立即采样）；堆/已提交面积图、线程趋势图、内存池条带、线程状态分布、最忙线程表、GC 与运行时信息 |
+| 实时监控 | 默认 1s 轮询 `dashboard -n 1 -i 500`（可切 1/2/3s、暂停/继续/立即采样）；堆/已提交面积图（叠加 GC 事件橙色竖线标记，悬停显示增量/收集器明细）、线程趋势图、内存池条带、线程状态分布、最忙线程表、GC 与运行时信息 |
 | 内存池视图（P1.6） | 顺序固定 Eden → Survivor(S1/S2) → Old → Metaspace → Compressed Class Space → CodeHeap/CodeCache；支持「条形 / 柱状图」切换并记住偏好；柱状图显示使用率、已用 MiB 与悬停完整信息 |
 | 关闭程序（P1.6） | 侧栏底部「关闭程序」按钮 → 确认后断开并停止当前连接的 Arthas（含外部手动 Attach）及本应用托管实例、清理附加进程并退出软件；不结束目标 Java 进程 |
 | 方法观测（P2） | 查询构建器（类/方法/条件/观察表达式/变量 Chips/事件点/高级参数）→ 独立会话运行 watch；实时调用流、对象树、耗时直方图与 min/avg/P95/max、异常/耗时/关键字筛选、JSON/CSV 导出 |
@@ -31,7 +32,7 @@
 | 热更新工作台（P3） | 4 步向导：选目标 → 反编译 + dump 备份 → mc 编译/应用路径 → 校验确认（输入类简名）并应用 retransform/redefine；retransform 条目表支持删除、--deleteAll、--classPattern 重新触发；reset 二次确认；Windows 路径自动转正斜杠 |
 | 线程与内存（P3） | 线程（`thread -n/--state/-b/--all/id`、状态统计、列表筛选、栈详情应用帧高亮、后台持续采样）；内存池（memory 固定顺序）；堆转储 heapdump（独立会话、最长 90s、--live）；VM 选项 vmoption（列表/筛选/修改确认） |
 | 性能分析（P4） | JFR：start（名称/时长/输出/延迟/配置/maxage/maxsize/dumponexit）、dump、stop、活跃记录表与 jfr 输出解析、`arthas-output/` 文件经 Rust `arthas_get_artifact` 下载；Profiler：事件/间隔/时长/格式（8 种）/输出文件/-I/-X/-t/--all-user/--norm/-s/--total、启动/停止生成报告/检查状态、collapsed 内置火焰图（Total/Self/占比热力条）、md 热点表、平台不支持时的真实错误提示 |
-| 发布工程化（P5） | `arthas-boot.jar` 打入 `src-tauri/resources/` 并在 `bundle.resources` 声明；后端优先从 exe 同目录 `resources/` 查找 jar；release 构建 20.95 MB、NSIS 安装包 4.28 MB（含 P6 页面，SHA256 `9C9B2268…208CFE`）；已验证静默安装/卸载与安装后自动附加 JVM |
+| 发布工程化（P5） | `arthas-boot.jar` 打入 `src-tauri/resources/` 并在 `bundle.resources` 声明；后端优先从 exe 同目录 `resources/` 查找 jar；release 构建 20.95 MB、NSIS 安装包 4.29 MB（含 P6/P7 页面，SHA256 `FB146FC8…8BD06B`）；已验证静默安装/卸载与安装后自动附加 JVM |
 | 运行时配置（P6） | sysprop（筛选/敏感值遮蔽）、sysenv（只读/密钥遮蔽）、logger（列表 + 6 档级别修改确认）、options（12 项 + 修改确认 + unsafe 高风险警告）、mbean（ObjectName 查询 + 属性表）、perfcounter（-d + JDK 参数提示） |
 | 类加载器与表达式（P6） | classloader（-l/-t/-c URLs/-a）、vmtool（7 种 action，forceGc/interruptThread 二次确认）、OGNL（表达式/示例/风险提示/对象树）、getstatic（类/字段/表达式/对象树） |
 | 工具箱（P6） | base64（编解码 -i/-o）、cat（--encoding）、echo / tee 管道（附 0 字节说明）、grep（-i/-v/-n/-c/-e/-C + 管道）、pwd、history、help 命令索引 |
@@ -39,8 +40,8 @@
 | 流式观测会话 | `watch` / `trace` / `stack` / `monitor` / `tt -t` / 无 `-n` 的 `dashboard` 自动 `init_session → async_exec → pull_results`；可停止（实测约 0.3–0.4s 收敛）、异常时 interrupt + close 清理 |
 | 终端交互 | 命令历史（↑/↓）、快捷命令、watch/trace 示例、复制命令、Ctrl+L 清屏、本地 `clear/cls`、事件计数与耗时 |
 | 真机验证 | Tauri 2 调试窗口 + WebView2 CDP 实测：浅/深主题、1100×720 窄窗无横向溢出、启动选择/手动切换/关闭清理、0 console error；截图见 `artifacts/p1-*.png` |
-| 自动校验 | `node probe/verify.mjs` → **160 PASS / 0 FAIL** |
-| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（P1/P1.5/P1.6）+ [p2](artifacts/p2-verification.md)（P2）+ [p3](artifacts/p3-verification.md)（P3）+ [p4](artifacts/p4-verification.md)（P4）+ [p5](artifacts/p5-verification.md)（P5 发布工程化）+ [p6](artifacts/p6-verification.md)（P6 配置/类加载器/工具箱） |
+| 自动校验 | `node probe/verify.mjs` → **165 PASS / 0 FAIL** |
+| 验收记录 | [artifacts/p1-verification.md](artifacts/p1-verification.md)（P1/P1.5/P1.6）+ [p2](artifacts/p2-verification.md)（P2）+ [p3](artifacts/p3-verification.md)（P3）+ [p4](artifacts/p4-verification.md)（P4）+ [p5](artifacts/p5-verification.md)（P5 发布工程化）+ [p6](artifacts/p6-verification.md)（P6 配置/类加载器/工具箱）+ [p7](artifacts/p7-verification.md)（P7 GC 事件标记） |
 | 安装包 | [artifacts/release/Arthas Studio_0.1.0_x64-setup.exe](artifacts/release/Arthas%20Studio_0.1.0_x64-setup.exe)（4.25 MB，NSIS x64） |
 
 **如何运行 P1（在 `p0/` 目录执行）**
@@ -89,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File app/scripts/run-debug.ps1
 | 原生结构化事件 | **40** 条命令直接返回 JSON 事件（不是纯文本） |
 | 需要后续处理 | **12** 项：HTTP 不可用/TTY 专用 **7**、需客户端实现 **3**、目标环境受限/待复测 **2** |
 | 探针环境 | Arthas **4.3.6** · JDK **21.0.12.1** · Windows 11 · 本地 Attach（`arthas-boot --attach-only --http-port 8563`） |
-| 自动校验（P0–P6） | `node probe/verify.mjs` → **160 PASS / 0 FAIL** |
+| 自动校验（P0–P7） | `node probe/verify.mjs` → **165 PASS / 0 FAIL** |
 | Tauri 桌面验证 | GNU debug 构建通过（rustc 1.100.1 + GCC 16.2.0），真实窗口已启动并渲染（[tauri-window.png](artifacts/tauri-window.png)） |
 | 前端构建 | `tsc --noEmit && vite build` 通过；产物 `app/dist/` 支持通过 `file://` 直接离线打开 |
 
@@ -124,7 +125,7 @@ p0/
 │  ├─ CompileProbe.java            ← 供 mc 命令编译的样例源码
 │  ├─ run-probe.mjs                ← 端到端探针（启动 demo → Attach → API 自检 → 54 命令 → stop → 清理）
 │  ├─ build-matrix.mjs             ← 由原始结果生成能力矩阵、摘要与前端数据副本
-│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 + P3 16 + P4 10 + P5 10 + P6 14 = 160 项）
+│  └─ verify.mjs                   ← 验收一致性校验（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 + P3 16 + P4 10 + P5 10 + P6 14 + P7 5 = 165 项）
 ├─ artifacts/                      ← 探针证据（共约 1.3 MB / 124 个文件）
 │  ├─ capability-matrix.json       ← 权威能力矩阵
 │  ├─ capability-summary.md        ← 54 行对照表 + 发现
@@ -137,6 +138,8 @@ p0/
 │  ├─ p4-verification.md           ← P4 JFR/Profiler 真机验收记录
 │  ├─ p5-verification.md           ← P5 发布工程化真机验收记录
 │  ├─ p6-verification.md           ← P6 运行时配置/类加载器与表达式/工具箱真机验收记录
+│  ├─ p7-verification.md           ← P7 堆内存趋势 GC 事件标记验收记录
+│  ├─ p7-gc-marker.png             ← GC 标记真机截图（浅/深主题）
 │  ├─ release/                     ← NSIS 安装包交付副本（Arthas Studio_0.1.0_x64-setup.exe）
 │  ├─ p1-*.png                     ← P1 真机截图（实时监控浅/深/窄窗、终端、trace、连接弹窗、断线引导）
 │  ├─ raw/commands/<cmd>.json      ← 54 份逐命令原始请求/响应夹具（含 async session pulls）

@@ -53,7 +53,7 @@
 | Tauri 调试构建 `tauri build --debug --no-bundle` | 退出码 0；`app/src-tauri/target/debug/arthas-studio.exe` 约 **206.1 MB**（debug，GNU 链接） |
 | Rust 单测 `cargo test --lib` | **9 passed / 0 failed** |
 | 全量验收 `node probe/verify.mjs` | **160 PASS / 0 FAIL**（P0 37 + P1 29 + P1.5 11 + P1.6 10 + P2 23 + P3 16 + P4 10 + P5 10 + P6 14） |
-| release + NSIS 重建（含 P6） | release exe **20.95 MB**；`Arthas Studio_0.1.0_x64-setup.exe` **4.28 MB**（SHA256 `9C9B226836F9D372847AF55F79BDEA7336A88665229BFA0E0122D7B2E0208CFE`），已复制到 `artifacts/release/` |
+| release + NSIS 重建（含 P6） | release exe **20.95 MB**；`Arthas Studio_0.1.0_x64-setup.exe` **4.29 MB**（P7 重建后，SHA256 `FB146FC8EA73D7B20FDFB7056D0A50736EE2B80D1381AF7B725A4F98FE8BD06B`），已复制到 `artifacts/release/` |
 | 54 条命令 GUI 覆盖 | 有专用界面/构建器：**44 条**；仍终端-only/无入口：**10 条**（`classloader-metaspace`、`auth`、`quit`、`plaintext`、`wc`、`jobs`、`kill`、`fg`、`bg`、`keymap`，其中 8 条 P0 已证实经 HTTP API 不可用或仅 TTY） |
 
 ## 5. 已知边界

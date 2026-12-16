@@ -216,6 +216,8 @@ pre {
   --chart-grid: rgba(15, 23, 42, 0.08);
   --chart-axis: #64748b;
   --chart-hover: rgba(15, 23, 42, 0.32);
+  --chart-gc: #d97706;
+  --chart-gc-soft: rgba(217, 119, 6, 0.14);
   --state-runnable: #14b8a6;
   --state-waiting: #3b82f6;
   --state-timed-waiting: #f59e0b;
@@ -232,6 +234,8 @@ pre {
   --chart-grid: rgba(148, 163, 184, 0.13);
   --chart-axis: #8797b0;
   --chart-hover: rgba(148, 163, 184, 0.45);
+  --chart-gc: #fbbf24;
+  --chart-gc-soft: rgba(251, 191, 36, 0.14);
   --state-runnable: #2dd4bf;
   --state-waiting: #60a5fa;
   --state-timed-waiting: #fbbf24;

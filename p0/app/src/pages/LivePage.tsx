@@ -13,7 +13,7 @@ import {
   Timer
 } from 'lucide-react';
 import ConnectionForm from '../components/ConnectionForm';
-import TimeSeriesChart from '../components/TimeSeriesChart';
+import TimeSeriesChart, { type ChartMarker } from '../components/TimeSeriesChart';
 import {
   formatCapacity,
   formatClock,
@@ -209,6 +209,34 @@ export default function LivePage({ onNavigate }: LivePageProps) {
     const extras = present.filter((key) => !STATE_ORDER.includes(key)).sort();
     return [...ordered, ...extras];
   }, [latest]);
+
+  const gcMarkers = useMemo<ChartMarker[]>(() => {
+    const markers: ChartMarker[] = [];
+    for (let i = 1; i < samples.length; i++) {
+      const prev = samples[i - 1];
+      const cur = samples[i];
+      const countDelta = cur.gcCountTotal - prev.gcCountTotal;
+      const timeDelta = cur.gcTimeTotal - prev.gcTimeTotal;
+      if (countDelta <= 0 && timeDelta <= 0) continue;
+      // Attribute the pause to the collector(s) whose counter advanced in this interval.
+      const changed: string[] = [];
+      for (const gc of cur.gc) {
+        const before = prev.gc.find((p) => p.name === gc.name);
+        if (!before) continue;
+        if (gc.count > before.count || gc.time > before.time) {
+          changed.push(formatGcName(gc.name) + (gc.time > before.time ? ' +' + (gc.time - before.time) + 'ms' : ''));
+        }
+      }
+      markers.push({
+        index: i,
+        label: 'GC',
+        detail: changed.join(' · ') || undefined,
+        count: Math.max(0, countDelta),
+        timeMs: Math.max(0, timeDelta)
+      });
+    }
+    return markers;
+  }, [samples]);
 
   const deltas = useMemo(() => {
     if (samples.length < 2) return { gcCount: 0, gcTime: 0 };
@@ -455,11 +483,14 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   <div className="live-card-head">
                     <div>
                       <h2>堆内存趋势</h2>
-                      <p>MiB · 最近 {samples.length} 个采样点 · 悬停查看历史值</p>
+                      <p>MiB · 最近 {samples.length} 个采样点 · 悬停查看历史值{gcMarkers.length > 0 ? ' · 橙色虚线 = 该采样点检测到 GC' : ''}</p>
                     </div>
                     <div className="chart-legend">
                       <span><i style={{ background: 'var(--chart-heap)' }} />已用 <b>{formatMiB(latest.heapUsed)}</b></span>
                       <span><i className="is-dashed" style={{ background: 'var(--chart-heap-2)' }} />已提交 <b>{formatMiB(latest.heapCommitted)}</b></span>
+                      {gcMarkers.length > 0 ? (
+                        <span title="采样区间内 GC 累计次数/耗时增加处的竖向虚线标记"><i className="chart-legend-gc" />GC <b>{gcMarkers.length}</b> 处</span>
+                      ) : null}
                     </div>
                   </div>
                   <TimeSeriesChart
@@ -468,6 +499,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                       { label: '已用堆', color: 'var(--chart-heap)', values: samples.map((s) => s.heapUsed / 1048576), area: true },
                       { label: '已提交', color: 'var(--chart-heap-2)', values: samples.map((s) => s.heapCommitted / 1048576), area: false, dashed: true }
                     ]}
+                    markers={gcMarkers}
                     height={320}
                     formatTick={(value) => Math.round(value).toString()}
                     formatValue={(value) => value.toFixed(1) + ' MiB'}

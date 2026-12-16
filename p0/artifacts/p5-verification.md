@@ -19,7 +19,7 @@
 | release 构建 `npm run tauri -- build --no-bundle` | 退出码 0，耗时约 3m09s；产物 `app/src-tauri/target/release/arthas-studio.exe` **20.92 MB**（debug 为 205.8 MB） |
 | release 资源拷贝 | `target/release/resources/arthas-boot.jar` 存在（148,029 字节） |
 | release 运行依赖 | `WebView2Loader.dll` 0.15 MB 与 exe 同目录 |
-| NSIS 安装包 `npm run tauri -- build --bundles nsis` | 退出码 0；P6 完成后重建：`Arthas Studio_0.1.0_x64-setup.exe` **4.28 MB**，SHA256 `9C9B226836F9D372847AF55F79BDEA7336A88665229BFA0E0122D7B2E0208CFE`（含 P6 页面）；release exe **20.95 MB** |
+| NSIS 安装包 `npm run tauri -- build --bundles nsis` | 退出码 0；P6 完成后重建：`Arthas Studio_0.1.0_x64-setup.exe` **4.28 MB**，SHA256 `9C9B226836F9D372847AF55F79BDEA7336A88665229BFA0E0122D7B2E0208CFE`（含 P6/P7 页面，4.29 MB，SHA256 `FB146FC8EA73D7B20FDFB7056D0A50736EE2B80D1381AF7B725A4F98FE8BD06B`）；release exe **20.95 MB** |
 | 安装包内容 | 静默安装到 `E:\MyDevelopTool\cache\install-verify\Arthas Studio`：`arthas-studio.exe`、`uninstall.exe`、`WebView2Loader.dll`、`resources\arthas-boot.jar` |
 | 卸载 | `uninstall.exe /S` 退出码 0；安装目录被删除；`HKCU\...\Uninstall` 无残留 Arthas Studio 项 |
 | Rust 单测 `cargo test --lib` | **9 passed / 0 failed** |
