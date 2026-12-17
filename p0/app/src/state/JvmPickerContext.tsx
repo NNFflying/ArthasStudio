@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -10,6 +11,7 @@ import {
 import {
   attachJvm,
   errorMessage,
+  isTauriRuntime,
   listJavaProcesses,
   type JavaProcess
 } from '../lib/arthas';
@@ -31,9 +33,19 @@ interface JvmPickerContextValue {
 }
 
 const JvmPickerContext = createContext<JvmPickerContextValue | null>(null);
+const PROCESS_MONITOR_INTERVAL_MS = 3000;
+
+function isLoopbackBaseUrl(baseUrl: string): boolean {
+  try {
+    const hostname = new URL(baseUrl).hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    return hostname === 'localhost' || hostname === '::1' || /^127(?:\.\d{1,3}){3}$/.test(hostname);
+  } catch {
+    return false;
+  }
+}
 
 export function JvmPickerProvider({ children }: { children: ReactNode }) {
-  const { connection, connect, revalidate } = useConnection();
+  const { connection, connect, disconnect, revalidate } = useConnection();
   const [open, setOpen] = useState(false);
   const [processes, setProcesses] = useState<JavaProcess[]>([]);
   const [javaHome, setJavaHome] = useState<string | null>(null);
@@ -44,6 +56,9 @@ export function JvmPickerProvider({ children }: { children: ReactNode }) {
   const [attachError, setAttachError] = useState<string | null>(null);
   const listSeqRef = useRef(0);
   const attachingRef = useRef<number | null>(null);
+  const monitoredTargetRef = useRef<{ pid: number; baseUrl: string } | null>(null);
+  const currentConnectionRef = useRef(connection);
+  currentConnectionRef.current = connection;
 
   const refresh = useCallback(async () => {
     const seq = ++listSeqRef.current;
@@ -69,6 +84,86 @@ export function JvmPickerProvider({ children }: { children: ReactNode }) {
     setOpen(true);
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (connection.status === 'connected') {
+      const pid = connection.info?.pid;
+      monitoredTargetRef.current =
+        pid != null && isLoopbackBaseUrl(connection.baseUrl)
+          ? { pid, baseUrl: connection.baseUrl }
+          : null;
+    } else if (connection.status === 'disconnected') {
+      monitoredTargetRef.current = null;
+    } else if (
+      connection.status === 'error' &&
+      monitoredTargetRef.current?.baseUrl !== connection.baseUrl
+    ) {
+      monitoredTargetRef.current = null;
+    }
+
+    if (!isTauriRuntime()) return;
+
+    let stopped = false;
+    let checking = false;
+    let missingSamples = 0;
+    let exitHandled = false;
+
+    const checkProcess = async () => {
+      if (stopped || checking || attachingRef.current != null) return;
+      const target = monitoredTargetRef.current;
+      const current = currentConnectionRef.current;
+      if (
+        !target ||
+        target.baseUrl !== current.baseUrl ||
+        (current.status !== 'connected' && current.status !== 'error') ||
+        (current.info?.pid != null && current.info.pid !== target.pid)
+      ) {
+        missingSamples = 0;
+        return;
+      }
+
+      checking = true;
+      try {
+        const result = await listJavaProcesses();
+        if (stopped) return;
+        const latestTarget = monitoredTargetRef.current;
+        const latestConnection = currentConnectionRef.current;
+        if (
+          !latestTarget ||
+          latestTarget.pid !== target.pid ||
+          latestTarget.baseUrl !== target.baseUrl ||
+          latestConnection.baseUrl !== target.baseUrl ||
+          (latestConnection.status !== 'connected' && latestConnection.status !== 'error')
+        ) {
+          missingSamples = 0;
+          return;
+        }
+        if (result.processes.some((proc) => proc.pid === target.pid)) {
+          missingSamples = 0;
+          return;
+        }
+
+        missingSamples += 1;
+        if (missingSamples < 2 || exitHandled || attachingRef.current != null) return;
+        exitHandled = true;
+        disconnect();
+        setAttachError('当前监控的 JVM 进程（PID ' + target.pid + '）已退出。请选择另一个正在运行的 Java 进程。');
+        setOpen(true);
+        void refresh();
+      } catch {
+        // A failed process enumeration is inconclusive; keep monitoring without disconnecting.
+        missingSamples = 0;
+      } finally {
+        checking = false;
+      }
+    };
+
+    const timer = window.setInterval(() => void checkProcess(), PROCESS_MONITOR_INTERVAL_MS);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+    };
+  }, [connection.status, connection.baseUrl, connection.info?.pid, disconnect, refresh]);
 
   const closePicker = useCallback(() => {
     if (attachingRef.current != null) return;
