@@ -1,6 +1,6 @@
 [package]
 name = "arthas-studio"
-version = "0.1.3"
+version = "0.1.6"
 description = "Arthas Studio - modern desktop workbench for Arthas"
 authors = ["Arthas Studio"]
 edition = "2021"

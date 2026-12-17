@@ -102,34 +102,20 @@ function shortPoolLabel(name: string): string {
 }
 
 function PoolRow({ pool, compact = false }: { pool: MemoryPool; compact?: boolean }) {
-  const committedPct = pool.max && pool.max > 0
-    ? Math.max(0, Math.min(100, (pool.total / pool.max) * 100))
-    : 100;
-  const usedPct = pool.total > 0 ? Math.max(0, Math.min(100, (pool.used / pool.total) * 100)) : 0;
-  const usagePct = pool.total > 0 ? usedPct : 0;
+  const usagePct = pool.total > 0 ? Math.max(0, Math.min(100, (pool.used / pool.total) * 100)) : 0;
   const maxLabel = pool.max ? formatCapacity(pool.max) : '未定义';
-  const detail =
-    '已使用 ' + formatMiB(pool.used) + ' · 已提交 ' + formatMiB(pool.total) +
-    ' · 最大空间 ' + (pool.max ? formatCapacity(pool.max) : '未定义');
   return (
     <div className={'pool-row' + (compact ? ' is-compact' : '')}>
       <div className="pool-row-top">
         <span className="pool-name" title={pool.name}>{formatPoolName(pool.name)}</span>
         <span className="pool-val mono">{formatMiBValue(pool.used)} / {formatMiBValue(pool.total)} MiB</span>
       </div>
-      <div className="pool-capacity-line">
-        <div className="pool-capacity-track" role="img" aria-label={detail} title={detail}>
-          <span className="pool-capacity-committed" style={{ width: committedPct.toFixed(1) + '%' }}>
-            <i className="pool-capacity-used" style={{ width: usedPct.toFixed(1) + '%' }} />
-          </span>
-        </div>
-        <span className={'pool-capacity-max' + (pool.max ? '' : ' is-undefined')} title={'最大空间：' + maxLabel}>
-          Max {maxLabel}
-        </span>
+      <div className="pool-bar" aria-label={'已使用 ' + formatMiB(pool.used) + ' / 已提交 ' + formatMiB(pool.total)}>
+        <i style={{ width: usagePct.toFixed(1) + '%' }} />
       </div>
-      {!compact ? (
-        <div className="pool-sub">使用率 {usagePct.toFixed(1)}%</div>
-      ) : null}
+      <div className="pool-sub">
+        使用率 {usagePct.toFixed(1)}% · Max {maxLabel}
+      </div>
     </div>
   );
 }
@@ -488,7 +474,8 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                     <small>ms</small>
                   </div>
                   <div className="kpi-foot">
-                    累计 GC <b>{latest.gcCountTotal}</b> 次 · 较上次 <b>+{deltas.gcCount}</b> 次 / <b>+{deltas.gcTime}</b> ms
+                    <div>累计 GC <b>{latest.gcCountTotal}</b> 次 · 较上次 <b>+{deltas.gcCount}</b> 次 / <b>+{deltas.gcTime}</b> ms</div>
+                    <div>平均 GC 暂停 <b>{latest.gcCountTotal > 0 ? (latest.gcTimeTotal / latest.gcCountTotal).toFixed(2) : '—'}</b> ms/次</div>
                   </div>
                 </div>
               </div>

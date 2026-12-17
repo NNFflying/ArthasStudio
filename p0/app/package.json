@@ -1,7 +1,7 @@
 {
   "name": "arthas-studio",
   "private": true,
-  "version": "0.1.3",
+  "version": "0.1.6",
   "type": "module",
   "description": "Arthas Studio - modern desktop workbench for Arthas (P0 shell)",
   "scripts": {

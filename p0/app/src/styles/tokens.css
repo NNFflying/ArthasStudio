@@ -211,8 +211,7 @@ pre {
 :root {
   --chart-heap: #0f8f85;
   --chart-heap-2: #64748b;
-  --pool-capacity-committed: #2563eb;
-  --pool-capacity-used: #f97316;
+  --pool-capacity-used: #0f8f85;
   --chart-threads: #2f6db3;
   --chart-runnable: #0f8f85;
   --chart-grid: rgba(15, 23, 42, 0.08);
@@ -231,8 +230,7 @@ pre {
 [data-theme='dark'] {
   --chart-heap: #2dd4bf;
   --chart-heap-2: #94a3b8;
-  --pool-capacity-committed: #60a5fa;
-  --pool-capacity-used: #fb923c;
+  --pool-capacity-used: #0f8f85;
   --chart-threads: #7dd3fc;
   --chart-runnable: #2dd4bf;
   --chart-grid: rgba(148, 163, 184, 0.13);
