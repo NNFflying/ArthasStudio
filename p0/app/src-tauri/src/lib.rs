@@ -13,6 +13,9 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::Manager;
 
+#[cfg(desktop)]
+use tauri_plugin_window_state::StateFlags;
+
 const MAX_BODY_BYTES: usize = 16 * 1024 * 1024;
 const MAX_HEADER_BYTES: usize = 64 * 1024;
 
@@ -1093,8 +1096,16 @@ async fn shutdown_app(app: tauri::AppHandle, base_url: Option<String>) -> Result
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let app = tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .manage(AttachManager::default())
+        .plugin(tauri_plugin_opener::init());
+    #[cfg(desktop)]
+    let builder = builder.plugin(
+        tauri_plugin_window_state::Builder::default()
+            .with_state_flags(StateFlags::SIZE | StateFlags::MAXIMIZED)
+            .build(),
+    );
+    let app = builder
         .invoke_handler(tauri::generate_handler![
             arthas_post,
             arthas_get_artifact,

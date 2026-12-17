@@ -1,7 +1,11 @@
+import { isTauri } from '@tauri-apps/api/core';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import { ExternalLink, ListTodo, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
 import { useConnection } from '../state/ConnectionContext';
 import { useTasks } from '../state/TaskContext';
 import type { PageId } from '../navigation';
+
+const GITHUB_REPOSITORY_URL = 'https://github.com/NNFflying/ArthasStudio';
 
 interface TopbarProps {
   title: string;
@@ -33,6 +37,17 @@ export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalet
     : failed
       ? (connection.error ?? 'Arthas 连接失败') + ' · 点击重试'
       : '点击设置 Arthas HTTP API 地址';
+  const openRepository = async () => {
+    if (!isTauri()) {
+      window.open(GITHUB_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    try {
+      await openUrl(GITHUB_REPOSITORY_URL);
+    } catch (error) {
+      console.error('无法打开 Arthas Studio GitHub 仓库', error);
+    }
+  };
 
   return (
     <header className="topbar">
@@ -89,16 +104,15 @@ export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalet
         >
           {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
         </button>
-        <a
+        <button
+          type="button"
           className="icon-btn"
-          href="https://github.com/NNFflying/ArthasStudio"
-          target="_blank"
-          rel="noreferrer"
+          onClick={() => void openRepository()}
           aria-label="打开 Arthas Studio GitHub 仓库"
           title="打开 Arthas Studio GitHub 仓库"
         >
           <ExternalLink size={16} />
-        </a>
+        </button>
       </div>
     </header>
   );
