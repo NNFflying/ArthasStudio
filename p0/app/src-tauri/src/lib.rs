@@ -736,6 +736,72 @@ fn find_jdk_tool(tool: &str) -> Option<PathBuf> {
     None
 }
 
+fn legacy_arthas_lib_dir() -> Option<PathBuf> {
+    let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME"))?;
+    let dir = PathBuf::from(home).join(".arthas").join("lib");
+    dir.is_dir().then_some(dir)
+}
+
+fn has_arthas_distribution(dir: &Path) -> bool {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return false;
+    };
+    entries.flatten().any(|entry| {
+        entry.path().join("arthas").join("arthas-core.jar").is_file()
+    })
+}
+
+fn copy_dir_all(src: &Path, dst: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(dst)?;
+    for entry in std::fs::read_dir(src)? {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        let from = entry.path();
+        let to = dst.join(entry.file_name());
+        if file_type.is_dir() {
+            copy_dir_all(&from, &to)?;
+        } else if file_type.is_file() {
+            std::fs::copy(&from, &to)?;
+        }
+    }
+    Ok(())
+}
+
+/// Seed `<install>/app-data/arthas-lib` from the legacy `~/.arthas/lib` cache.
+///
+/// arthas-boot queries the remote repository when ARTHAS_LIB_DIR has no local version,
+/// which can take much longer than the 25s attach timeout (or hang offline). Copying the
+/// existing cache keeps the first attach fast while still keeping all data next to the app.
+fn ensure_arthas_lib_cache(dir: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    if has_arthas_distribution(dir) {
+        return Ok(());
+    }
+    if let Some(legacy) = legacy_arthas_lib_dir() {
+        copy_dir_all(&legacy, dir)?;
+    }
+    Ok(())
+}
+
+/// Strip the Windows verbatim (\\?\) prefix so Java can load classes from the
+/// Arthas distribution under ARTHAS_LIB_DIR. app_data_dir() is canonicalized and
+/// therefore often carries this prefix; arthas-boot turns ARTHAS_LIB_DIR into a
+/// classpath entry, and the JVM fails to resolve \\?\ paths (ClassNotFoundException
+/// com.taobao.arthas.core.Arthas -> attach fail, exit code 1).
+fn strip_verbatim_prefix(path: &Path) -> PathBuf {
+    #[cfg(windows)]
+    {
+        let text = path.to_string_lossy();
+        if let Some(rest) = text.strip_prefix(r"\\?\") {
+            if let Some(unc) = rest.strip_prefix("UNC\\") {
+                return PathBuf::from(format!(r"\\{unc}"));
+            }
+            return PathBuf::from(rest);
+        }
+    }
+    path.to_path_buf()
+}
+
 fn find_boot_jar_beside(exe_dir: &Path) -> Option<PathBuf> {
     let candidates = [
         exe_dir.join("resources").join("arthas-boot.jar"),
@@ -1071,9 +1137,9 @@ fn attach_jvm_blocking(app: &tauri::AppHandle, pid: u32) -> Result<AttachResult,
         .path()
         .app_data_dir()
         .map_err(|e| format!("无法解析应用数据目录：{e}"))?;
-    let arthas_lib_dir = app_data_dir.join("arthas-lib");
-    std::fs::create_dir_all(&arthas_lib_dir)
-        .map_err(|e| format!("无法创建 Arthas 缓存目录 {}：{e}", arthas_lib_dir.display()))?;
+    let arthas_lib_dir = strip_verbatim_prefix(&app_data_dir.join("arthas-lib"));
+    ensure_arthas_lib_cache(&arthas_lib_dir)
+        .map_err(|e| format!("无法准备 Arthas 缓存目录 {}：{e}", arthas_lib_dir.display()))?;
     command.env("ARTHAS_LIB_DIR", &arthas_lib_dir);
     command
         .arg("-jar")
@@ -1085,8 +1151,8 @@ fn attach_jvm_blocking(app: &tauri::AppHandle, pid: u32) -> Result<AttachResult,
         .arg(telnet_port.to_string())
         .arg(pid.to_string())
         .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null());
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
     configure_hidden_command(&mut command);
 
     let child = command
@@ -1114,7 +1180,20 @@ fn attach_jvm_blocking(app: &tauri::AppHandle, pid: u32) -> Result<AttachResult,
                             children.remove(&pid);
                             None
                         } else {
-                            Some(format!("Arthas 附加进程提前退出（{status}）"))
+                            let mut output = String::new();
+                            if let Some(mut out) = child.stdout.take() {
+                                out.read_to_string(&mut output).ok();
+                            }
+                            if let Some(mut err) = child.stderr.take() {
+                                err.read_to_string(&mut output).ok();
+                            }
+                            children.remove(&pid);
+                            let detail = output.trim();
+                            Some(if detail.is_empty() {
+                                format!("Arthas 附加进程提前退出（{status}）")
+                            } else {
+                                format!("Arthas 附加进程提前退出（{status}）：{detail}")
+                            })
                         }
                     }
                     _ => None,
