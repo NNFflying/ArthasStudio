@@ -91,11 +91,11 @@ export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalet
         </button>
         <a
           className="icon-btn"
-          href="https://arthas.aliyun.com/doc/"
+          href="https://github.com/NNFflying/ArthasStudio"
           target="_blank"
           rel="noreferrer"
-          aria-label="打开 Arthas 官方文档"
-          title="打开 Arthas 官方文档"
+          aria-label="打开 Arthas Studio GitHub 仓库"
+          title="打开 Arthas Studio GitHub 仓库"
         >
           <ExternalLink size={16} />
         </a>

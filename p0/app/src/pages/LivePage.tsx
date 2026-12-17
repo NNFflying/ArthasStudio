@@ -102,18 +102,33 @@ function shortPoolLabel(name: string): string {
 }
 
 function PoolRow({ pool, compact = false }: { pool: MemoryPool; compact?: boolean }) {
-  const pct = pool.total > 0 ? Math.max(0, Math.min(100, (pool.used / pool.total) * 100)) : 0;
+  const committedPct = pool.max && pool.max > 0
+    ? Math.max(0, Math.min(100, (pool.total / pool.max) * 100))
+    : 100;
+  const usedPct = pool.total > 0 ? Math.max(0, Math.min(100, (pool.used / pool.total) * 100)) : 0;
+  const usagePct = pool.total > 0 ? usedPct : 0;
+  const maxLabel = pool.max ? formatCapacity(pool.max) : '未定义';
+  const detail =
+    '已使用 ' + formatMiB(pool.used) + ' · 已提交 ' + formatMiB(pool.total) +
+    ' · 最大空间 ' + (pool.max ? formatCapacity(pool.max) : '未定义');
   return (
     <div className={'pool-row' + (compact ? ' is-compact' : '')}>
       <div className="pool-row-top">
         <span className="pool-name" title={pool.name}>{formatPoolName(pool.name)}</span>
         <span className="pool-val mono">{formatMiBValue(pool.used)} / {formatMiBValue(pool.total)} MiB</span>
       </div>
-      <div className="pool-bar"><i style={{ width: pct.toFixed(1) + '%' }} /></div>
-      {!compact ? (
-        <div className="pool-sub">
-          使用率 {pct.toFixed(1)}%{pool.max ? ' · 上限 ' + formatCapacity(pool.max) : ''}
+      <div className="pool-capacity-line">
+        <div className="pool-capacity-track" role="img" aria-label={detail} title={detail}>
+          <span className="pool-capacity-committed" style={{ width: committedPct.toFixed(1) + '%' }}>
+            <i className="pool-capacity-used" style={{ width: usedPct.toFixed(1) + '%' }} />
+          </span>
         </div>
+        <span className={'pool-capacity-max' + (pool.max ? '' : ' is-undefined')} title={'最大空间：' + maxLabel}>
+          Max {maxLabel}
+        </span>
+      </div>
+      {!compact ? (
+        <div className="pool-sub">使用率 {usagePct.toFixed(1)}%</div>
       ) : null}
     </div>
   );
@@ -510,7 +525,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   <div className="live-card-head">
                     <div>
                       <h2>内存池</h2>
-                      <p>memoryInfo · {poolView === 'chart' ? '使用率柱状图' : '已用 / 已提交'}</p>
+                      <p>memoryInfo · {poolView === 'chart' ? '使用率柱状图' : '容量条：已使用 / 已提交 / Max'}</p>
                     </div>
                     <div className="pool-view-toggle" role="group" aria-label="内存池视图切换">
                       <button
