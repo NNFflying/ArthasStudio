@@ -294,6 +294,18 @@ export async function getArthasArtifact(baseUrl: string, path: string): Promise<
   }
 }
 
+/** Save a text/binary download under the app data directory (<install>/app-data/downloads). */
+export async function saveDownload(filename: string, content: string, isBase64 = false): Promise<string> {
+  if (!isTauriRuntime()) {
+    throw new Error('仅 Tauri 桌面端支持保存下载文件。');
+  }
+  try {
+    return await invoke<string>('save_download', { filename, content, isBase64 });
+  } catch (err) {
+    throw new Error(errorMessage(err));
+  }
+}
+
 export async function shutdownApp(baseUrl: string | null): Promise<void> {
   if (!isTauriRuntime()) {
     throw new Error('仅 Tauri 桌面端支持关闭程序。');

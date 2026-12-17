@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Download, FileText, Flame, MonitorCheck, Play, RefreshCw, Square, Stethoscope } from 'lucide-react';
-import { arthasExec, errorMessage, getArthasArtifact } from '../lib/arthas';
+import { arthasExec, errorMessage, getArthasArtifact, saveDownload } from '../lib/arthas';
 import {
   buildJfrCommand, buildProfilerStartCommand, buildProfilerStatusCommand, buildProfilerStopCommand,
   buildFlameTree, defaultJfrForm, defaultProfilerForm, execFailureMessage, flattenFlameNodes, parseCollapsed, parseJfrOutput, parseMarkdownHotspots,
@@ -49,7 +49,7 @@ export default function ProfilerPage() {
   const [jfrMessage, setJfrMessage] = useState<string | null>(null);
   const [jfrOutput, setJfrOutput] = useState<JfrOutput | null>(null);
   const [jfrStatusNote, setJfrStatusNote] = useState<string | null>(null);
-  const [jfrDownloads, setJfrDownloads] = useState<{ file: string; size: number | null; error: string | null } | null>(null);
+  const [jfrDownloads, setJfrDownloads] = useState<{ file: string; size: number | null; error: string | null; path?: string } | null>(null);
 
   // Profiler state
   const [profForm, setProfForm] = useState<ProfilerForm>(defaultProfilerForm);
@@ -147,19 +147,8 @@ export default function ProfilerPage() {
       if (artifact.status === 404) { setJfrDownloads({ file: normalized, size: null, error: 'HTTP 404：文件尚未生成或不在 arthas-output 目录。' }); return; }
       if (artifact.status < 200 || artifact.status >= 300) { setJfrDownloads({ file: normalized, size: null, error: 'HTTP ' + artifact.status + '，无法获取文件。' }); return; }
       if (artifact.size === 0) { setJfrDownloads({ file: normalized, size: 0, error: '文件大小为 0 字节（录制未结束或尚未写入），请先 stop 或 dump。' }); return; }
-      const binary = atob(artifact.dataBase64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const blob = new Blob([bytes], { type: artifact.contentType || 'application/octet-stream' });
-      const href = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = href;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(href), 2000);
-      setJfrDownloads({ file: normalized, size: artifact.size, error: null });
+      const savedPath = await saveDownload(name, artifact.dataBase64, true);
+      setJfrDownloads({ file: normalized, size: artifact.size, error: null, path: savedPath });
     } catch (e) {
       setJfrDownloads({ file: normalized, size: null, error: errorMessage(e) });
     } finally { setJfrBusy(null); }
@@ -330,7 +319,7 @@ export default function ProfilerPage() {
               </div>
               <div className="obs-note">仅 <code>arthas-output/</code> 下的文件可通过 8563 的静态目录获取；stop 后 Arthas 会把输出路径回填到上方输入框。</div>
               {jfrDownloads ? (
-                jfrDownloads.error ? <div className="obs-error" role="alert"><AlertTriangle size={13} /> {jfrDownloads.error}</div> : <div className="obs-banner" role="status"><CheckCircle2 size={14} /><span>已下载 {baseName(jfrDownloads.file)}（{jfrDownloads.size != null ? Math.round(jfrDownloads.size / 1024) + ' KB' : '—'}）。</span></div>
+                jfrDownloads.error ? <div className="obs-error" role="alert"><AlertTriangle size={13} /> {jfrDownloads.error}</div> : <div className="obs-banner" role="status"><CheckCircle2 size={14} /><span>已保存 {baseName(jfrDownloads.file)}（{jfrDownloads.size != null ? Math.round(jfrDownloads.size / 1024) + ' KB' : '—'}）{jfrDownloads.path ? ' → ' : ''}<code className="mono">{jfrDownloads.path}</code></span></div>
               ) : null}
             </section>
           </div>

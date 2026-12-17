@@ -1,3 +1,4 @@
+import { isTauriRuntime, saveDownload } from './arthas';
 import type { ArthasEvent } from './arthas';
 
 // ---------- OGNL text value parser (used by watch / line / tt views) ----------
@@ -445,7 +446,7 @@ export function durationStats(values: number[], bins = 12): DurationStats {
   return { count: values.length, min, avg: sum / values.length, p95: sorted[p95Index], max, histogram };
 }
 
-export function downloadText(filename: string, content: string, mime = 'application/json'): void {
+function downloadViaBrowser(filename: string, content: string, mime: string): void {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
@@ -455,6 +456,16 @@ export function downloadText(filename: string, content: string, mime = 'applicat
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+export function downloadText(filename: string, content: string, mime = 'application/json'): void {
+  if (!isTauriRuntime()) {
+    downloadViaBrowser(filename, content, mime);
+    return;
+  }
+  void saveDownload(filename, content, false).catch(() => {
+    downloadViaBrowser(filename, content, mime);
+  });
 }
 
 export function toCsv(rows: string[][]): string {

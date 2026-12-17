@@ -63,6 +63,116 @@ fn base64_encode(bytes: &[u8]) -> String {
     out
 }
 
+fn base64_decode(text: &str) -> Result<Vec<u8>, String> {
+    let cleaned: Vec<u8> = text
+        .bytes()
+        .filter(|b| !b.is_ascii_whitespace())
+        .collect();
+    if cleaned.is_empty() {
+        return Ok(Vec::new());
+    }
+    if cleaned.len() % 4 != 0 {
+        return Err("无效的 Base64 数据（长度不是 4 的倍数）".to_string());
+    }
+    const fn decode_byte(byte: u8, index: usize) -> Option<u32> {
+        match byte {
+            b'A'..=b'Z' => Some((byte - b'A') as u32),
+            b'a'..=b'z' => Some((byte - b'a') as u32 + 26),
+            b'0'..=b'9' => Some((byte - b'0') as u32 + 52),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            b'=' if index >= 2 => Some(0),
+            _ => None,
+        }
+    }
+    let mut out = Vec::with_capacity(cleaned.len() / 4 * 3);
+    for chunk in cleaned.chunks_exact(4) {
+        let mut vals = [0u32; 4];
+        for (index, byte) in chunk.iter().enumerate() {
+            vals[index] = decode_byte(*byte, index)
+                .ok_or_else(|| "无效的 Base64 数据".to_string())?;
+        }
+        out.push(((vals[0] << 2) | (vals[1] >> 4)) as u8);
+        if chunk[2] != b'=' {
+            out.push((((vals[1] & 0xf) << 4) | (vals[2] >> 2)) as u8);
+        }
+        if chunk[3] != b'=' {
+            out.push((((vals[2] & 0x3) << 6) | vals[3]) as u8);
+        }
+    }
+    Ok(out)
+}
+
+fn safe_download_filename(raw: &str) -> Result<String, String> {
+    let name = raw.trim().replace('\\', "/");
+    let name = name
+        .rsplit('/')
+        .next()
+        .unwrap_or("")
+        .trim()
+        .to_string();
+    if name.is_empty() || name == "." || name == ".." || name.contains(':') {
+        return Err("无效的下载文件名".to_string());
+    }
+    Ok(name)
+}
+
+fn save_download_to_dir(dir: &Path, filename: &str, bytes: &[u8]) -> Result<PathBuf, String> {
+    let name = safe_download_filename(filename)?;
+    std::fs::create_dir_all(dir)
+        .map_err(|e| format!("无法创建下载目录 {}：{e}", dir.display()))?;
+    let candidate_name = |attempt: usize| -> String {
+        if attempt == 0 {
+            name.clone()
+        } else {
+            Path::new(&name)
+                .file_stem()
+                .map(|stem| {
+                    let ext = Path::new(&name)
+                        .extension()
+                        .and_then(|e| e.to_str())
+                        .map(|e| format!(".{e}"))
+                        .unwrap_or_default();
+                    format!("{} ({attempt}){ext}", stem.to_string_lossy())
+                })
+                .unwrap_or_else(|| name.clone())
+        }
+    };
+    let mut path = dir.join(candidate_name(0));
+    let mut attempt = 1;
+    while path.exists() {
+        path = dir.join(candidate_name(attempt));
+        attempt += 1;
+        if attempt > 1000 {
+            return Err("下载文件名冲突过多".to_string());
+        }
+    }
+    std::fs::write(&path, bytes)
+        .map_err(|e| format!("写入下载文件 {} 失败：{e}", path.display()))?;
+    Ok(path)
+}
+
+#[tauri::command]
+fn save_download(
+    app: tauri::AppHandle,
+    filename: String,
+    content: String,
+    is_base64: Option<bool>,
+) -> Result<String, String> {
+    let data_dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("无法解析应用数据目录：{e}"))?;
+    let downloads = data_dir.join("downloads");
+    let bytes = if is_base64.unwrap_or(false) {
+        base64_decode(&content)?
+    } else {
+        content.into_bytes()
+    };
+    let path = save_download_to_dir(&downloads, &filename, &bytes)?;
+    Ok(path.display().to_string())
+}
+
 fn encode_url_path_segment(segment: &str) -> String {
     let mut out = String::new();
     for b in segment.as_bytes() {
@@ -957,6 +1067,14 @@ fn attach_jvm_blocking(app: &tauri::AppHandle, pid: u32) -> Result<AttachResult,
         .ok_or_else(|| "没有可用的 Arthas Telnet 端口（3658–3688 均被占用）".to_string())?;
 
     let mut command = Command::new(&java);
+    let app_data_dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("无法解析应用数据目录：{e}"))?;
+    let arthas_lib_dir = app_data_dir.join("arthas-lib");
+    std::fs::create_dir_all(&arthas_lib_dir)
+        .map_err(|e| format!("无法创建 Arthas 缓存目录 {}：{e}", arthas_lib_dir.display()))?;
+    command.env("ARTHAS_LIB_DIR", &arthas_lib_dir);
     command
         .arg("-jar")
         .arg(&boot_jar)
@@ -1109,6 +1227,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             arthas_post,
             arthas_get_artifact,
+            save_download,
             list_java_processes,
             attach_jvm,
             shutdown_app
