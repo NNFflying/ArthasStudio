@@ -11,7 +11,7 @@ import {
 import { arthasExec, errorMessage, type ArthasEvent } from '../lib/arthas';
 import { useConnection } from './ConnectionContext';
 
-const MAX_SAMPLES = 180;
+const MAX_SAMPLES = 900;
 
 export interface MemoryPool {
   name: string;

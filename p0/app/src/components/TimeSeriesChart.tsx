@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { formatClock } from '../lib/format';
 
 export interface ChartSeries {
@@ -7,6 +7,11 @@ export interface ChartSeries {
   values: Array<number | null>;
   area?: boolean;
   dashed?: boolean;
+  stackId?: string;
+}
+
+interface RenderSeries extends ChartSeries {
+  baseValues: Array<number | null>;
 }
 
 export interface ChartMarker {
@@ -56,6 +61,7 @@ export default function TimeSeriesChart({
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [width, setWidth] = useState(560);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const yDomainRef = useRef<{ yMax: number; ticks: number[] } | null>(null);
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const uid = 'chart-' + rawId;
 
@@ -80,31 +86,118 @@ export default function TimeSeriesChart({
   }, []);
 
   const count = timestamps.length;
+  const renderSeries = useMemo<RenderSeries[]>(() => {
+    const stackTotals = new Map<string, number[]>();
+    return series.map((s) => {
+      if (!s.stackId) {
+        return { ...s, baseValues: Array.from({ length: count }, () => 0) };
+      }
+      const base = stackTotals.get(s.stackId) ?? Array.from({ length: count }, () => 0);
+      const values = s.values.map((value, index) => {
+        if (value == null || !Number.isFinite(value)) return null;
+        const increment = Math.max(0, value);
+        const stacked = base[index] + increment;
+        base[index] = stacked;
+        return stacked;
+      });
+      stackTotals.set(s.stackId, base);
+      return { ...s, values, baseValues: [...base].map((total, index) => total - Math.max(0, s.values[index] ?? 0)) };
+    });
+  }, [series, count]);
   const chart = useMemo(() => {
+    if (count === 0) {
+      yDomainRef.current = null;
+      return { yMax: 1, ticks: [0, 1] };
+    }
     const allValues: number[] = [];
-    for (const s of series) {
+    for (const s of renderSeries) {
       for (const v of s.values) {
         if (v != null && Number.isFinite(v)) allValues.push(v);
       }
     }
-    const maxValue = allValues.length ? Math.max(...allValues) : 0;
-    const padded = maxValue <= 0 ? 1 : maxValue * 1.12;
+    const dataMax = allValues.length ? Math.max(...allValues) : 0;
+    const padded = dataMax <= 0 ? 1 : dataMax * 1.12;
     const step = niceStep(padded / 4);
-    const yMax = Math.ceil(padded / step) * step;
-    const tickCount = Math.max(1, Math.round(yMax / step));
-    const ticks = Array.from({ length: tickCount + 1 }, (_, i) => i * step);
-    return { yMax, ticks };
-  }, [series]);
+    const candidateMax = Math.ceil(padded / step) * step;
+    const candidate = {
+      yMax: candidateMax,
+      ticks: Array.from({ length: Math.max(1, Math.round(candidateMax / step)) + 1 }, (_, i) => i * step)
+    };
+    const previous = yDomainRef.current;
+    const domain = previous && dataMax <= previous.yMax * 0.98 && dataMax >= previous.yMax * 0.6
+      ? previous
+      : candidate;
+    yDomainRef.current = domain;
+    return domain;
+  }, [renderSeries, count]);
 
-  const innerW = Math.max(40, width - MARGIN.left - MARGIN.right);
-  const innerH = Math.max(40, height - MARGIN.top - MARGIN.bottom);
-  const baselineY = MARGIN.top + innerH;
+  const geometry = useMemo(() => {
+    const innerW = Math.max(40, width - MARGIN.left - MARGIN.right);
+    const innerH = Math.max(40, height - MARGIN.top - MARGIN.bottom);
+    const baselineY = MARGIN.top + innerH;
+    const startTime = timestamps[0] ?? 0;
+    const endTime = timestamps[count - 1] ?? startTime;
+    const hasTimeSpan = count > 1 && endTime > startTime;
+    const timeSpan = hasTimeSpan ? endTime - startTime : 1;
+    const xForTimestamp = (timestamp: number) =>
+      hasTimeSpan
+        ? MARGIN.left + ((timestamp - startTime) / timeSpan) * innerW
+        : MARGIN.left + innerW / 2;
+    const xForIndex = (index: number) => xForTimestamp(timestamps[index] ?? startTime);
+    const yFor = (value: number) =>
+      baselineY - (Math.max(0, Math.min(value, chart.yMax)) / chart.yMax) * innerH;
+    const intervals: number[] = [];
+    for (let i = 1; i < count; i++) {
+      const interval = timestamps[i] - timestamps[i - 1];
+      if (interval > 0) intervals.push(interval);
+    }
+    intervals.sort((a, b) => a - b);
+    const medianInterval = intervals.length > 0 ? intervals[Math.floor(intervals.length / 2)] : 0;
+    const gapThresholdMs = medianInterval > 0 ? medianInterval * 1.8 : Number.POSITIVE_INFINITY;
+    const paths = renderSeries.map((s) => {
+      const segments: Array<Array<{ x: number; y: number; baseY: number }>> = [];
+      let current: Array<{ x: number; y: number; baseY: number }> = [];
+      for (let i = 0; i < count; i++) {
+        const value = s.values[i];
+        const isGap = i > 0 && timestamps[i] - timestamps[i - 1] > gapThresholdMs;
+        if (isGap) {
+          if (current.length > 0) segments.push(current);
+          current = [];
+          if (value != null && Number.isFinite(value)) {
+            current.push({ x: xForIndex(i), y: yFor(value), baseY: yFor(s.baseValues[i] ?? 0) });
+          }
+          continue;
+        }
+        if (value == null || !Number.isFinite(value)) {
+          if (current.length > 0) segments.push(current);
+          current = [];
+          continue;
+        }
+        current.push({ x: xForIndex(i), y: yFor(value), baseY: yFor(s.baseValues[i] ?? 0) });
+      }
+      if (current.length > 0) segments.push(current);
+      return segments.map((points) => {
+        const line = points
+          .map((point, index) => (index === 0 ? 'M' : 'L') + point.x.toFixed(1) + ' ' + point.y.toFixed(1))
+          .join(' ');
+        const area =
+          s.area !== false && points.length > 1
+            ? line +
+              ' ' +
+              points
+                .slice()
+                .reverse()
+                .map((point) => 'L' + point.x.toFixed(1) + ' ' + point.baseY.toFixed(1))
+                .join(' ') +
+              ' Z'
+            : null;
+        return { line, area, single: points.length === 1 ? points[0] : null };
+      });
+    });
+    return { innerW, innerH, baselineY, startTime, endTime, hasTimeSpan, timeSpan, xForIndex, yFor, paths };
+  }, [timestamps, renderSeries, width, height, chart.yMax, count]);
 
-  const xFor = (index: number) => {
-    if (count <= 1) return MARGIN.left + innerW;
-    return MARGIN.left + (index / (count - 1)) * innerW;
-  };
-  const yFor = (value: number) => baselineY - (Math.max(0, Math.min(value, chart.yMax)) / chart.yMax) * innerH;
+  const { innerW, innerH, baselineY, startTime, endTime, hasTimeSpan, timeSpan, xForIndex, yFor, paths } = geometry;
 
   const tickDecimals = (() => {
     const step = chart.ticks.length > 1 ? chart.ticks[1] - chart.ticks[0] : 1;
@@ -125,22 +218,78 @@ export default function TimeSeriesChart({
     if (count === 0) return;
     const rect = target.getBoundingClientRect();
     const x = clientX - rect.left;
-    if (count === 1) {
-      setHoverIndex(0);
+    if (count === 1 || !hasTimeSpan) {
+      const ratio = Math.max(0, Math.min(1, (x - MARGIN.left) / innerW));
+      setHoverIndex(Math.round(ratio * (count - 1)));
       return;
     }
-    const ratio = (x - MARGIN.left) / innerW;
-    const index = Math.round(ratio * (count - 1));
-    setHoverIndex(Math.max(0, Math.min(count - 1, index)));
+    const ratio = Math.max(0, Math.min(1, (x - MARGIN.left) / innerW));
+    const targetTime = startTime + ratio * timeSpan;
+    let low = 0;
+    let high = count - 1;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (timestamps[middle] < targetTime) low = middle + 1;
+      else high = middle;
+    }
+    const right = low;
+    const left = Math.max(0, right - 1);
+    const index = Math.abs(timestamps[left] - targetTime) <= Math.abs(timestamps[right] - targetTime) ? left : right;
+    setHoverIndex(index);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<SVGSVGElement>) => {
+    if (count === 0) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End' || event.key === 'Escape') {
+      event.preventDefault();
+    }
+    if (event.key === 'ArrowLeft') {
+      setHoverIndex((previous) => previous == null ? count - 1 : Math.max(0, previous - 1));
+    } else if (event.key === 'ArrowRight') {
+      setHoverIndex((previous) => previous == null ? 0 : Math.min(count - 1, previous + 1));
+    } else if (event.key === 'Home') {
+      setHoverIndex(0);
+    } else if (event.key === 'End') {
+      setHoverIndex(count - 1);
+    } else if (event.key === 'Escape') {
+      setHoverIndex(null);
+    }
   };
 
   const visibleMarkers = useMemo(
     () => markers.filter((m) => m.index >= 0 && m.index < count),
     [markers, count]
   );
+  const renderMarkers = useMemo(() => {
+    const maxMarkers = Math.max(1, Math.floor(innerW / 56));
+    if (visibleMarkers.length <= maxMarkers) return visibleMarkers;
+    if (maxMarkers === 1) return [visibleMarkers[visibleMarkers.length - 1]];
+    const selected: ChartMarker[] = [];
+    const used = new Set<number>();
+    for (let slot = 0; slot < maxMarkers; slot++) {
+      const targetX = MARGIN.left + (slot / (maxMarkers - 1)) * innerW;
+      let best: ChartMarker | null = null;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      for (const marker of visibleMarkers) {
+        if (used.has(marker.index)) continue;
+        const distance = Math.abs(xForIndex(marker.index) - targetX);
+        if (distance < bestDistance) {
+          best = marker;
+          bestDistance = distance;
+        }
+      }
+      if (best && !used.has(best.index)) {
+        selected.push(best);
+        used.add(best.index);
+      }
+    }
+    const last = visibleMarkers[visibleMarkers.length - 1];
+    if (!used.has(last.index)) selected[selected.length - 1] = last;
+    return selected.sort((a, b) => a.index - b.index);
+  }, [visibleMarkers, innerW, xForIndex]);
   const hoverMarker = hoverIndex != null ? visibleMarkers.find((m) => m.index === hoverIndex) ?? null : null;
 
-  const hoverX = hoverIndex != null ? xFor(hoverIndex) : 0;
+  const hoverX = hoverIndex != null ? xForIndex(hoverIndex) : 0;
   const tooltipRows =
     hoverIndex != null
       ? series.map((s) => ({
@@ -161,9 +310,14 @@ export default function TimeSeriesChart({
             height={height}
             viewBox={'0 0 ' + width + ' ' + height}
             role="img"
-            aria-label="时间序列图表"
-            onMouseMove={(event) => handleMove(event.clientX, event.currentTarget)}
-            onMouseLeave={() => setHoverIndex(null)}
+            aria-label="时间序列图表，可用左右方向键查看历史点"
+            tabIndex={0}
+            onPointerMove={(event) => handleMove(event.clientX, event.currentTarget)}
+            onPointerDown={(event) => handleMove(event.clientX, event.currentTarget)}
+            onPointerLeave={() => setHoverIndex(null)}
+            onPointerCancel={() => setHoverIndex(null)}
+            onKeyDown={handleKeyDown}
+            onBlur={() => setHoverIndex(null)}
           >
             <defs>
               {series.map((s, index) => (
@@ -201,14 +355,14 @@ export default function TimeSeriesChart({
               );
             })}
 
-            {visibleMarkers.map((marker, mi) => {
-              const mx = xFor(marker.index);
+            {renderMarkers.map((marker) => {
+              const mx = xForIndex(marker.index);
               const label = marker.label || 'GC';
               const showCount = marker.count != null && marker.count > 1;
               const anchor = mx > MARGIN.left + innerW - 26 ? 'end' : mx < MARGIN.left + 18 ? 'start' : 'middle';
               const labelX = anchor === 'end' ? mx - 4 : anchor === 'start' ? mx + 4 : mx;
               return (
-                <g key={'marker-' + mi} className="chart-marker">
+                <g key={'marker-' + marker.index} className="chart-marker">
                   <line
                     x1={mx}
                     x2={mx}
@@ -238,42 +392,40 @@ export default function TimeSeriesChart({
               );
             })}
 
-            {series.map((s, index) => {
-              const pts = timestamps
-                .map((_, i) => {
-                  const value = s.values[i];
-                  if (value == null || !Number.isFinite(value)) return null;
-                  return { x: xFor(i), y: yFor(value) };
-                })
-                .filter((p): p is { x: number; y: number } => Boolean(p));
-              if (pts.length === 0) return null;
-              const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
-              const area =
-                s.area !== false && pts.length > 1
-                  ? line +
-                    ' L' + pts[pts.length - 1].x.toFixed(1) + ' ' + baselineY +
-                    ' L' + pts[0].x.toFixed(1) + ' ' + baselineY + ' Z'
-                  : null;
-              return (
-                <g key={index}>
-                  {area ? <path d={area} fill={'url(#' + uid + '-fill-' + index + ')'} /> : null}
-                  <path
-                    d={line}
-                    fill="none"
-                    stroke={s.color}
-                    strokeWidth={2}
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    strokeDasharray={s.dashed ? '5 4' : undefined}
-                  />
-                  {pts.length === 1 ? (
-                    <circle cx={pts[0].x} cy={pts[0].y} r={3.2} fill={s.color} />
-                  ) : null}
-                </g>
-              );
-            })}
+            {paths.map((segments, index) => (
+              <g key={index}>
+                {segments.map((segment, segmentIndex) => (
+                  <g key={segmentIndex}>
+                    {segment.area ? <path d={segment.area} fill={'url(#' + uid + '-fill-' + index + ')'} /> : null}
+                    <path
+                      d={segment.line}
+                      fill="none"
+                      stroke={series[index].color}
+                      strokeWidth={2}
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      strokeDasharray={series[index].dashed ? '5 4' : undefined}
+                    />
+                    {segment.single ? (
+                      <circle cx={segment.single.x} cy={segment.single.y} r={3.2} fill={series[index].color} />
+                    ) : null}
+                  </g>
+                ))}
+              </g>
+            ))}
 
-            {count > 0 ? (
+            {count === 1 || !hasTimeSpan ? (
+              <text
+                x={MARGIN.left + innerW / 2}
+                y={height - 6}
+                textAnchor="middle"
+                fontSize="10"
+                fontFamily="var(--font-mono)"
+                fill="var(--chart-axis)"
+              >
+                {formatClock(endTime)}
+              </text>
+            ) : (
               <>
                 <text
                   x={MARGIN.left}
@@ -283,20 +435,18 @@ export default function TimeSeriesChart({
                   fontFamily="var(--font-mono)"
                   fill="var(--chart-axis)"
                 >
-                  {formatClock(timestamps[0])}
+                  {formatClock(startTime)}
                 </text>
-                {count > 2 ? (
-                  <text
-                    x={MARGIN.left + innerW / 2}
-                    y={height - 6}
-                    textAnchor="middle"
-                    fontSize="10"
-                    fontFamily="var(--font-mono)"
-                    fill="var(--chart-axis)"
-                  >
-                    {formatClock(timestamps[Math.floor((count - 1) / 2)])}
-                  </text>
-                ) : null}
+                <text
+                  x={MARGIN.left + innerW / 2}
+                  y={height - 6}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontFamily="var(--font-mono)"
+                  fill="var(--chart-axis)"
+                >
+                  {formatClock(startTime + timeSpan / 2)}
+                </text>
                 <text
                   x={MARGIN.left + innerW}
                   y={height - 6}
@@ -305,10 +455,10 @@ export default function TimeSeriesChart({
                   fontFamily="var(--font-mono)"
                   fill="var(--chart-axis)"
                 >
-                  {formatClock(timestamps[count - 1])}
+                  {formatClock(endTime)}
                 </text>
               </>
-            ) : null}
+            )}
 
             {hoverIndex != null ? (
               <g>
@@ -321,7 +471,7 @@ export default function TimeSeriesChart({
                   strokeWidth={1}
                   strokeDasharray="3 3"
                 />
-                {series.map((s, index) => {
+                {renderSeries.map((s, index) => {
                   const value = s.values[hoverIndex];
                   if (value == null || !Number.isFinite(value)) return null;
                   return (

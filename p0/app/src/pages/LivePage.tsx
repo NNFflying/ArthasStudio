@@ -13,7 +13,7 @@ import {
   Timer
 } from 'lucide-react';
 import ConnectionForm from '../components/ConnectionForm';
-import TimeSeriesChart, { type ChartMarker } from '../components/TimeSeriesChart';
+import TimeSeriesChart, { type ChartMarker, type ChartSeries } from '../components/TimeSeriesChart';
 import {
   formatCapacity,
   formatClock,
@@ -37,13 +37,25 @@ interface LivePageProps {
 
 const STATE_ORDER = ['RUNNABLE', 'WAITING', 'TIMED_WAITING', 'BLOCKED', 'NEW', 'TERMINATED'];
 const POOL_VIEW_KEY = 'arthas-studio-pool-view';
+const TIME_WINDOW_KEY = 'arthas-studio-live-window';
+const TIME_WINDOWS = [60_000, 300_000, 900_000] as const;
 type PoolView = 'bars' | 'chart';
+type TimeWindow = typeof TIME_WINDOWS[number];
 
 function initialPoolView(): PoolView {
   try {
     return window.localStorage.getItem(POOL_VIEW_KEY) === 'chart' ? 'chart' : 'bars';
   } catch {
     return 'bars';
+  }
+}
+
+function initialTimeWindow(): TimeWindow {
+  try {
+    const stored = Number(window.localStorage.getItem(TIME_WINDOW_KEY));
+    return TIME_WINDOWS.includes(stored as TimeWindow) ? stored as TimeWindow : 300_000;
+  } catch {
+    return 300_000;
   }
 }
 
@@ -114,7 +126,7 @@ function PoolRow({ pool, compact = false }: { pool: MemoryPool; compact?: boolea
         <i style={{ width: usagePct.toFixed(1) + '%' }} />
       </div>
       <div className="pool-sub">
-        使用率 {usagePct.toFixed(1)}% · Max {maxLabel}
+        占已提交 {usagePct.toFixed(1)}% · Max {maxLabel}
       </div>
     </div>
   );
@@ -143,11 +155,11 @@ function PoolBarGroup({
       {displayPools.length === 0 ? (
         <div className="pool-more">{empty}</div>
       ) : (
-        <div className="pool-bars" role="img" aria-label={title + '使用率柱状图'}>
+        <div className="pool-bars" role="img" aria-label={title + '占已提交比例柱状图'}>
           {displayPools.map((pool) => {
             const pct = pool.total > 0 ? Math.max(0, Math.min(100, (pool.used / pool.total) * 100)) : 0;
             const fullName = formatPoolName(pool.name);
-            const detail = fullName + ' · 已用 ' + formatMiB(pool.used) + ' / 已提交 ' + formatMiB(pool.total) + ' · 使用率 ' + pct.toFixed(1) + '%';
+            const detail = fullName + ' · 已用 ' + formatMiB(pool.used) + ' / 已提交 ' + formatMiB(pool.total) + ' · 占已提交 ' + pct.toFixed(1) + '%';
             return (
               <div className="pool-bar-item" key={pool.name} title={detail}>
                 <span className="pool-bar-pct mono">{pct.toFixed(1)}%</span>
@@ -181,6 +193,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
   const { samples, latest, paused, setPaused, intervalMs, setIntervalMs, refreshNow, lastError, lastUpdatedAt, fetchCount, loading, sampling } = useLive();
 
   const [poolView, setPoolView] = useState<PoolView>(initialPoolView);
+  const [timeWindowMs, setTimeWindowMs] = useState<TimeWindow>(initialTimeWindow);
 
   useEffect(() => {
     try {
@@ -189,6 +202,21 @@ export default function LivePage({ onNavigate }: LivePageProps) {
       // ignore storage failures
     }
   }, [poolView]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TIME_WINDOW_KEY, String(timeWindowMs));
+    } catch {
+      // ignore storage failures
+    }
+  }, [timeWindowMs]);
+
+  const visibleSamples = useMemo(() => {
+    if (samples.length === 0) return [];
+    const cutoff = samples[samples.length - 1].receivedAt - timeWindowMs;
+    const firstVisible = samples.findIndex((sample) => sample.receivedAt >= cutoff);
+    return firstVisible <= 0 ? samples : samples.slice(firstVisible);
+  }, [samples, timeWindowMs]);
 
   const topThreads = useMemo(() => (latest ? topThreadsOf(latest.threads) : []), [latest]);
   const orderedHeapPools = useMemo(
@@ -200,8 +228,8 @@ export default function LivePage({ onNavigate }: LivePageProps) {
     [latest]
   );
   const peakThreads = useMemo(
-    () => samples.reduce((max, sample) => Math.max(max, sample.threadCount), 0),
-    [samples]
+    () => visibleSamples.reduce((max, sample) => Math.max(max, sample.threadCount), 0),
+    [visibleSamples]
   );
   const stateKeys = useMemo(() => {
     if (!latest) return [];
@@ -210,12 +238,54 @@ export default function LivePage({ onNavigate }: LivePageProps) {
     const extras = present.filter((key) => !STATE_ORDER.includes(key)).sort();
     return [...ordered, ...extras];
   }, [latest]);
+  const chartTimestamps = useMemo(() => visibleSamples.map((sample) => sample.receivedAt), [visibleSamples]);
+  const heapSeries = useMemo<ChartSeries[]>(
+    () => [
+      { label: '已用堆', color: 'var(--chart-heap)', values: visibleSamples.map((sample) => sample.heapUsed / 1048576), area: true },
+      { label: '已提交', color: 'var(--chart-heap-2)', values: visibleSamples.map((sample) => sample.heapCommitted / 1048576), area: false, dashed: true }
+    ],
+    [visibleSamples]
+  );
+  const threadSeries = useMemo<ChartSeries[]>(
+    () => [
+      { label: '活跃线程', color: 'var(--chart-threads)', values: visibleSamples.map((sample) => sample.threadCount), area: true },
+      { label: 'RUNNABLE', color: 'var(--chart-runnable)', values: visibleSamples.map((sample) => sample.runnableCount), area: false }
+    ],
+    [visibleSamples]
+  );
+  const trendStateKeys = useMemo(() => {
+    const present = new Set<string>();
+    for (const sample of visibleSamples) {
+      for (const [state, count] of Object.entries(sample.threadStates)) {
+        if (count > 0) present.add(state);
+      }
+    }
+    const ordered = STATE_ORDER.filter((state) => present.has(state));
+    const extras = [...present].filter((state) => !STATE_ORDER.includes(state)).sort();
+    return [...ordered, ...extras];
+  }, [visibleSamples]);
+  const threadStateSeries = useMemo<ChartSeries[]>(
+    () => trendStateKeys.map((state) => {
+      const meta = threadStateMeta(state);
+      return {
+        label: meta.label,
+        color: 'var(--' + meta.cls + ')',
+        values: visibleSamples.map((sample) => sample.threadStates[state] ?? 0),
+        area: true,
+        stackId: 'thread-state'
+      };
+    }),
+    [visibleSamples, trendStateKeys]
+  );
+  const sampleWindowMs = visibleSamples.length > 1
+    ? Math.max(0, visibleSamples[visibleSamples.length - 1].receivedAt - visibleSamples[0].receivedAt)
+    : 0;
 
   const gcMarkers = useMemo<ChartMarker[]>(() => {
     const markers: ChartMarker[] = [];
-    for (let i = 1; i < samples.length; i++) {
-      const prev = samples[i - 1];
-      const cur = samples[i];
+    for (let i = 1; i < visibleSamples.length; i++) {
+      const prev = visibleSamples[i - 1];
+      const cur = visibleSamples[i];
       const countDelta = cur.gcCountTotal - prev.gcCountTotal;
       const timeDelta = cur.gcTimeTotal - prev.gcTimeTotal;
       if (countDelta <= 0 && timeDelta <= 0) continue;
@@ -237,7 +307,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
       });
     }
     return markers;
-  }, [samples]);
+  }, [visibleSamples]);
 
   const deltas = useMemo(() => {
     if (samples.length < 2) return { gcCount: 0, gcTime: 0 };
@@ -363,6 +433,19 @@ export default function LivePage({ onNavigate }: LivePageProps) {
             </div>
             <div className="live-toolbar-actions">
               <label className="live-interval">
+                时间范围
+                <select
+                  className="select live-select"
+                  value={timeWindowMs}
+                  onChange={(event) => setTimeWindowMs(Number(event.target.value) as TimeWindow)}
+                  aria-label="图表时间范围"
+                >
+                  <option value={60_000}>1 分钟</option>
+                  <option value={300_000}>5 分钟</option>
+                  <option value={900_000}>15 分钟</option>
+                </select>
+              </label>
+              <label className="live-interval">
                 采样间隔
                 <select
                   className="select live-select"
@@ -423,13 +506,13 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   </div>
                   <div className="kpi-value">
                     {formatMiBValue(latest.heapUsed)}
-                    <small>MiB / {formatCapacity(latest.heapMax ?? latest.heapCommitted)}</small>
+                    <small>MiB / {formatCapacity(latest.heapCommitted)}</small>
                   </div>
                   <div className="live-meter">
-                    <i style={{ width: formatPercentNumber(latest.heapUsed, latest.heapMax ?? latest.heapCommitted) + '%' }} />
+                    <i style={{ width: formatPercentNumber(latest.heapUsed, latest.heapCommitted) + '%' }} />
                   </div>
                   <div className="kpi-foot">
-                    已提交 <b>{formatCapacity(latest.heapCommitted)}</b> · 使用率 <b>{formatPercent(latest.heapUsed, latest.heapMax ?? latest.heapCommitted)}</b>
+                    占已提交 <b>{formatPercent(latest.heapUsed, latest.heapCommitted)}</b> · Max <b>{formatCapacity(latest.heapMax)}</b>
                   </div>
                 </div>
 
@@ -440,13 +523,13 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   </div>
                   <div className="kpi-value">
                     {formatMiBValue(latest.nonheapUsed)}
-                    <small>MiB</small>
+                    <small>MiB / {formatCapacity(latest.nonheapCommitted)}</small>
                   </div>
                   <div className="live-meter is-sky">
                     <i style={{ width: formatPercentNumber(latest.nonheapUsed, latest.nonheapCommitted) + '%' }} />
                   </div>
                   <div className="kpi-foot">
-                    已提交 <b>{formatCapacity(latest.nonheapCommitted)}</b> · 占已提交 <b>{formatPercent(latest.nonheapUsed, latest.nonheapCommitted)}</b>
+                    占已提交 <b>{formatPercent(latest.nonheapUsed, latest.nonheapCommitted)}</b> · Max <b>{formatCapacity(latest.nonheapMax)}</b>
                   </div>
                 </div>
 
@@ -466,7 +549,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
 
                 <div className="kpi-card">
                   <div className="kpi-top">
-                    <span>GC 累计暂停</span>
+                    <span>GC 累计耗时</span>
                     <span className="kpi-icon amber"><Timer size={15} /></span>
                   </div>
                   <div className="kpi-value">
@@ -475,7 +558,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   </div>
                   <div className="kpi-foot">
                     <div>累计 GC <b>{latest.gcCountTotal}</b> 次 · 较上次 <b>+{deltas.gcCount}</b> 次 / <b>+{deltas.gcTime}</b> ms</div>
-                    <div>平均 GC 暂停 <b>{latest.gcCountTotal > 0 ? (latest.gcTimeTotal / latest.gcCountTotal).toFixed(2) : '—'}</b> ms/次</div>
+                    <div>平均 GC 耗时 <b>{latest.gcCountTotal > 0 ? (latest.gcTimeTotal / latest.gcCountTotal).toFixed(2) : '—'}</b> ms/次</div>
                   </div>
                 </div>
               </div>
@@ -485,22 +568,19 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   <div className="live-card-head">
                     <div>
                       <h2>堆内存趋势</h2>
-                      <p>MiB · 最近 {samples.length} 个采样点 · 悬停查看历史值{gcMarkers.length > 0 ? ' · 橙色虚线 = 该采样点检测到 GC' : ''}</p>
+                      <p>MiB · 最近 {formatDurationMs(sampleWindowMs)} / {visibleSamples.length} 个采样点 · 悬停查看历史值{gcMarkers.length > 0 ? ' · 橙色虚线 = 该采样区间检测到 GC' : ''}</p>
                     </div>
                     <div className="chart-legend">
                       <span><i style={{ background: 'var(--chart-heap)' }} />已用 <b>{formatMiB(latest.heapUsed)}</b></span>
                       <span><i className="is-dashed" style={{ background: 'var(--chart-heap-2)' }} />已提交 <b>{formatMiB(latest.heapCommitted)}</b></span>
                       {gcMarkers.length > 0 ? (
-                        <span title="采样区间内 GC 累计次数/耗时增加处的竖向虚线标记"><i className="chart-legend-gc" />GC <b>{gcMarkers.length}</b> 处</span>
+                        <span title="采样区间内 GC 累计次数/耗时增加处的竖向虚线标记"><i className="chart-legend-gc" />GC <b>{gcMarkers.length}</b> 个区间</span>
                       ) : null}
                     </div>
                   </div>
                   <TimeSeriesChart
-                    timestamps={samples.map((s) => s.receivedAt)}
-                    series={[
-                      { label: '已用堆', color: 'var(--chart-heap)', values: samples.map((s) => s.heapUsed / 1048576), area: true },
-                      { label: '已提交', color: 'var(--chart-heap-2)', values: samples.map((s) => s.heapCommitted / 1048576), area: false, dashed: true }
-                    ]}
+                    timestamps={chartTimestamps}
+                    series={heapSeries}
                     markers={gcMarkers}
                     height={320}
                     formatTick={(value) => Math.round(value).toString()}
@@ -512,7 +592,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   <div className="live-card-head">
                     <div>
                       <h2>内存池</h2>
-                      <p>memoryInfo · {poolView === 'chart' ? '使用率柱状图' : '容量条：已使用 / 已提交 / Max'}</p>
+                      <p>memoryInfo · {poolView === 'chart' ? '占已提交比例柱状图' : '容量条：已使用 / 已提交 / Max'}</p>
                     </div>
                     <div className="pool-view-toggle" role="group" aria-label="内存池视图切换">
                       <button
@@ -540,7 +620,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                       <div className="pool-group">
                         <div className="pool-group-title">
                           堆内存池
-                          <span className="mono">{formatPercent(latest.heapUsed, latest.heapMax ?? latest.heapCommitted)}</span>
+                          <span className="mono" title="占已提交">{formatPercent(latest.heapUsed, latest.heapCommitted)}</span>
                         </div>
                         {orderedHeapPools.length > 0
                           ? orderedHeapPools.map((pool) => <PoolRow key={pool.name} pool={pool} />)
@@ -549,7 +629,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                       <div className="pool-group">
                         <div className="pool-group-title">
                           非堆内存池
-                          <span className="mono">{formatPercent(latest.nonheapUsed, latest.nonheapCommitted)}</span>
+                          <span className="mono" title="占已提交">{formatPercent(latest.nonheapUsed, latest.nonheapCommitted)}</span>
                         </div>
                         {orderedNonheapPools.slice(0, 8).map((pool) => <PoolRow key={pool.name} pool={pool} compact />)}
                         {orderedNonheapPools.length > 8 ? (
@@ -561,10 +641,10 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                       </div>
                     </>
                   ) : (
-                    <div className="pool-chart" aria-label="内存池使用率柱状图">
+                    <div className="pool-chart" aria-label="内存池占已提交比例柱状图">
                       <PoolBarGroup
                         title="堆内存池"
-                        totalLabel={formatPercent(latest.heapUsed, latest.heapMax ?? latest.heapCommitted)}
+                        totalLabel={formatPercent(latest.heapUsed, latest.heapCommitted)}
                         pools={orderedHeapPools}
                         kind="heap"
                         empty="该 JVM 未返回细分堆池"
@@ -594,11 +674,8 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                     </div>
                   </div>
                   <TimeSeriesChart
-                    timestamps={samples.map((s) => s.receivedAt)}
-                    series={[
-                      { label: '活跃线程', color: 'var(--chart-threads)', values: samples.map((s) => s.threadCount), area: true },
-                      { label: 'RUNNABLE', color: 'var(--chart-runnable)', values: samples.map((s) => s.runnableCount), area: false }
-                    ]}
+                    timestamps={chartTimestamps}
+                    series={threadSeries}
                     height={196}
                     formatTick={(value) => Math.round(value).toString()}
                     formatValue={(value) => Math.round(value).toString() + ' 个线程'}
@@ -648,6 +725,37 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                   </div>
                 </section>
               </div>
+
+              <section className="card live-card">
+                <div className="live-card-head">
+                  <div>
+                    <h2>线程状态趋势</h2>
+                    <p>堆叠展示所选时间范围内各线程状态的数量变化</p>
+                  </div>
+                  <div className="chart-legend">
+                    {trendStateKeys.map((state) => {
+                      const meta = threadStateMeta(state);
+                      return (
+                        <span key={state}>
+                          <i style={{ background: 'var(--' + meta.cls + ')' }} />
+                          {meta.label} <b>{latest.threadStates[state] ?? 0}</b>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+                {trendStateKeys.length > 0 ? (
+                  <TimeSeriesChart
+                    timestamps={chartTimestamps}
+                    series={threadStateSeries}
+                    height={220}
+                    formatTick={(value) => Math.round(value).toString()}
+                    formatValue={(value) => Math.round(value).toString() + ' 个线程'}
+                  />
+                ) : (
+                  <div className="chart-empty" style={{ height: 220 }}>dashboard 未返回线程状态数据</div>
+                )}
+              </section>
 
               <div className="live-grid live-grid-bottom">
                 <section className="card live-card">

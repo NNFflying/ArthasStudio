@@ -2484,6 +2484,12 @@ button.target-card:hover {
 .chart-wrap svg {
   display: block;
   width: 100%;
+  touch-action: pan-y;
+}
+.chart-wrap svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 .chart-empty {
   display: grid;
