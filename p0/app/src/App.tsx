@@ -1,24 +1,27 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
-import OverviewPage from './pages/OverviewPage';
-import CatalogPage from './pages/CatalogPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import LivePage from './pages/LivePage';
 import ConsolePage from './pages/ConsolePage';
 import WatchPage from './pages/WatchPage';
 import TracePage from './pages/TracePage';
-import TtPage from './pages/TtPage';
-import ClassesPage from './pages/ClassesPage';
-import HotswapPage from './pages/HotswapPage';
-import RuntimePage from './pages/RuntimePage';
-import ProfilerPage from './pages/ProfilerPage';
-import ConfigPage from './pages/ConfigPage';
-import ClassLoaderPage from './pages/ClassLoaderPage';
-import ToolboxPage from './pages/ToolboxPage';
-import LinePage from './pages/LinePage';
-import TasksPage from './pages/TasksPage';
+
+// Pages that mount on demand are split out of the first-load bundle; the
+// always-mounted workbench pages (Live/Console/Watch/Trace) stay eager.
+const OverviewPage = lazy(() => import('./pages/OverviewPage'));
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const TtPage = lazy(() => import('./pages/TtPage'));
+const LinePage = lazy(() => import('./pages/LinePage'));
+const ClassesPage = lazy(() => import('./pages/ClassesPage'));
+const HotswapPage = lazy(() => import('./pages/HotswapPage'));
+const RuntimePage = lazy(() => import('./pages/RuntimePage'));
+const ProfilerPage = lazy(() => import('./pages/ProfilerPage'));
+const ConfigPage = lazy(() => import('./pages/ConfigPage'));
+const ClassLoaderPage = lazy(() => import('./pages/ClassLoaderPage'));
+const ToolboxPage = lazy(() => import('./pages/ToolboxPage'));
+const TasksPage = lazy(() => import('./pages/TasksPage'));
 import CommandDrawer from './components/CommandDrawer';
 import CommandPalette from './components/CommandPalette';
 import ConnectionDialog from './components/ConnectionDialog';
@@ -145,31 +148,33 @@ function AppShell() {
           onNavigate={navigate}
         />
         <main className="app-content">
-          {page === 'live' ? <LivePage onNavigate={navigate} /> : null}
-          {page === 'overview' ? <OverviewPage onNavigate={navigate} /> : null}
-          {page === 'catalog' ? <CatalogPage onSelect={openCommand} /> : null}
-          {isPlaceholder ? (
-            <PlaceholderPage meta={pageMeta} onNavigate={navigate} onSelectCommand={openCommand} />
-          ) : null}
-          <div className={'console-host' + (page === 'console' ? '' : ' is-hidden')}>
-            <ConsolePage active={page === 'console'} onNavigate={navigate} onOpenConnection={openDialog} />
-          </div>
-          <div className={'obs-host' + (page === 'watch' ? '' : ' is-hidden')}>
-            <WatchPage active={page === 'watch'} />
-          </div>
-          <div className={'obs-host' + (page === 'trace' ? '' : ' is-hidden')}>
-            <TracePage active={page === 'trace'} />
-          </div>
-          {page === 'tt' ? <TtPage /> : null}
-          {page === 'line' ? <LinePage /> : null}
-          {page === 'classes' ? <ClassesPage /> : null}
-          {page === 'hotswap' ? <HotswapPage /> : null}
-          {page === 'runtime' ? <RuntimePage /> : null}
-          {page === 'profiler' ? <ProfilerPage /> : null}
-          {page === 'config' ? <ConfigPage /> : null}
-          {page === 'classloader' ? <ClassLoaderPage /> : null}
-          {page === 'toolbox' ? <ToolboxPage /> : null}
-          {page === 'tasks' ? <TasksPage onNavigate={navigate} /> : null}
+          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+            {page === 'live' ? <LivePage onNavigate={navigate} /> : null}
+            {page === 'overview' ? <OverviewPage onNavigate={navigate} /> : null}
+            {page === 'catalog' ? <CatalogPage onSelect={openCommand} /> : null}
+            {isPlaceholder ? (
+              <PlaceholderPage meta={pageMeta} onNavigate={navigate} onSelectCommand={openCommand} />
+            ) : null}
+            <div className={'console-host' + (page === 'console' ? '' : ' is-hidden')}>
+              <ConsolePage active={page === 'console'} onNavigate={navigate} onOpenConnection={openDialog} />
+            </div>
+            <div className={'obs-host' + (page === 'watch' ? '' : ' is-hidden')}>
+              <WatchPage active={page === 'watch'} />
+            </div>
+            <div className={'obs-host' + (page === 'trace' ? '' : ' is-hidden')}>
+              <TracePage active={page === 'trace'} />
+            </div>
+            {page === 'tt' ? <TtPage /> : null}
+            {page === 'line' ? <LinePage /> : null}
+            {page === 'classes' ? <ClassesPage /> : null}
+            {page === 'hotswap' ? <HotswapPage /> : null}
+            {page === 'runtime' ? <RuntimePage /> : null}
+            {page === 'profiler' ? <ProfilerPage /> : null}
+            {page === 'config' ? <ConfigPage /> : null}
+            {page === 'classloader' ? <ClassLoaderPage /> : null}
+            {page === 'toolbox' ? <ToolboxPage /> : null}
+            {page === 'tasks' ? <TasksPage onNavigate={navigate} /> : null}
+          </Suspense>
         </main>
       </div>
 
