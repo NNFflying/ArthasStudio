@@ -1,6 +1,7 @@
 import { isTauri } from '@tauri-apps/api/core';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { ExternalLink, ListTodo, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react';
+import { baseUrlLabel } from '../lib/arthas';
 import { useConnection } from '../state/ConnectionContext';
 import { useTasks } from '../state/TaskContext';
 import type { PageId } from '../navigation';
@@ -32,11 +33,15 @@ export default function Topbar({ title, collapsed, onToggleCollapse, onOpenPalet
       : failed
         ? '连接失败'
         : '连接 Arthas';
+  const tunnelHint =
+    connection.scope === 'ssh-tunnel' && connection.tunnel
+      ? '（SSH 隧道 → ' + (connection.tunnel.user ? connection.tunnel.user + '@' : '') + connection.tunnel.host + '）'
+      : '';
   const pillTitle = connected
-    ? '已连接 ' + connection.baseUrl + (connection.info?.pid != null ? ' · PID ' + connection.info.pid : '') + ' · 点击打开连接设置'
+    ? '已连接 ' + baseUrlLabel(connection.baseUrl) + tunnelHint + (connection.info?.pid != null ? ' · PID ' + connection.info.pid : '') + ' · 点击打开连接设置'
     : failed
       ? (connection.error ?? 'Arthas 连接失败') + ' · 点击重试'
-      : '点击设置 Arthas HTTP API 地址';
+      : '点击设置 Arthas HTTP API 地址（本机 / 远程服务器）';
   const openRepository = async () => {
     if (!isTauri()) {
       window.open(GITHUB_REPOSITORY_URL, '_blank', 'noopener,noreferrer');

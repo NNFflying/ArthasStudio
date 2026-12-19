@@ -37,6 +37,13 @@ Arthas 是一个强大的 Java 诊断工具，但它的全部交互都在命令�
 - 进入软件后可随时从 **侧栏目标卡 / 实时监控页 / 终端顶栏** 切换监控目标
 - 切换目标时先在下一个空闲端口附加新进程，成功后才停止旧实例（失败保留当前连接）
 
+### 远程服务器连接（HTTP 直连 / SSH 隧道）
+
+- 连接设置提供两种方式：**本机 / 远程直连** 与 **SSH 隧道（远程服务器）**
+- **远程直连**：填写 `http://服务器IP:8563`（远程 Arthas 需以 `--target-ip 0.0.0.0` 启动）；非本机访问时 Arthas 要求 Basic 鉴权，填写与启动参数 `--username` / `--password` 对应的用户名和密码即可
+- **SSH 隧道**：填写 SSH 服务器、SSH 端口、用户名（私钥文件可选）与远程 Arthas HTTP 端口；基于系统 OpenSSH 客户端创建 `127.0.0.1` 本地端口转发后自动连接（需提前配置免密登录：私钥文件、ssh-agent 或 `~/.ssh/config`）
+- 连接方式与隧道配置会自动保存，下次启动自动重连；关闭程序时只结束本应用建立的 SSH 隧道，不会向远程 Arthas 发送 `stop`
+
 ### 实时 JVM 监控（Dashboard）
 
 | 指标 | 展示方式 |
@@ -187,7 +194,8 @@ npm --prefix p0/app run tauri -- build --bundles nsis
 | 限制 | 说明 |
 | --- | --- |
 | HTTP 终端不是 TTY | `cls / keymap / jobs / kill / fg / bg / quit / plaintext / wc` 等 TTY 专用命令不可用 |
-| Basic Auth / HTTPS | 当前仅支持本地明文 HTTP 连接 |
+| HTTPS | 直连仅支持 HTTP（明文）；远程推荐 SSH 隧道加密转发，不支持 HTTPS 直连 |
+| SSH 登录方式 | SSH 隧道使用系统 OpenSSH 客户端与免密登录（密钥 / ssh-agent / ssh config），不支持在应用内输入密码 |
 | profiler 平台限制 | AsyncProfiler 仅支持 Linux/macOS，Windows 目标会展示错误提示 |
 | perfcounter | JDK 21/Windows 上可能需额外 JVM 参数，Linux/JDK 17 复测中 |
 | trace -x | Arthas 4.3.6 的 trace 不支持 `-x` 参数 |
@@ -201,7 +209,7 @@ npm --prefix p0/app run tauri -- build --bundles nsis
 | --- | --- |
 | 桌面框架 | Tauri 2（Rust 后端 + WebView2 前端） |
 | 前端 | React 18 + TypeScript + Vite 6 |
-| 后端 | Rust（HTTP 客户端、JVM 进程发现、自动 Attach、产物下载） |
+| 后端 | Rust（HTTP 客户端、JVM 进程发现、自动 Attach、SSH 隧道、产物下载） |
 | 协议 | Arthas HTTP API（7 个 action：exec / init_session / async_exec / pull_results / interrupt_job / join_session / close_session） |
 | 设计 | 浅色/深色主题 CSS Variables，响应式布局 |
 

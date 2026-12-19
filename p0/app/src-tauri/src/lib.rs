@@ -9,6 +9,7 @@ use std::io::{BufRead, BufReader, ErrorKind, Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream, ToSocketAddrs};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::Manager;
@@ -296,9 +297,13 @@ fn http_get_bytes(base_url: &str, path: &str, timeout_ms: u64) -> Result<(u16, S
     }
     let mut stream = stream
         .ok_or_else(|| map_connect_error(last_err, &parsed.address, base_url.trim()))?;
+    let auth_header = match &parsed.auth {
+        Some(value) => format!("Authorization: {value}\r\n"),
+        None => String::new(),
+    };
     let request = format!(
-        "GET {} HTTP/1.1\r\nHost: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n",
-        path, parsed.authority
+        "GET {} HTTP/1.1\r\nHost: {}\r\n{}Accept: */*\r\nConnection: close\r\n\r\n",
+        path, parsed.authority, auth_header
     );
     stream
         .set_write_timeout(Some(remaining_timeout(&deadline)?))
@@ -351,6 +356,35 @@ struct ParsedUrl {
     authority: String,
     address: String,
     path: String,
+    /// Optional pre-built Basic Authorization header value (credentials from userinfo).
+    auth: Option<String>,
+}
+
+fn hex_digit(byte: u8) -> Option<u8> {
+    match byte {
+        b'0'..=b'9' => Some(byte - b'0'),
+        b'a'..=b'f' => Some(byte - b'a' + 10),
+        b'A'..=b'F' => Some(byte - b'A' + 10),
+        _ => None,
+    }
+}
+
+fn percent_decode(value: &str) -> String {
+    let bytes = value.as_bytes();
+    let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            if let (Some(hi), Some(lo)) = (hex_digit(bytes[i + 1]), hex_digit(bytes[i + 2])) {
+                out.push((hi << 4) | lo);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 fn parse_base_url(base_url: &str) -> Result<ParsedUrl, String> {
@@ -361,18 +395,32 @@ fn parse_base_url(base_url: &str) -> Result<ParsedUrl, String> {
     if rest.is_empty() {
         return Err("Arthas 服务地址为空".to_string());
     }
-    let (authority, base_path) = match rest.find('/') {
+    let (raw_authority, base_path) = match rest.find('/') {
         Some(idx) => (&rest[..idx], &rest[idx..]),
         None => (rest, ""),
     };
-    if authority.is_empty() {
+    if raw_authority.is_empty() {
         return Err("Arthas 服务地址缺少主机名".to_string());
     }
-    if authority.chars().any(|c| c.is_whitespace() || c.is_control()) {
+    if raw_authority.chars().any(|c| c.is_whitespace() || c.is_control()) {
         return Err("Arthas 服务地址包含非法字符".to_string());
     }
     if base_path.chars().any(|c| c.is_control() || c.is_whitespace()) {
         return Err("Arthas 服务路径包含非法字符".to_string());
+    }
+    // Remote Arthas instances require HTTP Basic auth for non-loopback clients
+    // (started with --username/--password). Accept standard URL userinfo:
+    // http://user:pass@host:port
+    let (auth, authority) = match raw_authority.rsplit_once('@') {
+        Some((userinfo, hostport)) => {
+            let decoded = percent_decode(userinfo);
+            let header = format!("Basic {}", base64_encode(decoded.as_bytes()));
+            (Some(header), hostport)
+        }
+        None => (None, raw_authority),
+    };
+    if authority.is_empty() {
+        return Err("Arthas 服务地址缺少主机名".to_string());
     }
 
     let address = if authority.starts_with('[') {
@@ -412,10 +460,29 @@ fn parse_base_url(base_url: &str) -> Result<ParsedUrl, String> {
         authority: authority.to_string(),
         address,
         path,
+        auth,
     })
 }
 
+/// Strip URL userinfo so credentials embedded for Basic auth never appear in UI errors.
+fn redact_base_url(base_url: &str) -> String {
+    let trimmed = base_url.trim();
+    let rest = match trimmed.strip_prefix("http://") {
+        Some(value) => value,
+        None => return trimmed.to_string(),
+    };
+    let (authority, path) = match rest.find('/') {
+        Some(idx) => (&rest[..idx], &rest[idx..]),
+        None => (rest, ""),
+    };
+    match authority.rsplit_once('@') {
+        Some((_, hostport)) => format!("http://{hostport}{path}"),
+        None => trimmed.to_string(),
+    }
+}
+
 fn map_connect_error(err: Option<std::io::Error>, address: &str, base_url: &str) -> String {
+    let base_url = redact_base_url(base_url);
     match err {
         Some(e) if e.kind() == ErrorKind::ConnectionRefused => format!(
             "连接被拒绝：请确认目标 JVM 已启动 Arthas，且 {base_url} 的 HTTP 端口可访问"
@@ -604,10 +671,15 @@ fn post_json(
     let mut stream =
         stream.ok_or_else(|| map_connect_error(last_err, &parsed.address, base_url.trim()))?;
 
+    let auth_header = match &parsed.auth {
+        Some(value) => format!("Authorization: {value}\r\n"),
+        None => String::new(),
+    };
     let request_head = format!(
-        "POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: application/json\r\nAccept: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        "POST {} HTTP/1.1\r\nHost: {}\r\n{}Content-Type: application/json\r\nAccept: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
         parsed.path,
         parsed.authority,
+        auth_header,
         payload.len()
     );
 
@@ -1254,6 +1326,307 @@ async fn attach_jvm(app: tauri::AppHandle, pid: u32) -> Result<AttachResult, Str
         .map_err(|e| format!("内部任务失败：{e}"))?
 }
 
+// ---------- Remote access: SSH local port forwarding for the Arthas HTTP API ----------
+
+static TUNNEL_SEQ: AtomicU64 = AtomicU64::new(1);
+
+#[derive(Debug, Clone, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SshTunnelConfig {
+    /// SSH server host, optionally in `user@host` form.
+    host: String,
+    #[serde(default)]
+    ssh_port: Option<u16>,
+    #[serde(default)]
+    user: Option<String>,
+    #[serde(default)]
+    remote_port: Option<u16>,
+    #[serde(default)]
+    local_port: Option<u16>,
+    #[serde(default)]
+    key_path: Option<String>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct SshTunnelInfo {
+    tunnel_id: String,
+    local_port: u16,
+    base_url: String,
+    ssh_port: u16,
+    remote_port: u16,
+    ssh_host: String,
+    ssh_user: Option<String>,
+}
+
+struct TunnelEntry {
+    child: Child,
+    base_url: String,
+}
+
+#[derive(Default)]
+struct TunnelManager {
+    entries: Mutex<HashMap<String, TunnelEntry>>,
+}
+
+fn find_ssh_client() -> Option<PathBuf> {
+    if let Ok(value) = std::env::var("ARTHAS_STUDIO_SSH") {
+        let path = PathBuf::from(value.trim());
+        if path.is_file() {
+            return Some(path);
+        }
+    }
+    if let Ok(path_var) = std::env::var("PATH") {
+        for dir in std::env::split_paths(&path_var) {
+            let candidate = dir.join(tool_exe_name("ssh"));
+            if candidate.is_file() {
+                return Some(candidate);
+            }
+        }
+    }
+    let fallbacks = if cfg!(windows) {
+        vec![
+            PathBuf::from(r"C:\Windows\System32\OpenSSH\ssh.exe"),
+            PathBuf::from(r"C:\Program Files\OpenSSH\ssh.exe"),
+        ]
+    } else {
+        vec![PathBuf::from("/usr/bin/ssh"), PathBuf::from("/usr/local/bin/ssh")]
+    };
+    fallbacks.into_iter().find(|path| path.is_file())
+}
+
+fn pick_free_loopback_port() -> Option<u16> {
+    let listener = TcpListener::bind(("127.0.0.1", 0)).ok()?;
+    listener.local_addr().ok().map(|addr| addr.port())
+}
+
+fn validate_ssh_token(value: &str, label: &str) -> Result<(), String> {
+    if value.is_empty() {
+        return Err(format!("{label}不能为空"));
+    }
+    if value.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(format!("{label}包含非法字符"));
+    }
+    if value.starts_with('-') {
+        return Err(format!("{label}格式不正确"));
+    }
+    Ok(())
+}
+
+fn build_ssh_tunnel_args(config: &SshTunnelConfig, local_port: u16) -> Result<Vec<String>, String> {
+    let host = config.host.trim();
+    validate_ssh_token(host, "SSH 服务器地址")?;
+    let user = config.user.as_deref().map(str::trim).unwrap_or("");
+    if !user.is_empty() {
+        validate_ssh_token(user, "SSH 用户名")?;
+    }
+    let ssh_port = config.ssh_port.unwrap_or(22);
+    if ssh_port == 0 {
+        return Err("SSH 端口无效".to_string());
+    }
+    let remote_port = config.remote_port.unwrap_or(8563);
+    if remote_port == 0 {
+        return Err("远程 Arthas HTTP 端口无效".to_string());
+    }
+    let mut args: Vec<String> = vec![
+        "-N".to_string(),
+        "-L".to_string(),
+        format!("127.0.0.1:{local_port}:127.0.0.1:{remote_port}"),
+        "-p".to_string(),
+        ssh_port.to_string(),
+        "-o".to_string(),
+        "ExitOnForwardFailure=yes".to_string(),
+        "-o".to_string(),
+        "BatchMode=yes".to_string(),
+        "-o".to_string(),
+        "StrictHostKeyChecking=accept-new".to_string(),
+        "-o".to_string(),
+        "ServerAliveInterval=30".to_string(),
+        "-o".to_string(),
+        "ServerAliveCountMax=3".to_string(),
+        "-o".to_string(),
+        "ConnectTimeout=10".to_string(),
+    ];
+    if let Some(key) = config.key_path.as_deref().map(str::trim) {
+        if !key.is_empty() {
+            if !Path::new(key).is_file() {
+                return Err(format!("未找到 SSH 私钥文件：{key}"));
+            }
+            args.push("-i".to_string());
+            args.push(key.to_string());
+        }
+    }
+    let destination = if host.contains('@') {
+        if user.is_empty() {
+            host.to_string()
+        } else {
+            let host_part = host.rsplit_once('@').map(|(_, h)| h).unwrap_or(host);
+            format!("{user}@{host_part}")
+        }
+    } else if user.is_empty() {
+        host.to_string()
+    } else {
+        format!("{user}@{host}")
+    };
+    args.push(destination);
+    Ok(args)
+}
+
+fn ssh_tunnel_failure_hint(detail: &str) -> &'static str {
+    if detail.contains("Permission denied") || detail.contains("BatchMode") {
+        "（当前使用免密登录：请填写私钥路径，或在 ~/.ssh/config、ssh-agent 中配置好密钥；不支持在弹窗里输入密码）"
+    } else if detail.contains("Host key verification failed")
+        || detail.contains("REMOTE HOST IDENTIFICATION HAS CHANGED")
+    {
+        "（请检查 ~/.ssh/known_hosts 中该主机指纹是否变化）"
+    } else if detail.contains("Connection refused")
+        || detail.contains("Connection timed out")
+        || detail.contains("Could not resolve")
+        || detail.contains("Name or service not known")
+    {
+        "（请确认 SSH 服务器地址与端口可达）"
+    } else {
+        ""
+    }
+}
+
+fn start_ssh_tunnel_blocking(
+    state: &TunnelManager,
+    config: SshTunnelConfig,
+) -> Result<SshTunnelInfo, String> {
+    let ssh = find_ssh_client().ok_or_else(|| {
+        "未找到 ssh 客户端：请安装 OpenSSH 客户端（Windows 可在「设置 → 可选功能」安装），或设置环境变量 ARTHAS_STUDIO_SSH 指向 ssh.exe".to_string()
+    })?;
+    let local_port = match config.local_port {
+        Some(0) | None => pick_free_loopback_port().ok_or_else(|| "无法分配本地空闲端口".to_string())?,
+        Some(port) => {
+            if !is_port_free(port) {
+                return Err(format!("本地端口 127.0.0.1:{port} 已被占用"));
+            }
+            port
+        }
+    };
+    let args = build_ssh_tunnel_args(&config, local_port)?;
+    let ssh_host = config.host.trim().to_string();
+    let ssh_user = config
+        .user
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(|value| value.to_string());
+    let ssh_port = config.ssh_port.unwrap_or(22);
+    let remote_port = config.remote_port.unwrap_or(8563);
+
+    let mut command = Command::new(&ssh);
+    command
+        .args(&args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped());
+    configure_hidden_command(&mut command);
+    let mut child = command
+        .spawn()
+        .map_err(|e| format!("启动 SSH 隧道失败（{}）：{e}", ssh.display()))?;
+
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let ready_addr = SocketAddr::from(([127, 0, 0, 1], local_port));
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => {
+                let mut detail = String::new();
+                if let Some(mut err) = child.stderr.take() {
+                    err.read_to_string(&mut detail).ok();
+                }
+                let detail = detail.trim();
+                let hint = ssh_tunnel_failure_hint(detail);
+                return Err(if detail.is_empty() {
+                    format!("SSH 隧道启动失败（{status}）")
+                } else {
+                    format!("SSH 隧道启动失败（{status}）：{detail}{hint}")
+                });
+            }
+            Ok(None) => {}
+            Err(e) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!("等待 SSH 隧道进程失败：{e}"));
+            }
+        }
+        if Instant::now() >= deadline {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err("等待 SSH 隧道就绪超时（15 秒）：请确认 SSH 服务器地址、端口与登录方式".to_string());
+        }
+        if TcpStream::connect_timeout(&ready_addr, Duration::from_millis(250)).is_ok() {
+            let tunnel_id = format!("ssh-{}", TUNNEL_SEQ.fetch_add(1, Ordering::Relaxed));
+            let base_url = format!("http://127.0.0.1:{local_port}");
+            let mut entries = state.entries.lock().unwrap_or_else(|e| e.into_inner());
+            entries.insert(
+                tunnel_id.clone(),
+                TunnelEntry {
+                    child,
+                    base_url: base_url.clone(),
+                },
+            );
+            return Ok(SshTunnelInfo {
+                tunnel_id,
+                local_port,
+                base_url,
+                ssh_port,
+                remote_port,
+                ssh_host,
+                ssh_user,
+            });
+        }
+        std::thread::sleep(Duration::from_millis(150));
+    }
+}
+
+fn stop_ssh_tunnel(state: &TunnelManager, tunnel_id: &str) {
+    let mut entries = state.entries.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(mut entry) = entries.remove(tunnel_id) {
+        let _ = entry.child.kill();
+        let _ = entry.child.wait();
+    }
+}
+
+fn stop_all_tunnels(state: &TunnelManager) {
+    let mut entries = state.entries.lock().unwrap_or_else(|e| e.into_inner());
+    for (_, mut entry) in entries.drain() {
+        let _ = entry.child.kill();
+        let _ = entry.child.wait();
+    }
+}
+
+fn base_url_owned_by_tunnel(state: &TunnelManager, base_url: &str) -> bool {
+    let normalized = base_url.trim().trim_end_matches('/');
+    let entries = state.entries.lock().unwrap_or_else(|e| e.into_inner());
+    entries
+        .values()
+        .any(|entry| entry.base_url.trim_end_matches('/') == normalized)
+}
+
+#[tauri::command]
+async fn ssh_tunnel_start(
+    app: tauri::AppHandle,
+    config: SshTunnelConfig,
+) -> Result<SshTunnelInfo, String> {
+    let handle = app.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = handle.state::<TunnelManager>();
+        start_ssh_tunnel_blocking(state.inner(), config)
+    })
+    .await
+    .map_err(|e| format!("内部任务失败：{e}"))?
+}
+
+#[tauri::command]
+async fn ssh_tunnel_stop(app: tauri::AppHandle, tunnel_id: String) -> Result<(), String> {
+    let state = app.state::<TunnelManager>();
+    stop_ssh_tunnel(state.inner(), &tunnel_id);
+    Ok(())
+}
+
 fn port_from_base_url(base_url: &str) -> Option<u16> {
     let parsed = parse_base_url(base_url).ok()?;
     let (_, port) = parsed.address.rsplit_once(':')?;
@@ -1283,7 +1656,14 @@ async fn shutdown_app(app: tauri::AppHandle, base_url: Option<String>) -> Result
             let state = handle.state::<AttachManager>();
             stop_managed(state.inner());
         }
-        if let Some(url) = base_url {
+        let tunnel_state = handle.state::<TunnelManager>();
+        // A connection routed through an app-managed SSH tunnel targets a remote
+        // Arthas instance: never send "stop" to it, only tear down the tunnel.
+        let local_endpoint = base_url.filter(|url| {
+            !base_url_owned_by_tunnel(tunnel_state.inner(), url)
+        });
+        stop_all_tunnels(tunnel_state.inner());
+        if let Some(url) = local_endpoint {
             stop_arthas_endpoint(&url);
         }
         handle.exit(0);
@@ -1295,6 +1675,7 @@ async fn shutdown_app(app: tauri::AppHandle, base_url: Option<String>) -> Result
 pub fn run() {
     let builder = tauri::Builder::default()
         .manage(AttachManager::default())
+        .manage(TunnelManager::default())
         .plugin(tauri_plugin_opener::init());
     #[cfg(desktop)]
     let builder = builder.plugin(
@@ -1309,12 +1690,16 @@ pub fn run() {
             save_download,
             list_java_processes,
             attach_jvm,
+            ssh_tunnel_start,
+            ssh_tunnel_stop,
             shutdown_app
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {
                 let state = window.app_handle().state::<AttachManager>();
                 stop_managed(state.inner());
+                let tunnels = window.app_handle().state::<TunnelManager>();
+                stop_all_tunnels(tunnels.inner());
             }
         })
         .build(tauri::generate_context!())
@@ -1323,6 +1708,8 @@ pub fn run() {
         if let tauri::RunEvent::Exit = event {
             let state = app_handle.state::<AttachManager>();
             stop_managed(state.inner());
+            let tunnels = app_handle.state::<TunnelManager>();
+            stop_all_tunnels(tunnels.inner());
         }
     });
 }
@@ -1345,9 +1732,31 @@ mod tests {
 
         let p = parse_base_url("http://localhost").unwrap();
         assert_eq!(p.address, "localhost:80");
+        assert!(p.auth.is_none());
+
+        // Remote Arthas Basic auth embedded as URL userinfo.
+        let p = parse_base_url("http://admin:secret@10.0.0.5:8563").unwrap();
+        assert_eq!(p.authority, "10.0.0.5:8563");
+        assert_eq!(p.address, "10.0.0.5:8563");
+        assert_eq!(p.path, "/api");
+        assert_eq!(p.auth, Some(format!("Basic {}", base64_encode(b"admin:secret"))));
+
+        let p = parse_base_url("http://ad%40min:p%40ss@10.0.0.5:8563/base/").unwrap();
+        assert_eq!(p.authority, "10.0.0.5:8563");
+        assert_eq!(p.address, "10.0.0.5:8563");
+        assert_eq!(p.path, "/base/api");
+        assert_eq!(p.auth, Some(format!("Basic {}", base64_encode(b"ad@min:p@ss"))));
 
         assert!(parse_base_url("https://127.0.0.1:8563").is_err());
         assert!(parse_base_url("http://127.0.0.1:notaport").is_err());
+    }
+
+    #[test]
+    fn redacts_credentials_from_display_urls() {
+        assert_eq!(redact_base_url("http://admin:secret@10.0.0.5:8563"), "http://10.0.0.5:8563");
+        assert_eq!(redact_base_url("http://admin:secret@10.0.0.5:8563/base/"), "http://10.0.0.5:8563/base/");
+        assert_eq!(redact_base_url("http://10.0.0.5:8563"), "http://10.0.0.5:8563");
+        assert_eq!(redact_base_url(" http://user@host:1 "), "http://host:1");
     }
 
     #[test]
@@ -1446,4 +1855,59 @@ mod tests {
         assert_eq!(session_pid_from_exec_response(session_body), Some(35200));
         assert!(session_pid_from_exec_response("not json").is_none());
     }
+
+    #[test]
+    fn builds_ssh_tunnel_forward_args() {
+        let config = SshTunnelConfig {
+            host: "10.0.0.5".to_string(),
+            ssh_port: Some(2222),
+            user: Some("deploy".to_string()),
+            remote_port: Some(8563),
+            local_port: None,
+            key_path: None,
+        };
+        let args = build_ssh_tunnel_args(&config, 18563).unwrap();
+        assert!(args.contains(&"-N".to_string()));
+        let forward = args.windows(2).find(|pair| pair[0] == "-L").unwrap();
+        assert_eq!(forward[1], "127.0.0.1:18563:127.0.0.1:8563");
+        let port = args.windows(2).find(|pair| pair[0] == "-p").unwrap();
+        assert_eq!(port[1], "2222");
+        assert!(args.contains(&"ExitOnForwardFailure=yes".to_string()));
+        assert!(args.contains(&"BatchMode=yes".to_string()));
+        assert!(args.contains(&"StrictHostKeyChecking=accept-new".to_string()));
+        assert_eq!(args.last().unwrap(), "deploy@10.0.0.5");
+
+        // `user@host` in the host field is passed through when no separate user is given.
+        let combined = SshTunnelConfig {
+            host: "ops@bastion.example.com".to_string(),
+            ssh_port: None,
+            user: None,
+            remote_port: None,
+            local_port: None,
+            key_path: None,
+        };
+        let args = build_ssh_tunnel_args(&combined, 18564).unwrap();
+        assert_eq!(args.last().unwrap(), "ops@bastion.example.com");
+        let forward = args.windows(2).find(|pair| pair[0] == "-L").unwrap();
+        assert_eq!(forward[1], "127.0.0.1:18564:127.0.0.1:8563");
+        let port = args.windows(2).find(|pair| pair[0] == "-p").unwrap();
+        assert_eq!(port[1], "22");
+
+        let invalid_host = SshTunnelConfig {
+            host: "bad host".to_string(),
+            ..combined.clone()
+        };
+        assert!(build_ssh_tunnel_args(&invalid_host, 18563).is_err());
+        let option_like_host = SshTunnelConfig {
+            host: "-oProxyCommand=whoami".to_string(),
+            ..combined.clone()
+        };
+        assert!(build_ssh_tunnel_args(&option_like_host, 18563).is_err());
+        let missing_key = SshTunnelConfig {
+            key_path: Some("Z:\\definitely-missing\\id_ed25519".to_string()),
+            ..combined
+        };
+        assert!(build_ssh_tunnel_args(&missing_key, 18563).is_err());
+    }
 }
+

@@ -13,6 +13,7 @@ import {
   Timer
 } from 'lucide-react';
 import ConnectionForm from '../components/ConnectionForm';
+import { baseUrlLabel } from '../lib/arthas';
 import TimeSeriesChart, { type ChartMarker, type ChartSeries } from '../components/TimeSeriesChart';
 import {
   formatCapacity,
@@ -349,7 +350,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
             type="button"
             className={'conn-pill ' + statusClass}
             onClick={openDialog}
-            title={'Arthas 服务：' + connection.baseUrl + ' · 点击设置连接'}
+            title={'Arthas 服务：' + baseUrlLabel(connection.baseUrl) + ' · 点击设置连接'}
           >
             <span className="status-dot" />
             {statusText}
@@ -407,7 +408,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
               <span className="live-step-no">03</span>
               <div>
                 <h3>回到这里连接</h3>
-                <p>默认地址 <code>http://127.0.0.1:8563</code>，连接成功后立即开始采样。</p>
+                <p>默认地址 <code>http://127.0.0.1:8563</code>；远程服务器可填写 <code>http://服务器IP:8563</code> 或使用 SSH 隧道。连接成功后立即开始采样。</p>
                 <button type="button" className="btn btn-sm" onClick={openDialog}>
                   <Settings size={13} />
                   打开连接设置
@@ -492,7 +493,7 @@ export default function LivePage({ onNavigate }: LivePageProps) {
                 <p>
                   {connection.info ? 'Arthas ' + connection.info.arthasVersion : 'Arthas'}
                   {connection.info?.pid != null ? ' · PID ' + connection.info.pid : ''}
-                  {' · ' + connection.baseUrl}
+                  {' · ' + baseUrlLabel(connection.baseUrl)}
                 </p>
               </div>
             </div>

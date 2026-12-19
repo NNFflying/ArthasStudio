@@ -28,17 +28,30 @@ export default function Sidebar({ activePage, collapsed, onNavigate }: SidebarPr
       : failed
         ? 'Arthas 连接失败'
         : '未连接 Arthas';
+  const scope = connection.scope;
+  const remoteLabel =
+    scope === 'ssh-tunnel' && connection.tunnel
+      ? 'SSH ' + (connection.tunnel.user ? connection.tunnel.user + '@' : '') + connection.tunnel.host
+      : baseUrlLabel(connection.baseUrl);
   const metaLine1 = connected
-    ? 'Arthas ' + (connection.info?.arthasVersion ?? '—') + ' · ' + baseUrlLabel(connection.baseUrl)
+    ? 'Arthas ' + (connection.info?.arthasVersion ?? '—') + ' · ' + remoteLabel
     : connecting
-      ? baseUrlLabel(connection.baseUrl)
+      ? scope === 'ssh-tunnel'
+        ? 'SSH 隧道连接中…'
+        : baseUrlLabel(connection.baseUrl)
       : failed
-        ? baseUrlLabel(connection.baseUrl)
+        ? remoteLabel
         : '点击选择运行中的 JVM';
   const metaLine2 = connected
-    ? '点击可切换其他 Java 进程'
+    ? scope === 'ssh-tunnel'
+      ? 'SSH 隧道 → 127.0.0.1:' + (connection.tunnel?.localPort ?? '—')
+      : scope === 'remote'
+        ? '远程 HTTP API · 点击可切换目标'
+        : '点击可切换其他 Java 进程'
     : connecting
-      ? 'HTTP API 校验中…'
+      ? scope === 'ssh-tunnel'
+        ? '正在建立 SSH 隧道…'
+        : 'HTTP API 校验中…'
       : failed
         ? '点击重试或切换 JVM'
         : '或手动填写 Arthas 地址';
@@ -60,7 +73,7 @@ export default function Sidebar({ activePage, collapsed, onNavigate }: SidebarPr
         type="button"
         className="target-card"
         onClick={openPicker}
-        title={targetName + ' · ' + connection.baseUrl + ' · 点击选择或切换运行中的 Java 进程'}
+        title={targetName + ' · ' + baseUrlLabel(connection.baseUrl) + ' · 点击选择或切换运行中的 Java 进程'}
         aria-label="选择运行中的 Java 进程"
       >
         <div className="target-top">

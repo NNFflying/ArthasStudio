@@ -69,6 +69,25 @@ export interface AttachResult {
   launcherPid: number | null;
 }
 
+export interface SshTunnelConfig {
+  host: string;
+  sshPort?: number;
+  user?: string;
+  remotePort?: number;
+  localPort?: number;
+  keyPath?: string;
+}
+
+export interface SshTunnelInfo {
+  tunnelId: string;
+  localPort: number;
+  baseUrl: string;
+  sshPort: number;
+  remotePort: number;
+  sshHost: string;
+  sshUser: string | null;
+}
+
 export function normalizeBaseUrl(raw: string): string {
   let value = raw.trim();
   if (!value) return DEFAULT_BASE_URL;
@@ -77,7 +96,48 @@ export function normalizeBaseUrl(raw: string): string {
 }
 
 export function baseUrlLabel(baseUrl: string): string {
-  return baseUrl.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  return baseUrl
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//i, '')
+    .replace(/^[^/@]*@/, '')
+    .replace(/\/+$/, '');
+}
+
+/** True when the URL points at this machine (localhost / loopback), i.e. not a remote server. */
+export function isLoopbackUrl(baseUrl: string): boolean {
+  try {
+    const hostname = new URL(normalizeBaseUrl(baseUrl)).hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    return hostname === 'localhost' || hostname === '::1' || /^127(?:\.\d{1,3}){3}$/.test(hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Split credentials embedded in a URL (http://user:pass@host:port) from the address itself. */
+export function splitUrlCredentials(baseUrl: string): { baseUrl: string; username: string; password: string } {
+  try {
+    const url = new URL(normalizeBaseUrl(baseUrl));
+    const username = decodeURIComponent(url.username);
+    const password = decodeURIComponent(url.password);
+    url.username = '';
+    url.password = '';
+    return { baseUrl: url.toString().replace(/\/+$/, ''), username, password };
+  } catch {
+    return { baseUrl: normalizeBaseUrl(baseUrl), username: '', password: '' };
+  }
+}
+
+/** Re-attach Basic-auth credentials to a URL (percent-encoding handled by the URL API). */
+export function withUrlCredentials(baseUrl: string, username: string, password: string): string {
+  const normalized = normalizeBaseUrl(baseUrl);
+  if (!username) return normalized;
+  try {
+    const url = new URL(normalized);
+    url.username = username;
+    url.password = password;
+    return url.toString().replace(/\/+$/, '');
+  } catch {
+    return normalized;
+  }
 }
 
 export function isTauriRuntime(): boolean {
@@ -137,6 +197,12 @@ export async function arthasPost<T = ArthasEnvelope>(
 
   if (status < 200 || status >= 300) {
     const snippet = safeSnippet(text);
+    if (status === 401) {
+      throw new Error(
+        'Arthas HTTP 401（需要鉴权）：远程 Arthas 对非本机访问要求 Basic 鉴权，请填写与启动参数 --username/--password 一致的用户名和密码，或改用 SSH 隧道' +
+          (snippet ? '；' + snippet : '')
+      );
+    }
     throw new Error('Arthas HTTP ' + status + (snippet ? '：' + snippet : ''));
   }
 
@@ -173,10 +239,19 @@ export async function arthasExec(
 
 export async function testConnection(baseUrl: string): Promise<ConnectionInfo> {
   const normalized = normalizeBaseUrl(baseUrl);
-  const [versionOutcome, sessionOutcome] = await Promise.all([
-    arthasExec(normalized, 'version', 5000),
-    arthasExec(normalized, 'session', 5000).catch(() => null)
-  ]);
+  const versionOutcome = await arthasExec(normalized, 'version', 5000);
+  // Run "session" after "version" and retry once: a brand-new SSH tunnel or a busy
+  // Arthas instance occasionally drops the first parallel exec, which would leave
+  // the PID unknown in the UI.
+  const fetchSession = async () => {
+    try {
+      return await arthasExec(normalized, 'session', 5000);
+    } catch {
+      await new Promise((resolve) => window.setTimeout(resolve, 300));
+      return arthasExec(normalized, 'session', 5000).catch(() => null);
+    }
+  };
+  const sessionOutcome = await fetchSession();
   const versionEvent = versionOutcome.results.find((r) => r.type === 'version');
   const version = versionEvent && typeof versionEvent.version === 'string' ? versionEvent.version : null;
   if (!version) {
@@ -303,6 +378,28 @@ export async function saveDownload(filename: string, content: string, isBase64 =
     return await invoke<string>('save_download', { filename, content, isBase64 });
   } catch (err) {
     throw new Error(errorMessage(err));
+  }
+}
+
+/** Open a local port forward to a remote Arthas HTTP API through the system OpenSSH client. */
+export async function startSshTunnel(config: SshTunnelConfig): Promise<SshTunnelInfo> {
+  if (!isTauriRuntime()) {
+    throw new Error('仅 Tauri 桌面端支持 SSH 隧道。');
+  }
+  try {
+    return await invoke<SshTunnelInfo>('ssh_tunnel_start', { config });
+  } catch (err) {
+    throw new Error(errorMessage(err));
+  }
+}
+
+/** Close an app-managed SSH tunnel (no-op when it is already gone). */
+export async function stopSshTunnel(tunnelId: string): Promise<void> {
+  if (!isTauriRuntime()) return;
+  try {
+    await invoke('ssh_tunnel_stop', { tunnelId });
+  } catch {
+    // Best effort: the tunnel process may already have exited.
   }
 }
 

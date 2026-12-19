@@ -16,6 +16,7 @@ import {
 import {
   arthasExec,
   asyncExec,
+  baseUrlLabel,
   closeSession,
   errorMessage,
   initSession,
@@ -1224,7 +1225,7 @@ export default function ConsolePage({ active, onNavigate, onOpenConnection }: Co
             type="button"
             className={'conn-pill ' + statusClass}
             onClick={openDialog}
-            title={'Arthas 服务：' + connection.baseUrl + ' · 点击设置连接'}
+            title={'Arthas 服务：' + baseUrlLabel(connection.baseUrl) + ' · 点击设置连接'}
           >
             <span className="status-dot" />
             {statusText}
@@ -1238,7 +1239,7 @@ export default function ConsolePage({ active, onNavigate, onOpenConnection }: Co
             <SquareTerminal size={15} />
             <strong>Arthas 终端</strong>
             <span className="term-target mono">
-              {prompt} · {connected ? connection.baseUrl.replace(/^https?:\/\//, '') : '未连接'}
+              {prompt} · {connected ? baseUrlLabel(connection.baseUrl) : '未连接'}
             </span>
           </div>
           <div className="term-actions">
@@ -1265,7 +1266,7 @@ export default function ConsolePage({ active, onNavigate, onOpenConnection }: Co
               <p>
                 {connected
                   ? '已连接 Arthas ' + (connection.info?.arthasVersion ?? '') + (pid != null ? ' · PID ' + pid : '') + '，所有输出均来自真实 HTTP API 响应。'
-                  : '当前尚未连接 Arthas。先连接本机 HTTP API，再执行命令。'}
+                  : '当前尚未连接 Arthas。先连接 Arthas HTTP API（本机或远程服务器），再执行命令。'}
               </p>
               {!connected ? (
                 <button type="button" className="btn btn-primary btn-sm" onClick={onOpenConnection}>

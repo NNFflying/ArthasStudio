@@ -8,6 +8,7 @@ import {
   Terminal,
   X
 } from 'lucide-react';
+import { baseUrlLabel } from '../lib/arthas';
 import { useConnection } from '../state/ConnectionContext';
 import { useJvmPicker } from '../state/JvmPickerContext';
 
@@ -100,7 +101,7 @@ export default function JvmPickerDialog() {
                 当前已连接 · Arthas {connection.info.arthasVersion}
                 {connection.info.pid != null ? ' · PID ' + connection.info.pid : ''}
               </b>
-              <span className="mono">{connection.baseUrl}</span>
+              <span className="mono">{baseUrlLabel(connection.baseUrl)}</span>
             </div>
             <button type="button" className="btn btn-sm" onClick={closePicker} disabled={busy}>
               继续当前监控

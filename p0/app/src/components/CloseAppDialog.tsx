@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, Power, RefreshCw, X } from 'lucide-react';
-import { errorMessage, shutdownApp } from '../lib/arthas';
+import { baseUrlLabel, errorMessage, shutdownApp } from '../lib/arthas';
 import { useConnection } from '../state/ConnectionContext';
 
 interface CloseAppDialogProps {
@@ -33,18 +33,23 @@ export default function CloseAppDialog({ open, onClose }: CloseAppDialogProps) {
   if (!open) return null;
 
   const connected = connection.status === 'connected';
+  // Only a local Arthas instance is stopped on exit; remote instances (direct or
+  // tunneled) stay untouched — closing only tears down the app-managed SSH tunnel.
+  const stopLocalArthas = connected && connection.scope === 'local';
+  const throughTunnel = connection.scope === 'ssh-tunnel';
+  const isRemote = connection.scope !== 'local';
   const currentTarget = connected
     ? 'Arthas ' + (connection.info?.arthasVersion ?? '') +
       (connection.info?.pid != null ? ' · PID ' + connection.info.pid : '') +
-      ' · ' + connection.baseUrl
-    : '当前未连接 Arthas（仍会清理本应用托管的附加实例）';
+      ' · ' + baseUrlLabel(connection.baseUrl)
+    : '当前未连接 Arthas（仍会清理本应用托管的附加实例与 SSH 隧道）';
 
   const confirmClose = async () => {
     if (closing) return;
     setClosing(true);
     setError(null);
     try {
-      await shutdownApp(connected ? connection.baseUrl : null);
+      await shutdownApp(stopLocalArthas ? connection.baseUrl : null);
     } catch (err) {
       setError(errorMessage(err));
       setClosing(false);
@@ -70,7 +75,13 @@ export default function CloseAppDialog({ open, onClose }: CloseAppDialogProps) {
           <div className="close-app-icon"><Power size={18} /></div>
           <div className="close-app-title">
             <h2>关闭 Arthas Studio？</h2>
-            <p>将断开 Arthas、停止 Arthas 服务并关闭软件。</p>
+            <p>
+              {throughTunnel
+                ? '将断开当前连接、清理 SSH 隧道并关闭软件。'
+                : isRemote
+                  ? '将断开远程连接并关闭软件（不会停止远程 Arthas 服务）。'
+                  : '将断开 Arthas、停止 Arthas 服务并关闭软件。'}
+            </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} disabled={closing} aria-label="取消关闭" title="取消">
             <X size={16} />
@@ -83,8 +94,22 @@ export default function CloseAppDialog({ open, onClose }: CloseAppDialogProps) {
             <span className="mono">{currentTarget}</span>
           </li>
           <li>
-            <b>停止 Arthas 服务</b>
-            <span>向当前连接的 Arthas 发送 stop，并停止由本应用启动的附加进程</span>
+            <b>
+              {stopLocalArthas
+                ? '停止 Arthas 服务'
+                : isRemote
+                  ? '保留远程 Arthas 服务'
+                  : '清理本机附加实例与隧道'}
+            </b>
+            <span>
+              {stopLocalArthas
+                ? '向当前连接的 Arthas 发送 stop，并停止由本应用启动的附加进程'
+                : throughTunnel
+                  ? '不会向远程 Arthas 发送 stop；关闭时结束本应用建立的 SSH 隧道进程'
+                  : isRemote
+                    ? '不会向远程 Arthas 发送 stop；仅关闭本应用与远程服务器的连接'
+                    : '清理由本应用启动的附加实例与 SSH 隧道（如有）'}
+            </span>
           </li>
           <li>
             <b>关闭软件</b>

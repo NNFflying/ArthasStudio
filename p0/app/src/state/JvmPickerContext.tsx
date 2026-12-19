@@ -35,15 +35,6 @@ interface JvmPickerContextValue {
 const JvmPickerContext = createContext<JvmPickerContextValue | null>(null);
 const PROCESS_MONITOR_INTERVAL_MS = 3000;
 
-function isLoopbackBaseUrl(baseUrl: string): boolean {
-  try {
-    const hostname = new URL(baseUrl).hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    return hostname === 'localhost' || hostname === '::1' || /^127(?:\.\d{1,3}){3}$/.test(hostname);
-  } catch {
-    return false;
-  }
-}
-
 export function JvmPickerProvider({ children }: { children: ReactNode }) {
   const { connection, connect, disconnect, revalidate } = useConnection();
   const [open, setOpen] = useState(false);
@@ -88,8 +79,11 @@ export function JvmPickerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (connection.status === 'connected') {
       const pid = connection.info?.pid;
+      // Only locally attached JVMs can be verified against the local jps list.
+      // Remote targets (direct or through an SSH tunnel) must not trigger the
+      // "target process exited" flow.
       monitoredTargetRef.current =
-        pid != null && isLoopbackBaseUrl(connection.baseUrl)
+        pid != null && connection.scope === 'local'
           ? { pid, baseUrl: connection.baseUrl }
           : null;
     } else if (connection.status === 'disconnected') {
@@ -163,7 +157,7 @@ export function JvmPickerProvider({ children }: { children: ReactNode }) {
       stopped = true;
       window.clearInterval(timer);
     };
-  }, [connection.status, connection.baseUrl, connection.info?.pid, disconnect, refresh]);
+  }, [connection.status, connection.baseUrl, connection.info?.pid, connection.scope, disconnect, refresh]);
 
   const closePicker = useCallback(() => {
     if (attachingRef.current != null) return;
